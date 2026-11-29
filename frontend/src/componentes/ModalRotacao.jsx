@@ -6,6 +6,12 @@ import {
   LINEAS_ROTACAO,
   sortearRotacao,
 } from "../logica/rotacao.js";
+import {
+  programarTicksRuleta,
+  sonarBloqueoLinea,
+  sonarJackpot,
+  sonarTickRuleta,
+} from "../logica/sonidoRotacao.js";
 import { Dialogo } from "./Dialogo.jsx";
 import { ImagenDD } from "./ImagenDD.jsx";
 
@@ -55,11 +61,39 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
   const [desplazamiento, setDesplazamiento] = useState(0);
   const [campeonElegido, setCampeonElegido] = useState(null);
 
+  const [sonidoActivo, setSonidoActivo] = useState(() => {
+    try {
+      return localStorage.getItem("lolsapo_rotacao_sonido") !== "0";
+    } catch {
+      return true;
+    }
+  });
+  const sonidoActivoRef = useRef(sonidoActivo);
+  sonidoActivoRef.current = sonidoActivo;
+
   const timersEquipo = useRef([]);
   const intervaloGiroEquipo = useRef(null);
   const timerRuleta = useRef(null);
   const rafRuleta = useRef(null);
+  const cancelarSonidoRuleta = useRef(null);
   const carruselRef = useRef(null);
+
+  const alternarSonido = () => {
+    setSonidoActivo((prev) => {
+      const siguiente = !prev;
+      sonidoActivoRef.current = siguiente;
+      if (!siguiente) {
+        cancelarSonidoRuleta.current?.();
+        cancelarSonidoRuleta.current = null;
+      }
+      try {
+        localStorage.setItem("lolsapo_rotacao_sonido", siguiente ? "1" : "0");
+      } catch {
+        // Ignorar errores de almacenamiento privado.
+      }
+      return siguiente;
+    });
+  };
 
   const limpiarAnimEquipo = () => {
     clearInterval(intervaloGiroEquipo.current);
@@ -73,6 +107,8 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
       limpiarAnimEquipo();
       clearTimeout(timerRuleta.current);
       if (rafRuleta.current) cancelAnimationFrame(rafRuleta.current);
+      cancelarSonidoRuleta.current?.();
+      cancelarSonidoRuleta.current = null;
     };
   }, []);
 
@@ -93,6 +129,7 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
 
     if (prefiereMovimientoReducido()) {
       setFijadosHasta(resultado.length);
+      if (sonidoActivoRef.current) sonarJackpot();
       return;
     }
 
@@ -103,12 +140,22 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
       setRolesGirando(
         equipoFijo.map((_, i) => CLAVES_LINEAS[(tick + i * 2) % CLAVES_LINEAS.length]),
       );
+      if (sonidoActivoRef.current && tick % 2 === 0) {
+        sonarTickRuleta(0.8);
+      }
     }, 65);
 
     resultado.forEach((_, idx) => {
       const espera = 480 + idx * 340;
       const id = setTimeout(() => {
         setFijadosHasta(idx + 1);
+        if (sonidoActivoRef.current) {
+          if (idx === resultado.length - 1) {
+            sonarJackpot();
+          } else {
+            sonarBloqueoLinea(idx);
+          }
+        }
         if (idx === resultado.length - 1) {
           clearInterval(intervaloGiroEquipo.current);
           intervaloGiroEquipo.current = null;
@@ -121,6 +168,8 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
   const irARuletaCampeon = (slug, linea) => {
     clearTimeout(timerRuleta.current);
     if (rafRuleta.current) cancelAnimationFrame(rafRuleta.current);
+    cancelarSonidoRuleta.current?.();
+    cancelarSonidoRuleta.current = null;
     setGirandoCampeon(false);
     setCinta([]);
     setSlugJugador(slug);
@@ -132,6 +181,8 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
   const resetRuleta = () => {
     clearTimeout(timerRuleta.current);
     if (rafRuleta.current) cancelAnimationFrame(rafRuleta.current);
+    cancelarSonidoRuleta.current?.();
+    cancelarSonidoRuleta.current = null;
     setGirandoCampeon(false);
     setCinta([]);
     setDesplazamiento(0);
@@ -160,12 +211,15 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
     if (poolCampeones.length === 0) return;
     clearTimeout(timerRuleta.current);
     if (rafRuleta.current) cancelAnimationFrame(rafRuleta.current);
+    cancelarSonidoRuleta.current?.();
+    cancelarSonidoRuleta.current = null;
 
     const ganador = poolCampeones[Math.floor(Math.random() * poolCampeones.length)];
     if (prefiereMovimientoReducido()) {
       setCinta([]);
       setGirandoCampeon(false);
       setCampeonElegido(ganador);
+      if (sonidoActivoRef.current) sonarJackpot();
       return;
     }
 
@@ -183,13 +237,21 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
       rafRuleta.current = requestAnimationFrame(() => {
         setGirandoCampeon(true);
         setDesplazamiento(destino);
+        if (sonidoActivoRef.current) {
+          cancelarSonidoRuleta.current = programarTicksRuleta(DURACION_RULETA_MS, (factor) => {
+            if (sonidoActivoRef.current) sonarTickRuleta(factor);
+          });
+        }
       });
     });
 
     timerRuleta.current = setTimeout(() => {
+      cancelarSonidoRuleta.current?.();
+      cancelarSonidoRuleta.current = null;
       setGirandoCampeon(false);
       setCinta([]);
       setCampeonElegido(ganador);
+      if (sonidoActivoRef.current) sonarJackpot();
     }, DURACION_RULETA_MS + 180);
   };
 
@@ -212,7 +274,7 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
         </>
       }
     >
-      <div className="mb-4">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div role="tablist" aria-label="Modos de Rotacao" className="segmentos">
           {PESTANAS.map((p) => {
             const activo = pestana === p.clave;
@@ -230,6 +292,43 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
             );
           })}
         </div>
+
+        <button
+          type="button"
+          onClick={alternarSonido}
+          aria-pressed={sonidoActivo}
+          aria-label={sonidoActivo ? "Silenciar efectos de Rotacao" : "Activar efectos de Rotacao"}
+          className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-oro ${
+            sonidoActivo
+              ? "border-oro/40 bg-oro/10 text-oro hover:bg-oro/20"
+              : "border-borde bg-tarjeta-2 text-texto-suave hover:text-texto"
+          }`}
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-3.5 w-3.5"
+          >
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            {sonidoActivo ? (
+              <>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </>
+            ) : (
+              <>
+                <line x1="22" y1="9" x2="16" y2="15" />
+                <line x1="16" y1="9" x2="22" y2="15" />
+              </>
+            )}
+          </svg>
+          <span>{sonidoActivo ? "Sonido" : "Silencio"}</span>
+        </button>
       </div>
 
       {pestana === "equipo" ? (

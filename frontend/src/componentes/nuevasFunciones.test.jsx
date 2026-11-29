@@ -122,8 +122,18 @@ describe("ModalRotacao", () => {
       await user.click(screen.getByRole("button", { name: "Girar ruleta" }));
       expect(screen.getByText("Ahri")).toBeInTheDocument();
       expect(screen.queryByLabelText("Ruleta horizontal de campeones")).not.toBeInTheDocument();
+
+      const btnSonido = screen.getByRole("button", { name: /Silenciar efectos de Rotacao/i });
+      expect(btnSonido).toHaveAttribute("aria-pressed", "true");
+      await user.click(btnSonido);
+      const btnSilencio = screen.getByRole("button", { name: /Activar efectos de Rotacao/i });
+      expect(btnSilencio).toHaveAttribute("aria-pressed", "false");
+      expect(window.localStorage.getItem("lolsapo_rotacao_sonido")).toBe("0");
+      await user.click(btnSilencio);
+      expect(window.localStorage.getItem("lolsapo_rotacao_sonido")).toBe("1");
     } finally {
       window.matchMedia = matchMediaOriginal;
+      window.localStorage.removeItem("lolsapo_rotacao_sonido");
     }
   });
 });
