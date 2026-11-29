@@ -75,7 +75,10 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
     }
   });
   const sonidoActivoRef = useRef(sonidoActivo);
-  sonidoActivoRef.current = sonidoActivo;
+
+  useEffect(() => {
+    sonidoActivoRef.current = sonidoActivo;
+  }, [sonidoActivo]);
 
   const timersEquipo = useRef([]);
   const intervaloGiroEquipo = useRef(null);
