@@ -466,9 +466,26 @@ body {
   animation: rotacao-revelar 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+@keyframes rotacao-slot-pulso {
+  0%,
+  100% {
+    transform: translateY(-1px);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(1px);
+    opacity: 1;
+  }
+}
+
+.rotacao-girando {
+  animation: rotacao-slot-pulso 140ms ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rotacao-lock,
-  .rotacao-revelar {
+  .rotacao-revelar,
+  .rotacao-girando {
     animation: none;
   }
 }

@@ -53,62 +53,78 @@ describe("SeccionConexion", () => {
 });
 
 describe("ModalRotacao", () => {
-  it("sortea los 5 integrantes fijos sin checkboxes y en Ruleta de campeón habilita Solo campeones jugados únicamente con jugador", async () => {
+  it("sortea los 5 integrantes fijos sin checkboxes ni ronda y oculta la ruleta cuando no está girando", async () => {
     const user = userEvent.setup();
-    const amigos = [
-      crearAmigo({ slug: "a1", riot_id: "Uno#LAS", nombre: "Uno" }),
-      crearAmigo({ slug: "a2", riot_id: "Dos#LAS", nombre: "Dos" }),
-      crearAmigo({ slug: "a3", riot_id: "Tres#LAS", nombre: "Tres" }),
-      crearAmigo({ slug: "a4", riot_id: "Cuatro#LAS", nombre: "Cuatro" }),
-      crearAmigo({ slug: "a5", riot_id: "Cinco#LAS", nombre: "Cinco" }),
-    ];
-    const ddConRoles = {
-      ...ddragon,
-      campeones: {
-        32: { id: "Amumu", nombre: "Amumu", posiciones: ["JUNGLE"] },
-        103: { id: "Ahri", nombre: "Ahri", posiciones: ["MIDDLE"] },
-      },
-    };
-    const campeonesStats = {
-      por_amigo: {
-        a1: {
-          todo: {
-            por_linea: {
-              JUNGLE: [{ campeon_id: 32, campeon: "Amumu", partidas: 4, winrate: 50 }],
+    const matchMediaOriginal = window.matchMedia;
+    window.matchMedia = vi.fn().mockReturnValue({ matches: true });
+    try {
+      const amigos = [
+        crearAmigo({ slug: "a1", riot_id: "Uno#LAS", nombre: "Uno" }),
+        crearAmigo({ slug: "a2", riot_id: "Dos#LAS", nombre: "Dos" }),
+        crearAmigo({ slug: "a3", riot_id: "Tres#LAS", nombre: "Tres" }),
+        crearAmigo({ slug: "a4", riot_id: "Cuatro#LAS", nombre: "Cuatro" }),
+        crearAmigo({ slug: "a5", riot_id: "Cinco#LAS", nombre: "Cinco" }),
+      ];
+      const ddConRoles = {
+        ...ddragon,
+        campeones: {
+          32: { id: "Amumu", nombre: "Amumu", posiciones: ["JUNGLE"] },
+          103: { id: "Ahri", nombre: "Ahri", posiciones: ["MIDDLE"] },
+        },
+      };
+      const campeonesStats = {
+        por_amigo: {
+          a1: {
+            todo: {
+              por_linea: {
+                JUNGLE: [{ campeon_id: 32, campeon: "Amumu", partidas: 4, winrate: 50 }],
+              },
+              campeones: [{ campeon_id: 32, campeon: "Amumu", partidas: 4, winrate: 50 }],
             },
-            campeones: [{ campeon_id: 32, campeon: "Amumu", partidas: 4, winrate: 50 }],
           },
         },
-      },
-    };
+      };
 
-    render(
-      <ModalRotacao
-        amigos={amigos}
-        ddragon={ddConRoles}
-        campeonesStats={campeonesStats}
-        onCerrar={vi.fn()}
-      />,
-    );
+      render(
+        <ModalRotacao
+          amigos={amigos}
+          ddragon={ddConRoles}
+          campeonesStats={campeonesStats}
+          onCerrar={vi.fn()}
+        />,
+      );
 
-    // En Rotacao en equipo siempre entran los 5 sin checkboxes
-    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Sortear líneas" }));
-    expect(screen.getByText("Partida 1")).toBeInTheDocument();
+      // En Rotacao en equipo siempre entran los 5 sin checkboxes, sin Partida X ni Rotar siguiente partida
+      expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+      expect(screen.queryByText(/Partida 1/)).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: /Rotar siguiente partida/ })).not.toBeInTheDocument();
 
-    // Cambiar a la pestaña de Ruleta de campeón
-    await user.click(screen.getByRole("tab", { name: "Ruleta de campeón" }));
+      await user.click(screen.getByRole("button", { name: "Sortear líneas" }));
+      expect(screen.getByRole("button", { name: "Volver a sortear" })).toBeInTheDocument();
+      expect(screen.getAllByRole("button", { name: "Elegir campeón" })).toHaveLength(5);
 
-    const checkbox = screen.getByRole("checkbox", { name: "Solo campeones jugados" });
-    expect(checkbox).toBeDisabled();
+      // Cambiar a la pestaña de Ruleta de campeón: antes de girar NO muestra la pista vacía con marco
+      await user.click(screen.getByRole("tab", { name: "Ruleta de campeón" }));
+      expect(screen.queryByLabelText("Ruleta horizontal de campeones")).not.toBeInTheDocument();
+      expect(screen.queryByText(/Presiona «Girar ruleta»/)).not.toBeInTheDocument();
 
-    // Seleccionar jugador habilita el checkbox
-    await user.selectOptions(screen.getByLabelText(/Jugador/), "a1");
-    expect(checkbox).toBeEnabled();
+      const checkbox = screen.getByRole("checkbox", { name: "Solo campeones jugados" });
+      expect(checkbox).toBeDisabled();
 
-    // En Mid hay 1 campeón en el catálogo
-    await user.click(screen.getByRole("button", { name: "Mid" }));
-    expect(screen.getByText(/campeones disponibles en Mid/)).toBeInTheDocument();
+      // Seleccionar jugador habilita el checkbox
+      await user.selectOptions(screen.getByLabelText(/Jugador/), "a1");
+      expect(checkbox).toBeEnabled();
+
+      // En Mid hay 1 campeón en el catálogo
+      await user.click(screen.getByRole("button", { name: "Mid" }));
+      expect(screen.getByText(/campeones disponibles en Mid/)).toBeInTheDocument();
+
+      await user.click(screen.getByRole("button", { name: "Girar ruleta" }));
+      expect(screen.getByText("Ahri")).toBeInTheDocument();
+      expect(screen.queryByLabelText("Ruleta horizontal de campeones")).not.toBeInTheDocument();
+    } finally {
+      window.matchMedia = matchMediaOriginal;
+    }
   });
 });
 

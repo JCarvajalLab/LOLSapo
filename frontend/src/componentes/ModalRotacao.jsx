@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { urlCampeon, urlIconoPerfil, urlSplashCampeon } from "../logica/ddragon.js";
 import {
-  avanzarRotacion,
   campeonesPorPool,
   etiquetaLinea,
   LINEAS_ROTACAO,
@@ -14,6 +13,8 @@ const PESTANAS = [
   { clave: "equipo", etiqueta: "Rotacao en equipo" },
   { clave: "campeon", etiqueta: "Ruleta de campeón" },
 ];
+
+const CLAVES_LINEAS = LINEAS_ROTACAO.map((l) => l.clave);
 
 // Medidas del carrusel horizontal de la ruleta de campeón
 const TARJETA_ANCHO = 88;
@@ -32,8 +33,8 @@ function construirCinta(pool, ganador) {
 
 /**
  * Modal interactivo de Rotacao con dos modos:
- * 1) Rotacao en equipo (siempre los 5 integrantes) con fijación secuencial y avance cíclico de ronda.
- * 2) Selección manual de línea + ruleta horizontal de campeones con filtro opcional de campeones jugados.
+ * 1) Rotacao en equipo (siempre los 5 integrantes) con ruleta secuencial tipo tragamonedas por jugador.
+ * 2) Selección manual de línea + ruleta horizontal de campeones visible únicamente mientras gira.
  */
 export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar }) {
   const [pestana, setPestana] = useState("equipo");
@@ -42,7 +43,7 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
   // Modo 1: Rotacao (5 líneas)
   const [asignaciones, setAsignaciones] = useState([]);
   const [fijadosHasta, setFijadosHasta] = useState(0);
-  const [ronda, setRonda] = useState(0);
+  const [rolesGirando, setRolesGirando] = useState(() => CLAVES_LINEAS);
   const [claveAnimEquipo, setClaveAnimEquipo] = useState(0);
 
   // Modo 2: Ruleta de campeón
@@ -55,18 +56,21 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
   const [campeonElegido, setCampeonElegido] = useState(null);
 
   const timersEquipo = useRef([]);
+  const intervaloGiroEquipo = useRef(null);
   const timerRuleta = useRef(null);
   const rafRuleta = useRef(null);
   const carruselRef = useRef(null);
 
-  const limpiarTimersEquipo = () => {
+  const limpiarAnimEquipo = () => {
+    clearInterval(intervaloGiroEquipo.current);
+    intervaloGiroEquipo.current = null;
     timersEquipo.current.forEach((id) => clearTimeout(id));
     timersEquipo.current = [];
   };
 
   useEffect(() => {
     return () => {
-      limpiarTimersEquipo();
+      limpiarAnimEquipo();
       clearTimeout(timerRuleta.current);
       if (rafRuleta.current) cancelAnimationFrame(rafRuleta.current);
     };
@@ -80,35 +84,38 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
     typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const animarBloqueoSecuencial = (nuevasAsignaciones) => {
-    limpiarTimersEquipo();
+  const girarRotacao = () => {
+    if (equipoFijo.length === 0) return;
+    limpiarAnimEquipo();
+    const resultado = sortearRotacao(equipoFijo);
     setClaveAnimEquipo((k) => k + 1);
-    setAsignaciones(nuevasAsignaciones);
+    setAsignaciones(resultado);
 
-    if (prefiereMovimientoReducido() || nuevasAsignaciones.length <= 1) {
-      setFijadosHasta(nuevasAsignaciones.length);
+    if (prefiereMovimientoReducido()) {
+      setFijadosHasta(resultado.length);
       return;
     }
 
     setFijadosHasta(0);
-    nuevasAsignaciones.forEach((_, idx) => {
+    let tick = 0;
+    intervaloGiroEquipo.current = setInterval(() => {
+      tick += 1;
+      setRolesGirando(
+        equipoFijo.map((_, i) => CLAVES_LINEAS[(tick + i * 2) % CLAVES_LINEAS.length]),
+      );
+    }, 65);
+
+    resultado.forEach((_, idx) => {
+      const espera = 480 + idx * 340;
       const id = setTimeout(() => {
         setFijadosHasta(idx + 1);
-      }, 95 * (idx + 1));
+        if (idx === resultado.length - 1) {
+          clearInterval(intervaloGiroEquipo.current);
+          intervaloGiroEquipo.current = null;
+        }
+      }, espera);
       timersEquipo.current.push(id);
     });
-  };
-
-  const girarRotacao = () => {
-    if (equipoFijo.length === 0) return;
-    setRonda(1);
-    animarBloqueoSecuencial(sortearRotacao(equipoFijo));
-  };
-
-  const rotarSiguiente = () => {
-    if (asignaciones.length === 0) return;
-    setRonda((r) => r + 1);
-    animarBloqueoSecuencial(avanzarRotacion(asignaciones));
   };
 
   const irARuletaCampeon = (slug, linea) => {
@@ -155,25 +162,23 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
     if (rafRuleta.current) cancelAnimationFrame(rafRuleta.current);
 
     const ganador = poolCampeones[Math.floor(Math.random() * poolCampeones.length)];
-    const nuevaCinta = construirCinta(poolCampeones, ganador);
-    const anchoContenedor = carruselRef.current?.clientWidth || 520;
-    const centroGanador = INDICE_GANADOR * PASO_CARRUSEL + TARJETA_ANCHO / 2;
-    const destino = -(centroGanador - anchoContenedor / 2);
-
     if (prefiereMovimientoReducido()) {
-      setCinta(nuevaCinta);
+      setCinta([]);
       setGirandoCampeon(false);
-      setDesplazamiento(destino);
       setCampeonElegido(ganador);
       return;
     }
+
+    const nuevaCinta = construirCinta(poolCampeones, ganador);
+    const anchoContenedor = carruselRef.current?.clientWidth || 560;
+    const centroGanador = INDICE_GANADOR * PASO_CARRUSEL + TARJETA_ANCHO / 2;
+    const destino = -(centroGanador - anchoContenedor / 2);
 
     setCampeonElegido(null);
     setGirandoCampeon(false);
     setDesplazamiento(0);
     setCinta(nuevaCinta);
 
-    // Dos cuadros para garantizar que el navegador pinte la posición 0 antes de iniciar la transición.
     rafRuleta.current = requestAnimationFrame(() => {
       rafRuleta.current = requestAnimationFrame(() => {
         setGirandoCampeon(true);
@@ -183,11 +188,13 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
 
     timerRuleta.current = setTimeout(() => {
       setGirandoCampeon(false);
+      setCinta([]);
       setCampeonElegido(ganador);
-    }, DURACION_RULETA_MS + 60);
+    }, DURACION_RULETA_MS + 180);
   };
 
   const splashGanador = campeonElegido ? urlSplashCampeon(ddragon, campeonElegido.id) : null;
+  const mostrarCarrusel = cinta.length > 0 && !campeonElegido;
 
   return (
     <Dialogo
@@ -200,7 +207,7 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
             Rotacao <span className="text-texto-suave">·</span> Líneas y campeones
           </h2>
           <p className="mt-1 text-xs text-texto-suave">
-            Asigna las 5 líneas al azar y avanza la rotación partida a partida, o sortea un campeón en tu línea.
+            Sortea al azar las 5 líneas del equipo para arrancar o elige tu línea manualmente para girar campeón.
           </p>
         </>
       }
@@ -227,38 +234,22 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
 
       {pestana === "equipo" ? (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-borde bg-fondo/50 px-3 py-2">
-            <div className="text-xs text-texto-suave">
-              <span className="font-semibold text-texto">Orden de rotación:</span>{" "}
-              Jungla · Top · Support · ADC · Mid
-            </div>
-            {ronda > 0 && (
-              <span className="cifras rounded border border-sapo/40 bg-sapo/15 px-2 py-0.5 text-xs font-semibold text-sapo">
-                Partida {ronda}
-              </span>
-            )}
-          </div>
-
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs text-texto-suave">
+              Participantes fijos ({equipoFijo.length})
+            </p>
             <button
               type="button"
               disabled={equipoFijo.length === 0 || fijandoEquipo}
               onClick={girarRotacao}
               className="cursor-pointer rounded-md border border-sapo/60 bg-sapo/20 px-4 py-2 text-sm font-semibold text-sapo transition-colors hover:bg-sapo/30 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {fijandoEquipo ? "Sorteando líneas..." : asignaciones.length > 0 ? "Volver a sortear" : "Sortear líneas"}
+              {fijandoEquipo
+                ? "Sorteando líneas..."
+                : asignaciones.length > 0
+                  ? "Volver a sortear"
+                  : "Sortear líneas"}
             </button>
-            {asignaciones.length > 0 && (
-              <button
-                type="button"
-                disabled={fijandoEquipo}
-                onClick={rotarSiguiente}
-                className="cursor-pointer rounded-md border border-borde bg-superficie-alta/70 px-3.5 py-2 text-sm font-medium text-texto transition-colors hover:border-texto-suave disabled:cursor-not-allowed disabled:opacity-50"
-                title="Avanzar en el ciclo: Jungla → Top → Support → ADC → Mid"
-              >
-                Rotar siguiente partida
-              </button>
-            )}
           </div>
 
           {asignaciones.length > 0 ? (
@@ -266,13 +257,15 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
               {asignaciones.map((item, idx) => {
                 const amigo = porSlug.get(item.slug);
                 const fijado = idx < fijadosHasta;
+                const lineaMostrada = fijado ? item.linea : rolesGirando[idx] ?? CLAVES_LINEAS[idx % 5];
+
                 return (
                   <li
                     key={`${claveAnimEquipo}-${item.slug}`}
-                    className={`flex flex-wrap items-center justify-between gap-2 rounded-md border px-3 py-2 transition-opacity ${
+                    className={`flex flex-wrap items-center justify-between gap-2 rounded-md border px-3 py-2 transition-colors ${
                       fijado
-                        ? "rotacao-lock border-borde bg-fondo/80 opacity-100"
-                        : "border-borde/40 bg-fondo/30 opacity-35"
+                        ? "rotacao-lock border-borde bg-fondo/80"
+                        : "border-sapo/45 bg-sapo-fondo/25"
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
@@ -289,14 +282,20 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="marcador min-w-[5.25rem] rounded border border-sapo/40 bg-sapo/15 px-2.5 py-1 text-center text-xs tracking-wide text-sapo">
-                        {fijado ? etiquetaLinea(item.linea) : "···"}
+                      <span
+                        className={`marcador min-w-[5.5rem] rounded border px-2.5 py-1 text-center text-xs tracking-wide ${
+                          fijado
+                            ? "border-sapo/50 bg-sapo/15 text-sapo"
+                            : "rotacao-girando border-sapo/70 bg-sapo/25 text-texto"
+                        }`}
+                      >
+                        {etiquetaLinea(lineaMostrada)}
                       </span>
                       <button
                         type="button"
                         disabled={!fijado}
                         onClick={() => irARuletaCampeon(item.slug, item.linea)}
-                        className="cursor-pointer rounded border border-borde px-2.5 py-1 text-xs text-texto-suave transition-colors hover:border-texto-suave hover:text-texto disabled:cursor-not-allowed disabled:opacity-40"
+                        className="cursor-pointer rounded border border-borde px-2.5 py-1 text-xs text-texto-suave transition-colors hover:border-texto-suave hover:text-texto disabled:cursor-not-allowed disabled:opacity-35"
                       >
                         Elegir campeón
                       </button>
@@ -414,44 +413,46 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
             </p>
             <button
               type="button"
-              disabled={poolCampeones.length === 0 || girandoCampeon}
+              disabled={poolCampeones.length === 0 || girandoCampeon || mostrarCarrusel}
               onClick={girarRuletaCampeon}
               className="cursor-pointer rounded-md border border-sapo/60 bg-sapo/20 px-4 py-2 text-sm font-semibold text-sapo transition-colors hover:bg-sapo/30 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {girandoCampeon ? "Girando ruleta..." : campeonElegido ? "Girar de nuevo" : "Girar ruleta"}
+              {mostrarCarrusel || girandoCampeon
+                ? "Girando ruleta..."
+                : campeonElegido
+                  ? "Girar de nuevo"
+                  : "Girar ruleta"}
             </button>
           </div>
 
-          {/* Pista horizontal de ruleta */}
-          <div
-            ref={carruselRef}
-            className="relative overflow-hidden rounded-lg border border-borde bg-fondo py-4"
-            aria-label="Ruleta horizontal de campeones"
-          >
-            {/* Marcador central fijo */}
+          {/* Pista horizontal: visible únicamente mientras gira la ruleta */}
+          {mostrarCarrusel && (
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-1 left-1/2 z-20 w-[92px] -translate-x-1/2 rounded-md border-2 border-sapo/75 bg-sapo/5 shadow-[0_0_20px_rgba(245,184,61,0.2)]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-1/2 z-20 h-2.5 w-0.5 -translate-x-1/2 bg-sapo"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 left-1/2 z-20 h-2.5 w-0.5 -translate-x-1/2 bg-sapo"
-            />
-            {/* Degradados laterales para integrar bordes sin cortes bruscos */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-fondo to-transparent"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-fondo to-transparent"
-            />
+              ref={carruselRef}
+              className="relative overflow-hidden rounded-lg border border-borde bg-fondo py-4"
+              aria-label="Ruleta horizontal de campeones"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-1 left-1/2 z-20 w-[92px] -translate-x-1/2 rounded-md border-2 border-sapo/80 bg-sapo/5 shadow-[0_0_20px_rgba(245,184,61,0.2)]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-1/2 z-20 h-2.5 w-0.5 -translate-x-1/2 bg-sapo"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 left-1/2 z-20 h-2.5 w-0.5 -translate-x-1/2 bg-sapo"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-fondo to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-fondo to-transparent"
+              />
 
-            {cinta.length > 0 ? (
               <div
                 className="flex will-change-transform"
                 style={{
@@ -462,39 +463,28 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
                     : "none",
                 }}
               >
-                {cinta.map((champ, idx) => {
-                  const esGanadorDetenido = !girandoCampeon && campeonElegido && idx === INDICE_GANADOR;
-                  return (
-                    <div
-                      key={`${champ.id}-${idx}`}
-                      className={`flex shrink-0 flex-col items-center gap-1.5 rounded-md border p-2 ${
-                        esGanadorDetenido
-                          ? "border-sapo/60 bg-sapo-fondo/70"
-                          : "border-borde/70 bg-superficie/90"
-                      }`}
-                      style={{ width: `${TARJETA_ANCHO}px` }}
-                    >
-                      <ImagenDD
-                        src={urlCampeon(ddragon, champ.id)}
-                        alt={champ.nombre}
-                        respaldo={champ.nombre}
-                        tamaño={48}
-                      />
-                      <span className="w-full truncate text-center text-[11px] font-medium text-texto">
-                        {champ.nombre}
-                      </span>
-                    </div>
-                  );
-                })}
+                {cinta.map((champ, idx) => (
+                  <div
+                    key={`${champ.id}-${idx}`}
+                    className="flex shrink-0 flex-col items-center gap-1.5 rounded-md border border-borde/70 bg-superficie/90 p-2"
+                    style={{ width: `${TARJETA_ANCHO}px` }}
+                  >
+                    <ImagenDD
+                      src={urlCampeon(ddragon, champ.id)}
+                      alt={champ.nombre}
+                      respaldo={champ.nombre}
+                      tamaño={48}
+                    />
+                    <span className="w-full truncate text-center text-[11px] font-medium text-texto">
+                      {champ.nombre}
+                    </span>
+                  </div>
+                ))}
               </div>
-            ) : (
-              <div className="flex items-center justify-center py-4 text-xs text-texto-suave">
-                Presiona «Girar ruleta» para sortear un campeón de {etiquetaLinea(lineaManual)}.
-              </div>
-            )}
-          </div>
+            </div>
+          )}
 
-          {campeonElegido && !girandoCampeon && (
+          {campeonElegido && !mostrarCarrusel && (
             <div
               data-resultado-campeon="true"
               className="rotacao-revelar relative overflow-hidden rounded-lg border border-sapo/60 bg-superficie"
