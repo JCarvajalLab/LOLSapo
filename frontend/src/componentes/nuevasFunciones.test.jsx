@@ -77,9 +77,31 @@ describe("ModalRotacao", () => {
           a1: {
             todo: {
               por_linea: {
-                JUNGLE: [{ campeon_id: 32, campeon: "Amumu", partidas: 4, winrate: 50 }],
+                JUNGLE: [
+                  {
+                    campeon_id: 32,
+                    campeon: "Amumu",
+                    partidas: 4,
+                    victorias: 0,
+                    derrotas: 4,
+                    winrate: 0,
+                    kda: 1.45,
+                    promedio_kda: { asesinatos: 2.3, muertes: 6.5, asistencias: 7.1 },
+                  },
+                ],
               },
-              campeones: [{ campeon_id: 32, campeon: "Amumu", partidas: 4, winrate: 50 }],
+              campeones: [
+                {
+                  campeon_id: 32,
+                  campeon: "Amumu",
+                  partidas: 4,
+                  victorias: 0,
+                  derrotas: 4,
+                  winrate: 0,
+                  kda: 1.45,
+                  promedio_kda: { asesinatos: 2.3, muertes: 6.5, asistencias: 7.1 },
+                },
+              ],
             },
           },
         },
@@ -121,7 +143,18 @@ describe("ModalRotacao", () => {
 
       await user.click(screen.getByRole("button", { name: "Girar ruleta" }));
       expect(screen.getByText("Ahri")).toBeInTheDocument();
+      expect(screen.getByText("Sin partidas registradas con este campeón")).toBeInTheDocument();
       expect(screen.queryByLabelText("Ruleta horizontal de campeones")).not.toBeInTheDocument();
+
+      // En Jungla sale Amumu con su winrate, victorias/derrotas y KDA promedio
+      await user.click(screen.getByRole("button", { name: "Jungla" }));
+      await user.click(screen.getByRole("button", { name: "Girar ruleta" }));
+      expect(screen.getByText("Amumu")).toBeInTheDocument();
+      expect(screen.getByText("0% WR")).toBeInTheDocument();
+      expect(screen.getByText("0V")).toBeInTheDocument();
+      expect(screen.getByText("4D")).toBeInTheDocument();
+      expect(screen.getByText("1,45")).toBeInTheDocument();
+      expect(screen.getByText("(2,3 / 6,5 / 7,1)")).toBeInTheDocument();
 
       const btnSonido = screen.getByRole("button", { name: /Silenciar efectos de Rotacao/i });
       expect(btnSonido).toHaveAttribute("aria-pressed", "true");

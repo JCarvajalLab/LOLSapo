@@ -85,4 +85,82 @@ describe("rotacao", () => {
     expect(top.campeones.map((c) => c.nombre)).toEqual(["Amumu", "Ahri"]);
     expect(top.usadoRespaldoHistorial).toBe(true);
   });
+
+  it("expone victorias, derrotas, winrate, kda y promedioKda con y sin soloJugados cuando hay jugador", () => {
+    const ddragon = {
+      campeones: {
+        32: { id: "Amumu", nombre: "Amumu", posiciones: ["JUNGLE"] },
+        64: { id: "LeeSin", nombre: "Lee Sin", posiciones: ["JUNGLE"] },
+      },
+    };
+    const campeonesStats = {
+      por_amigo: {
+        sapito: {
+          todo: {
+            por_linea: {
+              JUNGLE: [
+                {
+                  campeon_id: 32,
+                  campeon: "Amumu",
+                  partidas: 4,
+                  victorias: 0,
+                  derrotas: 4,
+                  winrate: 0.0,
+                  kda: 1.45,
+                  promedio_kda: { asesinatos: 2.3, muertes: 6.5, asistencias: 7.1 },
+                },
+              ],
+            },
+            campeones: [
+              {
+                campeon_id: 32,
+                campeon: "Amumu",
+                partidas: 6,
+                victorias: 2,
+                derrotas: 4,
+                winrate: 33.3,
+                kda: 2.1,
+                promedio_kda: { asesinatos: 3.0, muertes: 5.0, asistencias: 7.5 },
+              },
+            ],
+          },
+        },
+      },
+    };
+
+    const enCatalogo = campeonesPorPool({
+      ddragon,
+      campeonesStats,
+      linea: "JUNGLE",
+      slugAmigo: "sapito",
+      soloJugados: false,
+    });
+    const amumuCat = enCatalogo.campeones.find((c) => c.id === "32");
+    const leeCat = enCatalogo.campeones.find((c) => c.id === "64");
+
+    expect(amumuCat).toMatchObject({
+      partidas: 4,
+      victorias: 0,
+      derrotas: 4,
+      winrate: 0,
+      kda: 1.45,
+      promedioKda: { asesinatos: 2.3, muertes: 6.5, asistencias: 7.1 },
+    });
+    expect(leeCat.partidas).toBeUndefined();
+
+    const soloJugados = campeonesPorPool({
+      ddragon,
+      campeonesStats,
+      linea: "JUNGLE",
+      slugAmigo: "sapito",
+      soloJugados: true,
+    });
+    expect(soloJugados.campeones[0]).toMatchObject({
+      partidas: 4,
+      victorias: 0,
+      derrotas: 4,
+      winrate: 0,
+      kda: 1.45,
+    });
+  });
 });

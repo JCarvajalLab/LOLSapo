@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { urlCampeon, urlIconoPerfil, urlSplashCampeon } from "../logica/ddragon.js";
+import { claseWinrate, esNumero } from "../logica/formato.js";
 import {
   campeonesPorPool,
   etiquetaLinea,
@@ -14,6 +15,11 @@ import {
 } from "../logica/sonidoRotacao.js";
 import { Dialogo } from "./Dialogo.jsx";
 import { ImagenDD } from "./ImagenDD.jsx";
+
+function fmtDecimal(num, decimales = 1) {
+  if (!esNumero(num)) return null;
+  return num.toFixed(decimales).replace(".", ",");
+}
 
 const PESTANAS = [
   { clave: "equipo", etiqueta: "Rotacao en equipo" },
@@ -611,9 +617,46 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
                   <p className="marcador mt-0.5 truncate text-2xl text-texto">
                     {campeonElegido.nombre}
                   </p>
-                  {campeonElegido.partidas ? (
+                  {campeonElegido.partidas > 0 ? (
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs cifras">
+                      {esNumero(campeonElegido.winrate) && (
+                        <span className={`font-semibold ${claseWinrate(campeonElegido.winrate)}`}>
+                          {Math.round(campeonElegido.winrate)}% WR
+                        </span>
+                      )}
+                      {esNumero(campeonElegido.victorias) && esNumero(campeonElegido.derrotas) ? (
+                        <span className="font-medium text-texto-suave">
+                          <span className="text-victoria">{campeonElegido.victorias}V</span>
+                          {" - "}
+                          <span className="text-derrota">{campeonElegido.derrotas}D</span>
+                        </span>
+                      ) : (
+                        <span className="text-texto-suave">
+                          {campeonElegido.partidas}{" "}
+                          {campeonElegido.partidas === 1 ? "partida" : "partidas"}
+                        </span>
+                      )}
+                      {(esNumero(campeonElegido.kda) || campeonElegido.promedioKda) && (
+                        <span className="text-texto-suave">
+                          KDA{" "}
+                          {esNumero(campeonElegido.kda) && (
+                            <span className="font-semibold text-texto">
+                              {fmtDecimal(campeonElegido.kda, 2)}
+                            </span>
+                          )}
+                          {campeonElegido.promedioKda && (
+                            <span className="ml-1 text-texto-suave/85">
+                              ({fmtDecimal(campeonElegido.promedioKda.asesinatos, 1)} /{" "}
+                              {fmtDecimal(campeonElegido.promedioKda.muertes, 1)} /{" "}
+                              {fmtDecimal(campeonElegido.promedioKda.asistencias, 1)})
+                            </span>
+                          )}
+                        </span>
+                      )}
+                    </div>
+                  ) : slugJugador ? (
                     <p className="mt-1 text-xs text-texto-suave">
-                      {campeonElegido.partidas} partidas registradas con este campeón
+                      Sin partidas registradas con este campeón
                     </p>
                   ) : null}
                 </div>

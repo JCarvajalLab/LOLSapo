@@ -51,6 +51,33 @@ export function avanzarRotacion(asignaciones) {
   }));
 }
 
+function extraerStats(c) {
+  if (!c) return {};
+  return {
+    partidas: c.partidas ?? 0,
+    victorias: c.victorias ?? null,
+    derrotas: c.derrotas ?? null,
+    winrate: c.winrate ?? null,
+    kda: c.kda ?? null,
+    promedioKda: c.promedio_kda ?? null,
+  };
+}
+
+function mapaStatsJugador(campeonesStats, slugAmigo, linea) {
+  const statsPorId = new Map();
+  if (!slugAmigo) return statsPorId;
+  const bloque = campeonesStats?.por_amigo?.[slugAmigo]?.todo;
+  const generales = Array.isArray(bloque?.campeones) ? bloque.campeones : [];
+  const enLinea = Array.isArray(bloque?.por_linea?.[linea]) ? bloque.por_linea[linea] : [];
+  for (const c of generales) {
+    statsPorId.set(String(c.campeon_id), c);
+  }
+  for (const c of enLinea) {
+    statsPorId.set(String(c.campeon_id), c);
+  }
+  return statsPorId;
+}
+
 /**
  * Devuelve los campeones disponibles para la ruleta de campeón según la línea elegida,
  * si hay un jugador seleccionado y si se activó «Solo campeones jugados».
@@ -75,8 +102,7 @@ export function campeonesPorPool({
     const mapear = (c) => ({
       id: String(c.campeon_id),
       nombre: nombreCampeon(ddragon, c.campeon_id, c.campeon),
-      partidas: c.partidas ?? 0,
-      winrate: c.winrate ?? null,
+      ...extraerStats(c),
     });
 
     const vistos = new Set();
@@ -94,6 +120,7 @@ export function campeonesPorPool({
     };
   }
 
+  const statsPorId = mapaStatsJugador(campeonesStats, slugAmigo, linea);
   const catalogo = ddragon?.campeones ?? {};
   const entradas = Object.entries(catalogo);
   const algunoConPosiciones = entradas.some(
@@ -108,6 +135,7 @@ export function campeonesPorPool({
     .map(([id, info]) => ({
       id: String(id),
       nombre: info?.nombre || info?.id || String(id),
+      ...extraerStats(statsPorId.get(String(id))),
     }))
     .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
 
