@@ -165,6 +165,13 @@ function VistaLol({ datos, error, ahora, abiertos, alternar, abrir, enfocar }) {
       <SeccionDestacadosSemana destacados={datos.destacados} amigos={datos.amigos} ddragon={datos.ddragon} ahora={ahora} />
       <SeccionDestacadosMes destacados={datos.destacados} amigos={datos.amigos} ddragon={datos.ddragon} ahora={ahora} />
 
+      <SeccionDestacadosAnual
+        destacados={datos.destacados}
+        amigos={datos.amigos}
+        ddragon={datos.ddragon}
+        ahora={ahora}
+      />
+
       <SeccionCampeones
         campeones={datos.campeones}
         records={datos.records}
@@ -173,13 +180,6 @@ function VistaLol({ datos, error, ahora, abiertos, alternar, abrir, enfocar }) {
         onVerDetalle={(config) => setConfigModalCampeones(config || {})}
         onVerRecords={(config) => setConfigModalRecords(config || {})}
         refBoton={refBotonCampeones}
-      />
-
-      <SeccionDestacadosAnual
-        destacados={datos.destacados}
-        amigos={datos.amigos}
-        ddragon={datos.ddragon}
-        ahora={ahora}
       />
 
       <div className="grid gap-x-8 gap-y-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start">

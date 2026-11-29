@@ -3,6 +3,7 @@ import {
   DEFINICION_METRICAS,
   CATEGORIAS_INFO,
   obtenerBloqueRecords,
+  periodosRecords,
   recordsDestacadosTarjeta,
   compararRecords,
 } from "./records.js";
@@ -267,5 +268,14 @@ describe("records logic", () => {
       expect(resultado.marcador.victoriasA).toBe(1);
       expect(resultado.marcador.victoriasB).toBe(1);
     });
+  });
+
+  it("periodosRecords arma años dinámicos en 2027", () => {
+    expect(periodosRecords({ anio_actual: 2027, anios: [2027, 2026] })).toEqual([
+      { clave: "dias_30", etiqueta: "30 días" },
+      { clave: "dias_90", etiqueta: "90 días" },
+      { clave: "anio_2027", etiqueta: "2027" },
+      { clave: "anio_2026", etiqueta: "2026" },
+    ]);
   });
 });

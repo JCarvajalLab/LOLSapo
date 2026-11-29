@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   LINEAS,
   campeonesPrincipalesAmigos,
+  etiquetaPeriodoCampeones,
   listaCampeones,
   obtenerBloqueCampeones,
   PERIODOS,
+  periodosCampeones,
   resumenLineas,
 } from "./campeones.js";
 
@@ -112,9 +114,17 @@ describe("campeones logic", () => {
     expect(tops[1].amigo_nombre).toBe("Johnadis");
   });
 
-  it("constantes definidas", () => {
+  it("constantes definidas y periodos dinámicos por año", () => {
     expect(PERIODOS).toHaveLength(3);
     expect(PERIODOS.map((p) => p.clave)).toEqual(["dias_30", "dias_90", "todo"]);
     expect(LINEAS).toHaveLength(5);
+
+    expect(periodosCampeones({ anios: [2027, 2026] })).toEqual([
+      { clave: "dias_30", etiqueta: "30 días" },
+      { clave: "dias_90", etiqueta: "90 días" },
+      { clave: "anio_2027", etiqueta: "2027" },
+      { clave: "anio_2026", etiqueta: "2026" },
+    ]);
+    expect(etiquetaPeriodoCampeones("anio_2027")).toBe("2027");
   });
 });

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { obtenerBloqueCampeones, resumenLineas } from "../logica/campeones.js";
+import { obtenerBloqueCampeones, periodosCampeones, resumenLineas } from "../logica/campeones.js";
 import { IconoPosicion } from "./IconoPosicion.jsx";
 
 const CONFIG_ROLES = {
@@ -164,16 +164,18 @@ export function TarjetaRoles({ campeones, amigos, onVerDetalle }) {
             </h3>
           </div>
 
-          {/* Selector de período fijado en: 30 días, 90 días, 2026 */}
+          {/* Selector de período dinámico: 30 días, 90 días y años disponibles */}
           <select
             value={periodo}
             onChange={(e) => setPeriodo(e.target.value)}
             aria-label="Filtrar por período"
             className="rounded border border-borde/70 bg-fondo px-2 py-0.5 text-[11px] font-medium text-texto focus:border-sapo focus:outline-none transition-colors cursor-pointer"
           >
-            <option value="dias_30">30 días</option>
-            <option value="dias_90">90 días</option>
-            <option value="todo">2026</option>
+            {periodosCampeones(campeones).map((op) => (
+              <option key={op.clave} value={op.clave}>
+                {op.etiqueta}
+              </option>
+            ))}
           </select>
         </div>
 
