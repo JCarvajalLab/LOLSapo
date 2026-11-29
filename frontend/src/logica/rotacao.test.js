@@ -86,11 +86,12 @@ describe("rotacao", () => {
     expect(top.usadoRespaldoHistorial).toBe(true);
   });
 
-  it("expone victorias, derrotas, winrate, kda y promedioKda con y sin soloJugados cuando hay jugador", () => {
+  it("expone victorias, derrotas, winrate, kda y promedioKda con y sin soloJugados solo para la línea elegida", () => {
     const ddragon = {
       campeones: {
         32: { id: "Amumu", nombre: "Amumu", posiciones: ["JUNGLE"] },
         64: { id: "LeeSin", nombre: "Lee Sin", posiciones: ["JUNGLE"] },
+        78: { id: "Poppy", nombre: "Poppy", posiciones: ["JUNGLE", "UTILITY"] },
       },
     };
     const campeonesStats = {
@@ -110,6 +111,18 @@ describe("rotacao", () => {
                   promedio_kda: { asesinatos: 2.3, muertes: 6.5, asistencias: 7.1 },
                 },
               ],
+              UTILITY: [
+                {
+                  campeon_id: 78,
+                  campeon: "Poppy",
+                  partidas: 5,
+                  victorias: 4,
+                  derrotas: 1,
+                  winrate: 80.0,
+                  kda: 4.2,
+                  promedio_kda: { asesinatos: 3.0, muertes: 2.5, asistencias: 7.5 },
+                },
+              ],
             },
             campeones: [
               {
@@ -121,6 +134,15 @@ describe("rotacao", () => {
                 winrate: 33.3,
                 kda: 2.1,
                 promedio_kda: { asesinatos: 3.0, muertes: 5.0, asistencias: 7.5 },
+              },
+              {
+                campeon_id: 78,
+                campeon: "Poppy",
+                partidas: 5,
+                victorias: 4,
+                derrotas: 1,
+                winrate: 80.0,
+                kda: 4.2,
               },
             ],
           },
@@ -137,6 +159,7 @@ describe("rotacao", () => {
     });
     const amumuCat = enCatalogo.campeones.find((c) => c.id === "32");
     const leeCat = enCatalogo.campeones.find((c) => c.id === "64");
+    const poppyJgCat = enCatalogo.campeones.find((c) => c.id === "78");
 
     expect(amumuCat).toMatchObject({
       partidas: 4,
@@ -147,6 +170,8 @@ describe("rotacao", () => {
       promedioKda: { asesinatos: 2.3, muertes: 6.5, asistencias: 7.1 },
     });
     expect(leeCat.partidas).toBeUndefined();
+    expect(poppyJgCat.partidas).toBeUndefined();
+    expect(poppyJgCat.winrate).toBeUndefined();
 
     const soloJugados = campeonesPorPool({
       ddragon,

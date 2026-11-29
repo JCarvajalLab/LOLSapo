@@ -66,12 +66,8 @@ function extraerStats(c) {
 function mapaStatsJugador(campeonesStats, slugAmigo, linea) {
   const statsPorId = new Map();
   if (!slugAmigo) return statsPorId;
-  const bloque = campeonesStats?.por_amigo?.[slugAmigo]?.todo;
-  const generales = Array.isArray(bloque?.campeones) ? bloque.campeones : [];
-  const enLinea = Array.isArray(bloque?.por_linea?.[linea]) ? bloque.por_linea[linea] : [];
-  for (const c of generales) {
-    statsPorId.set(String(c.campeon_id), c);
-  }
+  const enLinea = campeonesStats?.por_amigo?.[slugAmigo]?.todo?.por_linea?.[linea];
+  if (!Array.isArray(enLinea)) return statsPorId;
   for (const c of enLinea) {
     statsPorId.set(String(c.campeon_id), c);
   }

@@ -656,7 +656,7 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
                     </div>
                   ) : slugJugador ? (
                     <p className="mt-1 text-xs text-texto-suave">
-                      Sin partidas registradas con este campeón
+                      Sin partidas registradas en {etiquetaLinea(lineaManual)}
                     </p>
                   ) : null}
                 </div>

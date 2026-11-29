@@ -143,7 +143,7 @@ describe("ModalRotacao", () => {
 
       await user.click(screen.getByRole("button", { name: "Girar ruleta" }));
       expect(screen.getByText("Ahri")).toBeInTheDocument();
-      expect(screen.getByText("Sin partidas registradas con este campeón")).toBeInTheDocument();
+      expect(screen.getByText("Sin partidas registradas en Mid")).toBeInTheDocument();
       expect(screen.queryByLabelText("Ruleta horizontal de campeones")).not.toBeInTheDocument();
 
       // En Jungla sale Amumu con su winrate, victorias/derrotas y KDA promedio
