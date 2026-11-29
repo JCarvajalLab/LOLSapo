@@ -16,7 +16,7 @@ const BLOQUES_ANUALES = [
 ];
 
 /**
- * Sección de Estadísticas Anuales (debajo de Estadísticas Generales).
+ * Sección de Estadísticas Anuales (arriba de Estadísticas Generales).
  * Permite cambiar de año cuando comienza un nuevo año calendario (ej. ver 2026 desde el 1 de enero de 2027).
  */
 export function SeccionDestacadosAnual({ destacados, amigos, ddragon, ahora }) {

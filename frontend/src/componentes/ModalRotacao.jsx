@@ -287,9 +287,11 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
             return (
               <button
                 key={p.clave}
+                id={`tab-rotacao-${p.clave}`}
                 type="button"
                 role="tab"
                 aria-selected={activo}
+                aria-controls={`panel-rotacao-${p.clave}`}
                 onClick={() => setPestana(p.clave)}
                 className="segmento min-h-9 cursor-pointer"
               >
@@ -304,10 +306,10 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
           onClick={alternarSonido}
           aria-pressed={sonidoActivo}
           aria-label={sonidoActivo ? "Silenciar efectos de Rotacao" : "Activar efectos de Rotacao"}
-          className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-oro ${
+          className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-sapo ${
             sonidoActivo
-              ? "border-oro/40 bg-oro/10 text-oro hover:bg-oro/20"
-              : "border-borde bg-tarjeta-2 text-texto-suave hover:text-texto"
+              ? "border-sapo/40 bg-sapo/10 text-sapo hover:bg-sapo/20"
+              : "border-borde bg-fondo/60 text-texto-suave hover:text-texto"
           }`}
         >
           <svg
@@ -338,7 +340,12 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
       </div>
 
       {pestana === "equipo" ? (
-        <div className="space-y-4">
+        <div
+          role="tabpanel"
+          id="panel-rotacao-equipo"
+          aria-labelledby="tab-rotacao-equipo"
+          className="space-y-4"
+        >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs text-texto-suave">
               Participantes fijos ({equipoFijo.length})
@@ -358,7 +365,7 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
           </div>
 
           {asignaciones.length > 0 ? (
-            <ul className="space-y-2" aria-label="Líneas asignadas">
+            <ul className="space-y-2" aria-label="Asignación actual de líneas" aria-live="polite">
               {asignaciones.map((item, idx) => {
                 const amigo = porSlug.get(item.slug);
                 const fijado = idx < fijadosHasta;
@@ -438,7 +445,12 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
           )}
         </div>
       ) : (
-        <div className="space-y-4">
+        <div
+          role="tabpanel"
+          id="panel-rotacao-campeon"
+          aria-labelledby="tab-rotacao-campeon"
+          className="space-y-4"
+        >
           <div>
             <p className="mb-2 text-xs font-medium text-texto-suave">
               1. Elige la línea manualmente:
@@ -592,6 +604,7 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
           {campeonElegido && !mostrarCarrusel && (
             <div
               data-resultado-campeon="true"
+              aria-live="polite"
               className="rotacao-revelar relative overflow-hidden rounded-lg border border-sapo/60 bg-superficie"
             >
               {splashGanador && (
