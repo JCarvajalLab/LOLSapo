@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  OPCIONES_PERIODOS,
   fechaRecord,
   obtenerBloqueRecords,
+  periodosRecords,
   recordsDestacadosTarjeta,
   valorRecord,
 } from "../logica/records.js";
@@ -93,14 +93,14 @@ export function TarjetaRecords({ records, amigos = [], ddragon, onVerRecords }) 
             </h3>
           </div>
 
-          {/* Selector de período: 30 días (1°), 90 días (2°), 2026 (3°) */}
+          {/* Selector de período dinámico: 30 días, 90 días y años disponibles */}
           <select
             value={periodo}
             onChange={(e) => setPeriodo(e.target.value)}
             aria-label="Filtrar récords por período"
             className="rounded border border-borde/70 bg-fondo px-2 py-0.5 text-[11px] font-medium text-texto focus:border-sapo focus:outline-none transition-colors cursor-pointer"
           >
-            {OPCIONES_PERIODOS.map((op) => (
+            {periodosRecords(records).map((op) => (
               <option key={op.clave} value={op.clave}>
                 {op.etiqueta}
               </option>

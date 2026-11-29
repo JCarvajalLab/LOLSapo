@@ -83,6 +83,9 @@ def inicio_de_la_semana(ahora_ms: int) -> int:
 HORA_INICIO_MES = 1
 DIAS_MES_ANTERIOR = 3
 PRIMER_MES = (2026, 10)  # antes de octubre de 2026 no hay registro completo
+PRIMER_ANIO = 2026
+TOP_ANUAL_GLOBAL = 20
+TOP_ANUAL_JUGADOR = 10
 MESES = (
     "enero",
     "febrero",
@@ -267,6 +270,73 @@ def _destacado(ganadores: list[str], resumenes: dict, campos: tuple[str, ...]) -
     return {"amigos": ganadores, **{c: datos[c] for c in campos}}
 
 
+def _rango_anio(anio: int) -> tuple[int, int]:
+    """Inicio (1 de enero 01:00 de Chile) y fin (1 de enero 01:00 del año siguiente) en ms."""
+    inicio = datetime(anio, 1, 1, HORA_INICIO_MES, tzinfo=ZONA)
+    fin = datetime(anio + 1, 1, 1, HORA_INICIO_MES, tzinfo=ZONA)
+    return _ms(inicio), _ms(fin)
+
+
+def _calcular_anual(
+    partidas_por_amigo: dict[str, Iterable[dict]], mapa: MapaModos, ahora_ms: int
+) -> dict:
+    """Destacados anuales (solo partidas en grupo Normal/Ranked) desde PRIMER_ANIO hasta hoy."""
+    anio_actual = max(_en_chile(ahora_ms).year, PRIMER_ANIO)
+    primer_inicio, _ = _rango_anio(PRIMER_ANIO)
+    validas = {s: partidas_validas(p, mapa, primer_inicio) for s, p in partidas_por_amigo.items()}
+    en_grupo = {
+        s: [p for p in partidas if _en_grupo_actual(p, validas)] for s, partidas in validas.items()
+    }
+
+    anios: dict[str, dict] = {}
+    for anio in range(anio_actual, PRIMER_ANIO - 1, -1):
+        desde_ms, hasta_ms = _rango_anio(anio)
+        actuaciones = {
+            s: [p for p in ps if desde_ms <= p["fecha"] < hasta_ms] for s, ps in en_grupo.items()
+        }
+        anios[str(anio)] = {
+            "anio": anio,
+            "desde": desde_ms,
+            "hasta": hasta_ms,
+            "cerrado": ahora_ms >= hasta_ms,
+            "mejor_jugador_anio": _partida_destacada(actuaciones, mapa, mejor=True),
+            "peor_jugador_anio": _partida_destacada(actuaciones, mapa, mejor=False),
+            "tops_global": {
+                "mejor_jugador_anio": [
+                    _entrada_partida(s, p, mapa)
+                    for s, p in _partidas_ordenadas(actuaciones, mejor=True)[:TOP_ANUAL_GLOBAL]
+                ],
+                "peor_jugador_anio": [
+                    _entrada_partida(s, p, mapa)
+                    for s, p in _partidas_ordenadas(actuaciones, mejor=False)[:TOP_ANUAL_GLOBAL]
+                ],
+            },
+            "tops_por_jugador": {
+                "mejor_jugador_anio": {
+                    s: [
+                        _entrada_partida(s, p, mapa)
+                        for p in sorted(ps, key=lambda x: _orden_partida(s, x, mejor=True))[
+                            :TOP_ANUAL_JUGADOR
+                        ]
+                    ]
+                    for s, ps in actuaciones.items()
+                    if ps
+                },
+                "peor_jugador_anio": {
+                    s: [
+                        _entrada_partida(s, p, mapa)
+                        for p in sorted(ps, key=lambda x: _orden_partida(s, x, mejor=False))[
+                            :TOP_ANUAL_JUGADOR
+                        ]
+                    ]
+                    for s, ps in actuaciones.items()
+                    if ps
+                },
+            },
+        }
+    return {"anio_actual": anio_actual, "anios": anios}
+
+
 def calcular_destacados(
     partidas_por_amigo: dict[str, Iterable[dict]], mapa: MapaModos, ahora_ms: int
 ) -> dict:
@@ -336,6 +406,7 @@ def calcular_destacados(
             "mejor_jugador_mes": _top_global(del_mes, mapa, mejor=True),
             "peor_jugador_mes": _top_global(del_mes, mapa, mejor=False),
         },
+        "anual": _calcular_anual(partidas_por_amigo, mapa, ahora_ms),
     }
 
 

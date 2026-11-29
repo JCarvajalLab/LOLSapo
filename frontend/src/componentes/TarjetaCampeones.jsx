@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { nombreCampeon, urlCampeon } from "../logica/ddragon.js";
 import { claseWinrate } from "../logica/formato.js";
-import { campeonesPrincipalesAmigos } from "../logica/campeones.js";
+import { campeonesPrincipalesAmigos, periodosCampeones } from "../logica/campeones.js";
 import { ImagenDD } from "./ImagenDD.jsx";
 
 /**
@@ -46,9 +46,11 @@ export function TarjetaCampeones({ campeones, amigos, ddragon, onVerDetalle, ref
               aria-label="Filtrar campeones por período"
               className="rounded border border-borde/70 bg-fondo px-2 py-0.5 text-[11px] font-medium text-texto focus:border-sapo focus:outline-none transition-colors cursor-pointer"
             >
-              <option value="dias_30">30 días</option>
-              <option value="dias_90">90 días</option>
-              <option value="todo">2026</option>
+              {periodosCampeones(campeones).map((p) => (
+                <option key={p.clave} value={p.clave}>
+                  {p.etiqueta}
+                </option>
+              ))}
             </select>
           </div>
         </div>

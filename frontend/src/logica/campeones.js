@@ -6,6 +6,42 @@ export const PERIODOS = [
   { clave: "todo", etiqueta: "2026" },
 ];
 
+/**
+ * Períodos dinámicos para Campeones y Estadísticas básicas:
+ * 30 días, 90 días y los años calendario disponibles (ej. 2027, 2026).
+ * Si el JSON no trae `anios` (archivos viejos / fixtures), conserva el respaldo `todo -> 2026`.
+ */
+export function periodosCampeones(campeones) {
+  const base = [
+    { clave: "dias_30", etiqueta: "30 días" },
+    { clave: "dias_90", etiqueta: "90 días" },
+  ];
+  const anios = Array.isArray(campeones?.anios) ? campeones.anios : [];
+  const filtrados = anios.filter((a) => Number.isInteger(a) && a >= 2026);
+  if (filtrados.length === 0) {
+    return [...base, { clave: "todo", etiqueta: "2026" }];
+  }
+  return [...base, ...filtrados.map((a) => ({ clave: `anio_${a}`, etiqueta: String(a) }))];
+}
+
+export function etiquetaPeriodoCampeones(clave) {
+  if (clave === "dias_30") return "30 días";
+  if (clave === "dias_90") return "90 días";
+  if (clave === "todo") return "2026";
+  if (typeof clave === "string" && clave.startsWith("anio_")) return clave.slice(5);
+  return String(clave ?? "");
+}
+
+export function subtituloPeriodoCampeones(clave) {
+  if (clave === "dias_30") return "últimos 30 días";
+  if (clave === "dias_90") return "últimos 90 días";
+  if (clave === "todo") return "temporada 2026";
+  if (typeof clave === "string" && clave.startsWith("anio_")) {
+    return `temporada ${clave.slice(5)}`;
+  }
+  return String(clave ?? "");
+}
+
 export const LINEAS = [
   { clave: "TOP", nombre: "Superior", alias: "Top" },
   { clave: "JUNGLE", nombre: "Jungla", alias: "Jg" },

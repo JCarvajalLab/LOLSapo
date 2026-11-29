@@ -7,6 +7,23 @@ export const OPCIONES_PERIODOS = [
   { clave: "anio_2026", etiqueta: "2026" },
 ];
 
+/**
+ * Períodos dinámicos para Récords y Marcas: 30 días, 90 días y los años calendario disponibles.
+ */
+export function periodosRecords(records) {
+  const base = [
+    { clave: "dias_30", etiqueta: "30 días" },
+    { clave: "dias_90", etiqueta: "90 días" },
+  ];
+  const anios = Array.isArray(records?.anios) ? records.anios : [];
+  const filtrados = anios.filter((a) => Number.isInteger(a) && a >= 2026);
+  if (filtrados.length === 0) {
+    const anio = Number.isInteger(records?.anio_actual) ? records.anio_actual : 2026;
+    return [...base, { clave: `anio_${anio}`, etiqueta: String(anio) }];
+  }
+  return [...base, ...filtrados.map((a) => ({ clave: `anio_${a}`, etiqueta: String(a) }))];
+}
+
 export function valorRecord(item) {
   if (!item) return "—";
   if (item.valor !== undefined && item.valor !== null) return String(item.valor);

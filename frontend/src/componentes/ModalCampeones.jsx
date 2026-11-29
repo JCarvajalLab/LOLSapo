@@ -1,17 +1,19 @@
 import { useMemo, useState } from "react";
-import { LINEAS, PERIODOS, listaCampeones, obtenerBloqueCampeones, resumenLineas } from "../logica/campeones.js";
+import {
+  LINEAS,
+  etiquetaPeriodoCampeones,
+  listaCampeones,
+  obtenerBloqueCampeones,
+  periodosCampeones,
+  resumenLineas,
+  subtituloPeriodoCampeones,
+} from "../logica/campeones.js";
 import { nombreCampeon, urlCampeon, urlIconoPerfil } from "../logica/ddragon.js";
 import { Dialogo } from "./Dialogo.jsx";
 import { IconoPosicion } from "./IconoPosicion.jsx";
 import { ImagenDD } from "./ImagenDD.jsx";
 
 const ID_TITULO = "titulo-modal-campeones";
-
-const TEXTOS_PERIODOS = {
-  dias_30: "30 días",
-  dias_90: "90 días",
-  todo: "2026",
-};
 
 const SUBTITULOS_PERIODOS = {
   dias_30: "últimos 30 días",
@@ -172,7 +174,7 @@ export function ModalCampeones({
             </div>
           </div>
           <p className="text-xs text-texto-suave">
-            Partidas registradas en Normal y Ranked · {SUBTITULOS_PERIODOS[periodo] || periodo}
+            Partidas registradas en Normal y Ranked · {subtituloPeriodoCampeones(periodo)}
           </p>
         </div>
       }
@@ -233,7 +235,7 @@ export function ModalCampeones({
             Período
           </div>
           <div role="group" aria-label="Período" className="segmentos">
-            {PERIODOS.map((p) => {
+            {periodosCampeones(campeones).map((p) => {
               const activo = p.clave === periodo;
               return (
                 <button
@@ -243,7 +245,7 @@ export function ModalCampeones({
                   onClick={() => setPeriodo(p.clave)}
                   className="segmento min-h-8 text-xs"
                 >
-                  {TEXTOS_PERIODOS[p.clave] || p.etiqueta}
+                  {etiquetaPeriodoCampeones(p.clave)}
                 </button>
               );
             })}

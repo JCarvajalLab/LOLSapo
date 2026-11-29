@@ -131,3 +131,47 @@ def test_calcular_estadisticas_campeones_filtra_modos_y_periodos():
     assert res_lineas["MIDDLE"]["partidas"] == 2
     assert res_lineas["MIDDLE"]["porcentaje"] == 100.0
     assert res_lineas["TOP"]["partidas"] == 0
+
+
+def test_calcular_estadisticas_campeones_separa_anios_en_2027():
+    from datetime import UTC, datetime
+
+    mapa = crear_mapa()
+    f_2026 = int(datetime(2026, 11, 10, 15, 0, tzinfo=UTC).timestamp() * 1000)
+    f_2027 = int(datetime(2027, 1, 5, 15, 0, tzinfo=UTC).timestamp() * 1000)
+    ahora_2027 = int(datetime(2027, 1, 10, 18, 0, tzinfo=UTC).timestamp() * 1000)
+
+    p_2026 = {
+        "id": "m26",
+        "fecha": f_2026,
+        "queue_id": 420,
+        "campeon_id": 112,
+        "campeon": "Viktor",
+        "resultado": "victoria",
+        "asesinatos": 5,
+        "muertes": 2,
+        "asistencias": 5,
+        "duracion": 1800,
+        "participantes": [{"amigo": "john", "posicion": "MIDDLE"}],
+    }
+    p_2027 = {
+        "id": "m27",
+        "fecha": f_2027,
+        "queue_id": 420,
+        "campeon_id": 103,
+        "campeon": "Ahri",
+        "resultado": "derrota",
+        "asesinatos": 3,
+        "muertes": 4,
+        "asistencias": 2,
+        "duracion": 1600,
+        "participantes": [{"amigo": "john", "posicion": "MIDDLE"}],
+    }
+
+    stats = calcular_estadisticas_campeones({"john": [p_2026, p_2027]}, mapa, ahora_2027)
+    assert stats["anio_actual"] == 2027
+    assert stats["anios"] == [2027, 2026]
+    assert stats["global"]["anio_2027"]["campeones"][0]["campeon"] == "Ahri"
+    assert stats["global"]["anio_2027"]["total_partidas"] == 1
+    assert stats["global"]["anio_2026"]["campeones"][0]["campeon"] == "Viktor"
+    assert stats["global"]["anio_2026"]["total_partidas"] == 1

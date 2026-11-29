@@ -17,8 +17,23 @@ from .registro import escribir_json_atomico
 from .validacion import DatoInvalido, texto_limpio
 
 URL_DDRAGON = "https://ddragon.leagueoflegends.com"
+URL_ROLES_MERAKI = (
+    "https://cdn.merakianalytics.com/riot/lol/resources/latest/en-US/championrates.json"
+)
+URL_CAMPEONES_MERAKI = (
+    "https://cdn.merakianalytics.com/riot/lol/resources/latest/en-US/champions.json"
+)
+POSICIONES_VALIDAS = ("TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY")
+_MAPA_POS_MERAKI = {
+    "TOP": "TOP",
+    "JUNGLE": "JUNGLE",
+    "MIDDLE": "MIDDLE",
+    "BOTTOM": "BOTTOM",
+    "SUPPORT": "UTILITY",
+    "UTILITY": "UTILITY",
+}
 IDIOMA = "es_MX"
-VERSION_CACHE = 3
+VERSION_CACHE = 5
 
 _PATRON_VERSION = re.compile(r"[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}")
 _PATRON_ID = re.compile(r"[A-Za-z0-9_]{1,40}")
@@ -154,6 +169,67 @@ _ARCHIVOS = {
 }
 
 
+def _obtener_posiciones_meraki(
+    sesion: requests.Session, timeout: float = 10.0
+) -> dict[str, list[str]]:
+    """Combina posiciones de `championrates.json` y `champions.json` de Meraki Analytics.
+
+    Prioriza el orden por `playRate` descendente de `championrates.json` y agrega roles válidos
+    que solo aparecen en `champions.json` (como `SUPPORT -> UTILITY`) para ampliar la cobertura.
+    """
+    cabeceras = {"User-Agent": f"LOLSapo/{__version__}"}
+    roles: dict[str, list[str]] = {}
+
+    def _descargar_meraki(url: str):
+        try:
+            respuesta = sesion.get(url, headers=cabeceras, timeout=timeout, allow_redirects=False)
+            respuesta.raise_for_status()
+            return respuesta.json()
+        except (requests.RequestException, ValueError) as error:
+            log.warning(
+                "No se pudieron consultar roles de Meraki (%s en %s)",
+                type(error).__name__,
+                url.rsplit("/", 1)[-1],
+            )
+            return None
+
+    cuerpo_rates = _descargar_meraki(URL_ROLES_MERAKI)
+    datos_rates = cuerpo_rates.get("data") if isinstance(cuerpo_rates, dict) else None
+    if isinstance(datos_rates, dict):
+        for champ_id, info_roles in datos_rates.items():
+            if not isinstance(info_roles, dict):
+                continue
+            validas: list[tuple[float, str]] = []
+            for pos in POSICIONES_VALIDAS:
+                entry = info_roles.get(pos)
+                tasa = entry.get("playRate") if isinstance(entry, dict) else None
+                if isinstance(tasa, (int, float)) and not isinstance(tasa, bool) and tasa > 0:
+                    validas.append((float(tasa), pos))
+            if validas:
+                validas.sort(key=lambda par: (-par[0], par[1]))
+                roles[str(champ_id)] = [pos for _, pos in validas]
+
+    cuerpo_champs = _descargar_meraki(URL_CAMPEONES_MERAKI)
+    if isinstance(cuerpo_champs, dict):
+        for info_champ in cuerpo_champs.values():
+            if not isinstance(info_champ, dict):
+                continue
+            cid = info_champ.get("id")
+            posiciones_raw = info_champ.get("positions")
+            if cid is None or not isinstance(posiciones_raw, list):
+                continue
+            cid_str = str(cid)
+            actuales = roles.setdefault(cid_str, [])
+            for p_raw in posiciones_raw:
+                pos = _MAPA_POS_MERAKI.get(str(p_raw).upper()) if isinstance(p_raw, str) else None
+                if pos and pos not in actuales:
+                    actuales.append(pos)
+            if not actuales:
+                roles.pop(cid_str, None)
+
+    return roles
+
+
 def obtener(ruta_cache: Path, sesion: requests.Session | None = None, timeout: float = 10.0):
     """Devuelve {"version", "campeones", "hechizos", "items", "runas"} con caché por versión.
 
@@ -183,6 +259,16 @@ def obtener(ruta_cache: Path, sesion: requests.Session | None = None, timeout: f
             datos[clave] = validar(
                 descargar(f"{URL_DDRAGON}/cdn/{version}/data/{IDIOMA}/{archivo}")
             )
+        roles = _obtener_posiciones_meraki(sesion, timeout)
+        campeones_previos = cache.get("campeones") if cache else None
+        for cid, info in datos["campeones"].items():
+            posiciones = roles.get(cid)
+            if not posiciones and isinstance(campeones_previos, dict):
+                prev = campeones_previos.get(cid)
+                if isinstance(prev, dict) and isinstance(prev.get("posiciones"), list):
+                    posiciones = prev["posiciones"]
+            info["posiciones"] = list(posiciones) if posiciones else []
+
         escribir_json_atomico(ruta_cache, datos)
         log.info("Data Dragon actualizado a la versión %s", version)
         return datos
@@ -227,6 +313,14 @@ def para_salida(ddragon: dict | None, usados: dict[str, set[int]]) -> dict | Non
 
     for clave in _ARCHIVOS:
         disponibles = ddragon.get(clave) or {}
-        ids = sorted(usados_exp.get(clave, set()))
-        salida[clave] = {str(i): disponibles[str(i)] for i in ids if str(i) in disponibles}
+        if clave == "campeones":
+            # Exporta el catálogo completo (ordenado por id numérico) para la ruleta ROTACAO.
+            claves_ordenadas = sorted(
+                disponibles,
+                key=lambda k: (0, int(k)) if k.isdigit() else (1, k),
+            )
+            salida[clave] = {k: disponibles[k] for k in claves_ordenadas}
+        else:
+            ids = sorted(usados_exp.get(clave, set()))
+            salida[clave] = {str(i): disponibles[str(i)] for i in ids if str(i) in disponibles}
     return salida

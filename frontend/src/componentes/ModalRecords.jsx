@@ -2,11 +2,11 @@ import { useMemo, useState } from "react";
 import {
   CATEGORIAS_INFO,
   DEFINICION_METRICAS,
-  OPCIONES_PERIODOS,
   compararRecords,
   esVictoriaRecord,
   fechaRecord,
   obtenerBloqueRecords,
+  periodosRecords,
   valorRecord,
 } from "../logica/records.js";
 import {
@@ -122,7 +122,7 @@ export function ModalRecords({
             </div>
           </div>
 
-          {/* Selector de período: 30 días, 90 días, 2026 */}
+          {/* Selector de período dinámico */}
           <div className="flex items-center gap-2 shrink-0">
             <span className="text-xs text-texto-suave">Período:</span>
             <select
@@ -131,7 +131,7 @@ export function ModalRecords({
               aria-label="Seleccionar período"
               className="rounded border border-borde/80 bg-fondo px-2.5 py-1 text-xs font-medium text-texto focus:border-sapo focus:outline-none transition-colors cursor-pointer"
             >
-              {OPCIONES_PERIODOS.map((op) => (
+              {periodosRecords(records).map((op) => (
                 <option key={op.clave} value={op.clave}>
                   {op.etiqueta}
                 </option>

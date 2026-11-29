@@ -5,18 +5,22 @@ import { useDatosTft } from "./datos/useDatosTft.js";
 import { isoAMs } from "./logica/formato.js";
 import { useAmigosAbiertos, useAmigosAbiertosLocal } from "./rutas/useAmigosAbiertos.js";
 import { useJuego } from "./rutas/useJuego.js";
+import { BarraRotacao } from "./componentes/BarraRotacao.jsx";
 import { Encabezado } from "./componentes/Encabezado.jsx";
 import { EsqueletoPagina } from "./componentes/Esqueleto.jsx";
 import { ErrorCarga, EstadoVacio } from "./componentes/Estados.jsx";
 import { FilaAmigo, idBotonAmigo } from "./componentes/FilaAmigo.jsx";
 import { ModalCampeones } from "./componentes/ModalCampeones.jsx";
 import { ModalRecords } from "./componentes/ModalRecords.jsx";
+import { ModalRotacao } from "./componentes/ModalRotacao.jsx";
 import { ModalSinergia } from "./componentes/ModalSinergia.jsx";
 import { Ranking } from "./componentes/Ranking.jsx";
+import { SeccionCampeones } from "./componentes/SeccionCampeones.jsx";
+import { SeccionConexion } from "./componentes/SeccionConexion.jsx";
+import { SeccionDestacadosAnual } from "./componentes/SeccionDestacadosAnual.jsx";
 import { SeccionDestacadosHoy } from "./componentes/SeccionDestacadosHoy.jsx";
 import { SeccionDestacadosMes } from "./componentes/SeccionDestacadosMes.jsx";
 import { SeccionDestacadosSemana } from "./componentes/SeccionDestacadosSemana.jsx";
-import { SeccionCampeones } from "./componentes/SeccionCampeones.jsx";
 import { SeccionEnPartida } from "./componentes/SeccionEnPartida.jsx";
 import { idPanelJuego, idPestana } from "./componentes/SelectorJuego.jsx";
 import { TituloSeccion } from "./componentes/TituloSeccion.jsx";
@@ -93,14 +97,21 @@ function VistaLol({ datos, error, ahora, abiertos, alternar, abrir, enfocar }) {
   const [sinergiaDe, setSinergiaDe] = useState(null);
   const [configModalCampeones, setConfigModalCampeones] = useState(null);
   const [configModalRecords, setConfigModalRecords] = useState(null);
+  const [rotacaoAbierta, setRotacaoAbierta] = useState(false);
   const refBotonCampeones = useRef(null);
   const refBotonRecords = useRef(null);
+  const refBotonRotacao = useRef(null);
 
   if (error && !datos) return <ErrorCarga error={error} />;
   if (!datos) return <EsqueletoPagina />;
 
   const actualizadoMs = isoAMs(datos.actualizado);
   const amigoSinergia = sinergiaDe && datos.amigos.find((a) => a.slug === sinergiaDe.slug);
+
+  const irAAmigo = (slug) => {
+    abrir(slug);
+    document.getElementById(idBotonAmigo(slug))?.focus({ preventScroll: true });
+  };
 
   // Sin sinergia en el JSON (archivo viejo), el ranking abre las partidas como antes.
   const alElegirRanking = (slug, origen) => {
@@ -114,9 +125,7 @@ function VistaLol({ datos, error, ahora, abiertos, alternar, abrir, enfocar }) {
   const verPartidas = () => {
     const { slug } = sinergiaDe;
     setSinergiaDe(null);
-    abrir(slug);
-    // El foco va al amigo abierto; el desplazamiento lo hace su fila.
-    document.getElementById(idBotonAmigo(slug))?.focus({ preventScroll: true });
+    irAAmigo(slug);
   };
   const cerrarCampeones = () => {
     setConfigModalCampeones(null);
@@ -126,9 +135,20 @@ function VistaLol({ datos, error, ahora, abiertos, alternar, abrir, enfocar }) {
     setConfigModalRecords(null);
     refBotonRecords.current?.focus();
   };
+  const cerrarRotacao = () => {
+    setRotacaoAbierta(false);
+    refBotonRotacao.current?.focus();
+  };
 
   return (
     <div className="space-y-8 sm:space-y-10">
+      <SeccionConexion
+        amigos={datos.amigos}
+        ddragon={datos.ddragon}
+        ahora={ahora}
+        onElegirAmigo={irAAmigo}
+      />
+
       <SeccionEnPartida
         enVivo={datos.en_vivo}
         ddragon={datos.ddragon}
@@ -137,9 +157,20 @@ function VistaLol({ datos, error, ahora, abiertos, alternar, abrir, enfocar }) {
         ahora={ahora}
       />
 
+      {datos.amigos.length > 0 && (
+        <BarraRotacao onAbrir={() => setRotacaoAbierta(true)} refBoton={refBotonRotacao} />
+      )}
+
       <SeccionDestacadosHoy destacados={datos.destacados} amigos={datos.amigos} ddragon={datos.ddragon} ahora={ahora} />
       <SeccionDestacadosSemana destacados={datos.destacados} amigos={datos.amigos} ddragon={datos.ddragon} ahora={ahora} />
       <SeccionDestacadosMes destacados={datos.destacados} amigos={datos.amigos} ddragon={datos.ddragon} ahora={ahora} />
+
+      <SeccionDestacadosAnual
+        destacados={datos.destacados}
+        amigos={datos.amigos}
+        ddragon={datos.ddragon}
+        ahora={ahora}
+      />
 
       <SeccionCampeones
         campeones={datos.campeones}
@@ -211,6 +242,15 @@ function VistaLol({ datos, error, ahora, abiertos, alternar, abrir, enfocar }) {
           amigoInicial={configModalRecords.amigo || ""}
           periodoInicial={configModalRecords.periodo || "dias_30"}
           tabInicial={configModalRecords.tab || "records"}
+        />
+      )}
+
+      {rotacaoAbierta && (
+        <ModalRotacao
+          amigos={datos.amigos}
+          ddragon={datos.ddragon}
+          campeonesStats={datos.campeones}
+          onCerrar={cerrarRotacao}
         />
       )}
     </div>
