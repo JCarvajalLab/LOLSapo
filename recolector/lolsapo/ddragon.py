@@ -20,9 +20,20 @@ URL_DDRAGON = "https://ddragon.leagueoflegends.com"
 URL_ROLES_MERAKI = (
     "https://cdn.merakianalytics.com/riot/lol/resources/latest/en-US/championrates.json"
 )
+URL_CAMPEONES_MERAKI = (
+    "https://cdn.merakianalytics.com/riot/lol/resources/latest/en-US/champions.json"
+)
 POSICIONES_VALIDAS = ("TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY")
+_MAPA_POS_MERAKI = {
+    "TOP": "TOP",
+    "JUNGLE": "JUNGLE",
+    "MIDDLE": "MIDDLE",
+    "BOTTOM": "BOTTOM",
+    "SUPPORT": "UTILITY",
+    "UTILITY": "UTILITY",
+}
 IDIOMA = "es_MX"
-VERSION_CACHE = 4
+VERSION_CACHE = 5
 
 _PATRON_VERSION = re.compile(r"[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}")
 _PATRON_ID = re.compile(r"[A-Za-z0-9_]{1,40}")
@@ -161,39 +172,61 @@ _ARCHIVOS = {
 def _obtener_posiciones_meraki(
     sesion: requests.Session, timeout: float = 10.0
 ) -> dict[str, list[str]]:
-    """Descarga posiciones meta por campeón desde Meraki Analytics.
+    """Combina posiciones de `championrates.json` y `champions.json` de Meraki Analytics.
 
-    Devuelve {champion_id_str: ["JUNGLE", "TOP", ...]} ordenado por tasa de juego descendente.
-    Ante cualquier falla devuelve {} sin detener la ejecución.
+    Prioriza el orden por `playRate` descendente de `championrates.json` y agrega roles válidos
+    que solo aparecen en `champions.json` (como `SUPPORT -> UTILITY`) para ampliar la cobertura.
     """
     cabeceras = {"User-Agent": f"LOLSapo/{__version__}"}
-    try:
-        respuesta = sesion.get(
-            URL_ROLES_MERAKI, headers=cabeceras, timeout=timeout, allow_redirects=False
-        )
-        respuesta.raise_for_status()
-        cuerpo = respuesta.json()
-    except (requests.RequestException, ValueError) as error:
-        log.warning("No se pudieron consultar roles de Meraki (%s)", type(error).__name__)
-        return {}
-
-    datos = cuerpo.get("data") if isinstance(cuerpo, dict) else None
-    if not isinstance(datos, dict):
-        return {}
-
     roles: dict[str, list[str]] = {}
-    for champ_id, info_roles in datos.items():
-        if not isinstance(info_roles, dict):
-            continue
-        validas: list[tuple[float, str]] = []
-        for pos in POSICIONES_VALIDAS:
-            entry = info_roles.get(pos)
-            tasa = entry.get("playRate") if isinstance(entry, dict) else None
-            if isinstance(tasa, (int, float)) and not isinstance(tasa, bool) and tasa > 0:
-                validas.append((float(tasa), pos))
-        if validas:
-            validas.sort(key=lambda par: (-par[0], par[1]))
-            roles[str(champ_id)] = [pos for _, pos in validas]
+
+    def _descargar_meraki(url: str):
+        try:
+            respuesta = sesion.get(url, headers=cabeceras, timeout=timeout, allow_redirects=False)
+            respuesta.raise_for_status()
+            return respuesta.json()
+        except (requests.RequestException, ValueError) as error:
+            log.warning(
+                "No se pudieron consultar roles de Meraki (%s en %s)",
+                type(error).__name__,
+                url.rsplit("/", 1)[-1],
+            )
+            return None
+
+    cuerpo_rates = _descargar_meraki(URL_ROLES_MERAKI)
+    datos_rates = cuerpo_rates.get("data") if isinstance(cuerpo_rates, dict) else None
+    if isinstance(datos_rates, dict):
+        for champ_id, info_roles in datos_rates.items():
+            if not isinstance(info_roles, dict):
+                continue
+            validas: list[tuple[float, str]] = []
+            for pos in POSICIONES_VALIDAS:
+                entry = info_roles.get(pos)
+                tasa = entry.get("playRate") if isinstance(entry, dict) else None
+                if isinstance(tasa, (int, float)) and not isinstance(tasa, bool) and tasa > 0:
+                    validas.append((float(tasa), pos))
+            if validas:
+                validas.sort(key=lambda par: (-par[0], par[1]))
+                roles[str(champ_id)] = [pos for _, pos in validas]
+
+    cuerpo_champs = _descargar_meraki(URL_CAMPEONES_MERAKI)
+    if isinstance(cuerpo_champs, dict):
+        for info_champ in cuerpo_champs.values():
+            if not isinstance(info_champ, dict):
+                continue
+            cid = info_champ.get("id")
+            posiciones_raw = info_champ.get("positions")
+            if cid is None or not isinstance(posiciones_raw, list):
+                continue
+            cid_str = str(cid)
+            actuales = roles.setdefault(cid_str, [])
+            for p_raw in posiciones_raw:
+                pos = _MAPA_POS_MERAKI.get(str(p_raw).upper()) if isinstance(p_raw, str) else None
+                if pos and pos not in actuales:
+                    actuales.append(pos)
+            if not actuales:
+                roles.pop(cid_str, None)
+
     return roles
 
 

@@ -60,8 +60,16 @@ def simular_ddragon(version="16.19.1", *, meraki_ok=True):
                 }
             },
         )
+        responses.get(
+            ddragon.URL_CAMPEONES_MERAKI,
+            json={
+                "Ahri": {"id": 103, "positions": ["MIDDLE"]},
+                "KSante": {"id": 897, "positions": ["TOP", "SUPPORT"]},
+            },
+        )
     else:
         responses.get(ddragon.URL_ROLES_MERAKI, status=503)
+        responses.get(ddragon.URL_CAMPEONES_MERAKI, status=503)
 
 
 def test_validar_campeones_usa_la_key_numerica():
@@ -133,7 +141,7 @@ def test_obtener_descarga_y_guarda_cache(tmp_path):
     assert datos["campeones"]["62"]["nombre"] == "Wukong"
     assert datos["campeones"]["62"]["posiciones"] == ["JUNGLE", "TOP"]
     assert datos["campeones"]["103"]["posiciones"] == ["MIDDLE", "UTILITY"]
-    assert datos["campeones"]["897"]["posiciones"] == []
+    assert datos["campeones"]["897"]["posiciones"] == ["TOP", "UTILITY"]
     assert datos["hechizos"]["4"]["id"] == "SummonerFlash"
     assert json.loads(cache.read_text(encoding="utf-8")) == datos
     # Data Dragon es público: nunca se envía la key de Riot.
@@ -217,7 +225,7 @@ def test_si_meraki_falla_no_rompe_ddragon_y_preserva_previas(tmp_path):
     datos2 = ddragon.obtener(cache)
     assert datos2["version"] == "16.19.1"
     assert datos2["campeones"]["62"]["posiciones"] == ["JUNGLE", "TOP"]
-    assert datos2["campeones"]["897"]["posiciones"] == []
+    assert datos2["campeones"]["897"]["posiciones"] == ["TOP", "UTILITY"]
 
 
 def test_validar_items_con_descripcion_oro_y_receta():
