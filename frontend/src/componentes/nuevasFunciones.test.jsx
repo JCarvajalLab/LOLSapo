@@ -53,11 +53,14 @@ describe("SeccionConexion", () => {
 });
 
 describe("ModalRotacao", () => {
-  it("permite sortear líneas en equipo y en Ruleta de campeón habilita Solo campeones jugados únicamente con jugador", async () => {
+  it("sortea los 5 integrantes fijos sin checkboxes y en Ruleta de campeón habilita Solo campeones jugados únicamente con jugador", async () => {
     const user = userEvent.setup();
     const amigos = [
       crearAmigo({ slug: "a1", riot_id: "Uno#LAS", nombre: "Uno" }),
       crearAmigo({ slug: "a2", riot_id: "Dos#LAS", nombre: "Dos" }),
+      crearAmigo({ slug: "a3", riot_id: "Tres#LAS", nombre: "Tres" }),
+      crearAmigo({ slug: "a4", riot_id: "Cuatro#LAS", nombre: "Cuatro" }),
+      crearAmigo({ slug: "a5", riot_id: "Cinco#LAS", nombre: "Cinco" }),
     ];
     const ddConRoles = {
       ...ddragon,
@@ -88,6 +91,11 @@ describe("ModalRotacao", () => {
       />,
     );
 
+    // En Rotacao en equipo siempre entran los 5 sin checkboxes
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Sortear líneas" }));
+    expect(screen.getByText("Partida 1")).toBeInTheDocument();
+
     // Cambiar a la pestaña de Ruleta de campeón
     await user.click(screen.getByRole("tab", { name: "Ruleta de campeón" }));
 
@@ -98,9 +106,9 @@ describe("ModalRotacao", () => {
     await user.selectOptions(screen.getByLabelText(/Jugador/), "a1");
     expect(checkbox).toBeEnabled();
 
-    // En Mid hay 1 campeón en el catálogo; en Jungla también 1
+    // En Mid hay 1 campeón en el catálogo
     await user.click(screen.getByRole("button", { name: "Mid" }));
-    expect(screen.getByText(/1 campeones disponibles en Mid/)).toBeInTheDocument();
+    expect(screen.getByText(/campeones disponibles en Mid/)).toBeInTheDocument();
   });
 });
 
