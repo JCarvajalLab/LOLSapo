@@ -44,12 +44,24 @@ RUNAS = [
 ]
 
 
-def simular_ddragon(version="16.19.1"):
+def simular_ddragon(version="16.19.1", *, meraki_ok=True):
     responses.get(URL_VERSIONES, json=[version, "16.18.1"])
     responses.get(url_datos(version, "champion.json"), json=CAMPEONES)
     responses.get(url_datos(version, "summoner.json"), json=HECHIZOS)
     responses.get(url_datos(version, "item.json"), json=ITEMS)
     responses.get(url_datos(version, "runesReforged.json"), json=RUNAS)
+    if meraki_ok:
+        responses.get(
+            ddragon.URL_ROLES_MERAKI,
+            json={
+                "data": {
+                    "103": {"MIDDLE": {"playRate": 85.0}, "UTILITY": {"playRate": 2.0}},
+                    "62": {"JUNGLE": {"playRate": 50.0}, "TOP": {"playRate": 20.0}},
+                }
+            },
+        )
+    else:
+        responses.get(ddragon.URL_ROLES_MERAKI, status=503)
 
 
 def test_validar_campeones_usa_la_key_numerica():
@@ -119,6 +131,9 @@ def test_obtener_descarga_y_guarda_cache(tmp_path):
 
     assert datos["version"] == "16.19.1"
     assert datos["campeones"]["62"]["nombre"] == "Wukong"
+    assert datos["campeones"]["62"]["posiciones"] == ["JUNGLE", "TOP"]
+    assert datos["campeones"]["103"]["posiciones"] == ["MIDDLE", "UTILITY"]
+    assert datos["campeones"]["897"]["posiciones"] == []
     assert datos["hechizos"]["4"]["id"] == "SummonerFlash"
     assert json.loads(cache.read_text(encoding="utf-8")) == datos
     # Data Dragon es público: nunca se envía la key de Riot.
@@ -160,7 +175,7 @@ def test_versiones_invalidas_sin_cache_devuelve_none(tmp_path, versiones):
     assert ddragon.obtener(tmp_path / "ddragon.json") is None
 
 
-def test_para_salida_incluye_solo_lo_usado():
+def test_para_salida_incluye_catalogo_de_campeones_y_solo_usados_del_resto():
     datos = {
         "version": "16.19.1",
         "campeones": ddragon.validar_campeones(CAMPEONES),
@@ -173,7 +188,11 @@ def test_para_salida_incluye_solo_lo_usado():
     )
     assert salida == {
         "version": "16.19.1",
-        "campeones": {"62": {"id": "MonkeyKing", "nombre": "Wukong"}},
+        "campeones": {
+            "62": {"id": "MonkeyKing", "nombre": "Wukong"},
+            "103": {"id": "Ahri", "nombre": "Ahri"},
+            "897": {"id": "KSante", "nombre": "K'Sante"},
+        },
         "hechizos": {},
         "items": {"3031": {"nombre": "Filo del Infinito"}},
         "runas": {
@@ -184,6 +203,21 @@ def test_para_salida_incluye_solo_lo_usado():
         },
     }
     assert ddragon.para_salida(None, {}) is None
+
+
+@responses.activate
+def test_si_meraki_falla_no_rompe_ddragon_y_preserva_previas(tmp_path):
+    simular_ddragon("16.18.1", meraki_ok=True)
+    cache = tmp_path / "ddragon.json"
+    datos1 = ddragon.obtener(cache)
+    assert datos1["campeones"]["62"]["posiciones"] == ["JUNGLE", "TOP"]
+
+    responses.reset()
+    simular_ddragon("16.19.1", meraki_ok=False)
+    datos2 = ddragon.obtener(cache)
+    assert datos2["version"] == "16.19.1"
+    assert datos2["campeones"]["62"]["posiciones"] == ["JUNGLE", "TOP"]
+    assert datos2["campeones"]["897"]["posiciones"] == []
 
 
 def test_validar_items_con_descripcion_oro_y_receta():
