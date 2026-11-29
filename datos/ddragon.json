@@ -2,695 +2,1290 @@
   "campeones": {
     "1": {
       "id": "Annie",
-      "nombre": "Annie"
+      "nombre": "Annie",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "10": {
       "id": "Kayle",
-      "nombre": "Kayle"
+      "nombre": "Kayle",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "101": {
       "id": "Xerath",
-      "nombre": "Xerath"
+      "nombre": "Xerath",
+      "posiciones": [
+        "MIDDLE",
+        "UTILITY"
+      ]
     },
     "102": {
       "id": "Shyvana",
-      "nombre": "Shyvana"
+      "nombre": "Shyvana",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "103": {
       "id": "Ahri",
-      "nombre": "Ahri"
+      "nombre": "Ahri",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "104": {
       "id": "Graves",
-      "nombre": "Graves"
+      "nombre": "Graves",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "105": {
       "id": "Fizz",
-      "nombre": "Fizz"
+      "nombre": "Fizz",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "106": {
       "id": "Volibear",
-      "nombre": "Volibear"
+      "nombre": "Volibear",
+      "posiciones": [
+        "JUNGLE",
+        "TOP"
+      ]
     },
     "107": {
       "id": "Rengar",
-      "nombre": "Rengar"
+      "nombre": "Rengar",
+      "posiciones": [
+        "JUNGLE",
+        "TOP"
+      ]
     },
     "11": {
       "id": "MasterYi",
-      "nombre": "Maestro Yi"
+      "nombre": "Maestro Yi",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "110": {
       "id": "Varus",
-      "nombre": "Varus"
+      "nombre": "Varus",
+      "posiciones": [
+        "BOTTOM",
+        "TOP"
+      ]
     },
     "111": {
       "id": "Nautilus",
-      "nombre": "Nautilus"
+      "nombre": "Nautilus",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "112": {
       "id": "Viktor",
-      "nombre": "Viktor"
+      "nombre": "Viktor",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "113": {
       "id": "Sejuani",
-      "nombre": "Sejuani"
+      "nombre": "Sejuani",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "114": {
       "id": "Fiora",
-      "nombre": "Fiora"
+      "nombre": "Fiora",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "115": {
       "id": "Ziggs",
-      "nombre": "Ziggs"
+      "nombre": "Ziggs",
+      "posiciones": [
+        "BOTTOM",
+        "MIDDLE"
+      ]
     },
     "117": {
       "id": "Lulu",
-      "nombre": "Lulu"
+      "nombre": "Lulu",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "119": {
       "id": "Draven",
-      "nombre": "Draven"
+      "nombre": "Draven",
+      "posiciones": [
+        "BOTTOM"
+      ]
     },
     "12": {
       "id": "Alistar",
-      "nombre": "Alistar"
+      "nombre": "Alistar",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "120": {
       "id": "Hecarim",
-      "nombre": "Hecarim"
+      "nombre": "Hecarim",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "121": {
       "id": "Khazix",
-      "nombre": "Kha'Zix"
+      "nombre": "Kha'Zix",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "122": {
       "id": "Darius",
-      "nombre": "Darius"
+      "nombre": "Darius",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "126": {
       "id": "Jayce",
-      "nombre": "Jayce"
+      "nombre": "Jayce",
+      "posiciones": [
+        "JUNGLE",
+        "TOP",
+        "MIDDLE"
+      ]
     },
     "127": {
       "id": "Lissandra",
-      "nombre": "Lissandra"
+      "nombre": "Lissandra",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "13": {
       "id": "Ryze",
-      "nombre": "Ryze"
+      "nombre": "Ryze",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "131": {
       "id": "Diana",
-      "nombre": "Diana"
+      "nombre": "Diana",
+      "posiciones": [
+        "JUNGLE",
+        "MIDDLE"
+      ]
     },
     "133": {
       "id": "Quinn",
-      "nombre": "Quinn"
+      "nombre": "Quinn",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "134": {
       "id": "Syndra",
-      "nombre": "Syndra"
+      "nombre": "Syndra",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "136": {
       "id": "AurelionSol",
-      "nombre": "Aurelion Sol"
+      "nombre": "Aurelion Sol",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "14": {
       "id": "Sion",
-      "nombre": "Sion"
+      "nombre": "Sion",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "141": {
       "id": "Kayn",
-      "nombre": "Kayn"
+      "nombre": "Kayn",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "142": {
       "id": "Zoe",
-      "nombre": "Zoe"
+      "nombre": "Zoe",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "143": {
       "id": "Zyra",
-      "nombre": "Zyra"
+      "nombre": "Zyra",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "145": {
       "id": "Kaisa",
-      "nombre": "Kai'Sa"
+      "nombre": "Kai'Sa",
+      "posiciones": [
+        "BOTTOM"
+      ]
     },
     "147": {
       "id": "Seraphine",
-      "nombre": "Seraphine"
+      "nombre": "Seraphine",
+      "posiciones": [
+        "UTILITY",
+        "BOTTOM"
+      ]
     },
     "15": {
       "id": "Sivir",
-      "nombre": "Sivir"
+      "nombre": "Sivir",
+      "posiciones": [
+        "BOTTOM"
+      ]
     },
     "150": {
       "id": "Gnar",
-      "nombre": "Gnar"
+      "nombre": "Gnar",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "154": {
       "id": "Zac",
-      "nombre": "Zac"
+      "nombre": "Zac",
+      "posiciones": [
+        "JUNGLE",
+        "UTILITY",
+        "TOP"
+      ]
     },
     "157": {
       "id": "Yasuo",
-      "nombre": "Yasuo"
+      "nombre": "Yasuo",
+      "posiciones": [
+        "MIDDLE",
+        "TOP",
+        "BOTTOM"
+      ]
     },
     "16": {
       "id": "Soraka",
-      "nombre": "Soraka"
+      "nombre": "Soraka",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "161": {
       "id": "Velkoz",
-      "nombre": "Vel'Koz"
+      "nombre": "Vel'Koz",
+      "posiciones": [
+        "UTILITY",
+        "MIDDLE"
+      ]
     },
     "163": {
       "id": "Taliyah",
-      "nombre": "Taliyah"
+      "nombre": "Taliyah",
+      "posiciones": [
+        "MIDDLE",
+        "JUNGLE"
+      ]
     },
     "164": {
       "id": "Camille",
-      "nombre": "Camille"
+      "nombre": "Camille",
+      "posiciones": [
+        "TOP",
+        "UTILITY"
+      ]
     },
     "166": {
       "id": "Akshan",
-      "nombre": "Akshan"
+      "nombre": "Akshan",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "17": {
       "id": "Teemo",
-      "nombre": "Teemo"
+      "nombre": "Teemo",
+      "posiciones": [
+        "TOP",
+        "JUNGLE",
+        "UTILITY"
+      ]
     },
     "18": {
       "id": "Tristana",
-      "nombre": "Tristana"
+      "nombre": "Tristana",
+      "posiciones": [
+        "BOTTOM",
+        "MIDDLE"
+      ]
     },
     "19": {
       "id": "Warwick",
-      "nombre": "Warwick"
+      "nombre": "Warwick",
+      "posiciones": [
+        "JUNGLE",
+        "TOP"
+      ]
     },
     "2": {
       "id": "Olaf",
-      "nombre": "Olaf"
+      "nombre": "Olaf",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "20": {
       "id": "Nunu",
-      "nombre": "Nunu y Willump"
+      "nombre": "Nunu y Willump",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "200": {
       "id": "Belveth",
-      "nombre": "Bel'Veth"
+      "nombre": "Bel'Veth",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "201": {
       "id": "Braum",
-      "nombre": "Braum"
+      "nombre": "Braum",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "202": {
       "id": "Jhin",
-      "nombre": "Jhin"
+      "nombre": "Jhin",
+      "posiciones": [
+        "BOTTOM"
+      ]
     },
     "203": {
       "id": "Kindred",
-      "nombre": "Kindred"
+      "nombre": "Kindred",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "21": {
       "id": "MissFortune",
-      "nombre": "Miss Fortune"
+      "nombre": "Miss Fortune",
+      "posiciones": [
+        "BOTTOM"
+      ]
     },
     "22": {
       "id": "Ashe",
-      "nombre": "Ashe"
+      "nombre": "Ashe",
+      "posiciones": [
+        "BOTTOM",
+        "UTILITY"
+      ]
     },
     "221": {
       "id": "Zeri",
-      "nombre": "Zeri"
+      "nombre": "Zeri",
+      "posiciones": [
+        "BOTTOM"
+      ]
     },
     "222": {
       "id": "Jinx",
-      "nombre": "Jinx"
+      "nombre": "Jinx",
+      "posiciones": [
+        "BOTTOM"
+      ]
     },
     "223": {
       "id": "TahmKench",
-      "nombre": "Tahm Kench"
+      "nombre": "Tahm Kench",
+      "posiciones": [
+        "UTILITY",
+        "TOP"
+      ]
     },
     "23": {
       "id": "Tryndamere",
-      "nombre": "Tryndamere"
+      "nombre": "Tryndamere",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "233": {
       "id": "Briar",
-      "nombre": "Briar"
+      "nombre": "Briar",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "234": {
       "id": "Viego",
-      "nombre": "Viego"
+      "nombre": "Viego",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "235": {
       "id": "Senna",
-      "nombre": "Senna"
+      "nombre": "Senna",
+      "posiciones": [
+        "UTILITY",
+        "BOTTOM"
+      ]
     },
     "236": {
       "id": "Lucian",
-      "nombre": "Lucian"
+      "nombre": "Lucian",
+      "posiciones": [
+        "BOTTOM"
+      ]
     },
     "238": {
       "id": "Zed",
-      "nombre": "Zed"
+      "nombre": "Zed",
+      "posiciones": [
+        "MIDDLE",
+        "JUNGLE"
+      ]
     },
     "24": {
       "id": "Jax",
-      "nombre": "Jax"
+      "nombre": "Jax",
+      "posiciones": [
+        "TOP",
+        "JUNGLE"
+      ]
     },
     "240": {
       "id": "Kled",
-      "nombre": "Kled"
+      "nombre": "Kled",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "245": {
       "id": "Ekko",
-      "nombre": "Ekko"
+      "nombre": "Ekko",
+      "posiciones": [
+        "JUNGLE",
+        "MIDDLE"
+      ]
     },
     "246": {
       "id": "Qiyana",
-      "nombre": "Qiyana"
+      "nombre": "Qiyana",
+      "posiciones": [
+        "MIDDLE",
+        "JUNGLE"
+      ]
     },
     "25": {
       "id": "Morgana",
-      "nombre": "Morgana"
+      "nombre": "Morgana",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "254": {
       "id": "Vi",
-      "nombre": "Vi"
+      "nombre": "Vi",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "26": {
       "id": "Zilean",
-      "nombre": "Zilean"
+      "nombre": "Zilean",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "266": {
       "id": "Aatrox",
-      "nombre": "Aatrox"
+      "nombre": "Aatrox",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "267": {
       "id": "Nami",
-      "nombre": "Nami"
+      "nombre": "Nami",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "268": {
       "id": "Azir",
-      "nombre": "Azir"
+      "nombre": "Azir",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "27": {
       "id": "Singed",
-      "nombre": "Singed"
+      "nombre": "Singed",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "28": {
       "id": "Evelynn",
-      "nombre": "Evelynn"
+      "nombre": "Evelynn",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "29": {
       "id": "Twitch",
-      "nombre": "Twitch"
+      "nombre": "Twitch",
+      "posiciones": [
+        "BOTTOM",
+        "UTILITY"
+      ]
     },
     "3": {
       "id": "Galio",
-      "nombre": "Galio"
+      "nombre": "Galio",
+      "posiciones": [
+        "MIDDLE",
+        "UTILITY"
+      ]
     },
     "30": {
       "id": "Karthus",
-      "nombre": "Karthus"
+      "nombre": "Karthus",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "31": {
       "id": "Chogath",
-      "nombre": "Cho'Gath"
+      "nombre": "Cho'Gath",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "32": {
       "id": "Amumu",
-      "nombre": "Amumu"
+      "nombre": "Amumu",
+      "posiciones": [
+        "JUNGLE",
+        "UTILITY"
+      ]
     },
     "33": {
       "id": "Rammus",
-      "nombre": "Rammus"
+      "nombre": "Rammus",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "34": {
       "id": "Anivia",
-      "nombre": "Anivia"
+      "nombre": "Anivia",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "35": {
       "id": "Shaco",
-      "nombre": "Shaco"
+      "nombre": "Shaco",
+      "posiciones": [
+        "JUNGLE",
+        "UTILITY"
+      ]
     },
     "350": {
       "id": "Yuumi",
-      "nombre": "Yuumi"
+      "nombre": "Yuumi",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "36": {
       "id": "DrMundo",
-      "nombre": "Dr. Mundo"
+      "nombre": "Dr. Mundo",
+      "posiciones": [
+        "TOP",
+        "JUNGLE"
+      ]
     },
     "360": {
       "id": "Samira",
-      "nombre": "Samira"
+      "nombre": "Samira",
+      "posiciones": [
+        "BOTTOM"
+      ]
     },
     "37": {
       "id": "Sona",
-      "nombre": "Sona"
+      "nombre": "Sona",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "38": {
       "id": "Kassadin",
-      "nombre": "Kassadin"
+      "nombre": "Kassadin",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "39": {
       "id": "Irelia",
-      "nombre": "Irelia"
+      "nombre": "Irelia",
+      "posiciones": [
+        "TOP",
+        "MIDDLE"
+      ]
     },
     "4": {
       "id": "TwistedFate",
-      "nombre": "Twisted Fate"
+      "nombre": "Twisted Fate",
+      "posiciones": [
+        "MIDDLE",
+        "BOTTOM",
+        "TOP"
+      ]
     },
     "40": {
       "id": "Janna",
-      "nombre": "Janna"
+      "nombre": "Janna",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "41": {
       "id": "Gangplank",
-      "nombre": "Gangplank"
+      "nombre": "Gangplank",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "412": {
       "id": "Thresh",
-      "nombre": "Thresh"
+      "nombre": "Thresh",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "42": {
       "id": "Corki",
-      "nombre": "Corki"
+      "nombre": "Corki",
+      "posiciones": [
+        "BOTTOM",
+        "MIDDLE"
+      ]
     },
     "420": {
       "id": "Illaoi",
-      "nombre": "Illaoi"
+      "nombre": "Illaoi",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "421": {
       "id": "RekSai",
-      "nombre": "Rek'Sai"
+      "nombre": "Rek'Sai",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "427": {
       "id": "Ivern",
-      "nombre": "Ivern"
+      "nombre": "Ivern",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "429": {
       "id": "Kalista",
-      "nombre": "Kalista"
+      "nombre": "Kalista",
+      "posiciones": [
+        "BOTTOM"
+      ]
     },
     "43": {
       "id": "Karma",
-      "nombre": "Karma"
+      "nombre": "Karma",
+      "posiciones": [
+        "UTILITY",
+        "MIDDLE",
+        "TOP"
+      ]
     },
     "432": {
       "id": "Bard",
-      "nombre": "Bardo"
+      "nombre": "Bardo",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "44": {
       "id": "Taric",
-      "nombre": "Taric"
+      "nombre": "Taric",
+      "posiciones": [
+        "UTILITY",
+        "MIDDLE"
+      ]
     },
     "45": {
       "id": "Veigar",
-      "nombre": "Veigar"
+      "nombre": "Veigar",
+      "posiciones": [
+        "MIDDLE",
+        "UTILITY"
+      ]
     },
     "48": {
       "id": "Trundle",
-      "nombre": "Trundle"
+      "nombre": "Trundle",
+      "posiciones": [
+        "TOP",
+        "JUNGLE"
+      ]
     },
     "497": {
       "id": "Rakan",
-      "nombre": "Rakan"
+      "nombre": "Rakan",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "498": {
       "id": "Xayah",
-      "nombre": "Xayah"
+      "nombre": "Xayah",
+      "posiciones": [
+        "BOTTOM"
+      ]
     },
     "5": {
       "id": "XinZhao",
-      "nombre": "Xin Zhao"
+      "nombre": "Xin Zhao",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "50": {
       "id": "Swain",
-      "nombre": "Swain"
+      "nombre": "Swain",
+      "posiciones": [
+        "UTILITY",
+        "BOTTOM",
+        "MIDDLE"
+      ]
     },
     "51": {
       "id": "Caitlyn",
-      "nombre": "Caitlyn"
+      "nombre": "Caitlyn",
+      "posiciones": [
+        "BOTTOM"
+      ]
     },
     "516": {
       "id": "Ornn",
-      "nombre": "Ornn"
+      "nombre": "Ornn",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "517": {
       "id": "Sylas",
-      "nombre": "Sylas"
+      "nombre": "Sylas",
+      "posiciones": [
+        "MIDDLE",
+        "JUNGLE",
+        "TOP"
+      ]
     },
     "518": {
       "id": "Neeko",
-      "nombre": "Neeko"
+      "nombre": "Neeko",
+      "posiciones": [
+        "UTILITY",
+        "MIDDLE"
+      ]
     },
     "523": {
       "id": "Aphelios",
-      "nombre": "Aphelios"
+      "nombre": "Aphelios",
+      "posiciones": [
+        "BOTTOM"
+      ]
     },
     "526": {
       "id": "Rell",
-      "nombre": "Rell"
+      "nombre": "Rell",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "53": {
       "id": "Blitzcrank",
-      "nombre": "Blitzcrank"
+      "nombre": "Blitzcrank",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "54": {
       "id": "Malphite",
-      "nombre": "Malphite"
+      "nombre": "Malphite",
+      "posiciones": [
+        "TOP",
+        "JUNGLE",
+        "MIDDLE",
+        "UTILITY"
+      ]
     },
     "55": {
       "id": "Katarina",
-      "nombre": "Katarina"
+      "nombre": "Katarina",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "555": {
       "id": "Pyke",
-      "nombre": "Pyke"
+      "nombre": "Pyke",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "56": {
       "id": "Nocturne",
-      "nombre": "Nocturne"
+      "nombre": "Nocturne",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "57": {
       "id": "Maokai",
-      "nombre": "Maokai"
+      "nombre": "Maokai",
+      "posiciones": [
+        "UTILITY",
+        "JUNGLE"
+      ]
     },
     "58": {
       "id": "Renekton",
-      "nombre": "Renekton"
+      "nombre": "Renekton",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "59": {
       "id": "JarvanIV",
-      "nombre": "Jarvan IV"
+      "nombre": "Jarvan IV",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "6": {
       "id": "Urgot",
-      "nombre": "Urgot"
+      "nombre": "Urgot",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "60": {
       "id": "Elise",
-      "nombre": "Elise"
+      "nombre": "Elise",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "61": {
       "id": "Orianna",
-      "nombre": "Orianna"
+      "nombre": "Orianna",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "62": {
       "id": "MonkeyKing",
-      "nombre": "Wukong"
+      "nombre": "Wukong",
+      "posiciones": [
+        "JUNGLE",
+        "TOP"
+      ]
     },
     "63": {
       "id": "Brand",
-      "nombre": "Brand"
+      "nombre": "Brand",
+      "posiciones": [
+        "UTILITY",
+        "JUNGLE",
+        "MIDDLE"
+      ]
     },
     "64": {
       "id": "LeeSin",
-      "nombre": "Lee Sin"
+      "nombre": "Lee Sin",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "67": {
       "id": "Vayne",
-      "nombre": "Vayne"
+      "nombre": "Vayne",
+      "posiciones": [
+        "BOTTOM",
+        "TOP"
+      ]
     },
     "68": {
       "id": "Rumble",
-      "nombre": "Rumble"
+      "nombre": "Rumble",
+      "posiciones": [
+        "TOP",
+        "MIDDLE"
+      ]
     },
     "69": {
       "id": "Cassiopeia",
-      "nombre": "Cassiopeia"
+      "nombre": "Cassiopeia",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "7": {
       "id": "Leblanc",
-      "nombre": "LeBlanc"
+      "nombre": "LeBlanc",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "711": {
       "id": "Vex",
-      "nombre": "Vex"
+      "nombre": "Vex",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "72": {
       "id": "Skarner",
-      "nombre": "Skarner"
+      "nombre": "Skarner",
+      "posiciones": [
+        "JUNGLE",
+        "TOP"
+      ]
     },
     "74": {
       "id": "Heimerdinger",
-      "nombre": "Heimerdinger"
+      "nombre": "Heimerdinger",
+      "posiciones": [
+        "TOP",
+        "MIDDLE",
+        "UTILITY"
+      ]
     },
     "75": {
       "id": "Nasus",
-      "nombre": "Nasus"
+      "nombre": "Nasus",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "76": {
       "id": "Nidalee",
-      "nombre": "Nidalee"
+      "nombre": "Nidalee",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "77": {
       "id": "Udyr",
-      "nombre": "Udyr"
+      "nombre": "Udyr",
+      "posiciones": [
+        "JUNGLE",
+        "TOP"
+      ]
     },
     "777": {
       "id": "Yone",
-      "nombre": "Yone"
+      "nombre": "Yone",
+      "posiciones": [
+        "MIDDLE",
+        "TOP"
+      ]
     },
     "78": {
       "id": "Poppy",
-      "nombre": "Poppy"
+      "nombre": "Poppy",
+      "posiciones": [
+        "UTILITY",
+        "JUNGLE",
+        "TOP"
+      ]
     },
     "79": {
       "id": "Gragas",
-      "nombre": "Gragas"
+      "nombre": "Gragas",
+      "posiciones": [
+        "TOP",
+        "JUNGLE",
+        "MIDDLE"
+      ]
     },
     "799": {
       "id": "Ambessa",
-      "nombre": "Ambessa"
+      "nombre": "Ambessa",
+      "posiciones": [
+        "TOP",
+        "JUNGLE"
+      ]
     },
     "8": {
       "id": "Vladimir",
-      "nombre": "Vladimir"
+      "nombre": "Vladimir",
+      "posiciones": [
+        "MIDDLE",
+        "TOP"
+      ]
     },
     "80": {
       "id": "Pantheon",
-      "nombre": "Pantheon"
+      "nombre": "Pantheon",
+      "posiciones": [
+        "UTILITY",
+        "JUNGLE",
+        "MIDDLE",
+        "TOP"
+      ]
     },
     "800": {
       "id": "Mel",
-      "nombre": "Mel"
+      "nombre": "Mel",
+      "posiciones": [
+        "MIDDLE",
+        "UTILITY"
+      ]
     },
     "804": {
       "id": "Yunara",
-      "nombre": "Yunara"
+      "nombre": "Yunara",
+      "posiciones": [
+        "BOTTOM"
+      ]
     },
     "805": {
       "id": "Locke",
-      "nombre": "Locke"
+      "nombre": "Locke",
+      "posiciones": []
     },
     "81": {
       "id": "Ezreal",
-      "nombre": "Ezreal"
+      "nombre": "Ezreal",
+      "posiciones": [
+        "BOTTOM"
+      ]
     },
     "82": {
       "id": "Mordekaiser",
-      "nombre": "Mordekaiser"
+      "nombre": "Mordekaiser",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "83": {
       "id": "Yorick",
-      "nombre": "Yorick"
+      "nombre": "Yorick",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "84": {
       "id": "Akali",
-      "nombre": "Akali"
+      "nombre": "Akali",
+      "posiciones": [
+        "MIDDLE",
+        "TOP"
+      ]
     },
     "85": {
       "id": "Kennen",
-      "nombre": "Kennen"
+      "nombre": "Kennen",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "86": {
       "id": "Garen",
-      "nombre": "Garen"
+      "nombre": "Garen",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "875": {
       "id": "Sett",
-      "nombre": "Sett"
+      "nombre": "Sett",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "876": {
       "id": "Lillia",
-      "nombre": "Lillia"
+      "nombre": "Lillia",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "887": {
       "id": "Gwen",
-      "nombre": "Gwen"
+      "nombre": "Gwen",
+      "posiciones": [
+        "JUNGLE",
+        "TOP"
+      ]
     },
     "888": {
       "id": "Renata",
-      "nombre": "Renata Glasc"
+      "nombre": "Renata Glasc",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "89": {
       "id": "Leona",
-      "nombre": "Leona"
+      "nombre": "Leona",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "893": {
       "id": "Aurora",
-      "nombre": "Aurora"
+      "nombre": "Aurora",
+      "posiciones": [
+        "MIDDLE",
+        "TOP"
+      ]
     },
     "895": {
       "id": "Nilah",
-      "nombre": "Nilah"
+      "nombre": "Nilah",
+      "posiciones": [
+        "BOTTOM"
+      ]
     },
     "897": {
       "id": "KSante",
-      "nombre": "K'Sante"
+      "nombre": "K'Sante",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "9": {
       "id": "Fiddlesticks",
-      "nombre": "Fiddlesticks"
+      "nombre": "Fiddlesticks",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "90": {
       "id": "Malzahar",
-      "nombre": "Malzahar"
+      "nombre": "Malzahar",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "901": {
       "id": "Smolder",
-      "nombre": "Smolder"
+      "nombre": "Smolder",
+      "posiciones": [
+        "BOTTOM",
+        "MIDDLE",
+        "TOP"
+      ]
     },
     "902": {
       "id": "Milio",
-      "nombre": "Milio"
+      "nombre": "Milio",
+      "posiciones": [
+        "UTILITY"
+      ]
     },
     "904": {
       "id": "Zaahen",
-      "nombre": "Zaahen"
+      "nombre": "Zaahen",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "91": {
       "id": "Talon",
-      "nombre": "Talon"
+      "nombre": "Talon",
+      "posiciones": [
+        "JUNGLE"
+      ]
     },
     "910": {
       "id": "Hwei",
-      "nombre": "Hwei"
+      "nombre": "Hwei",
+      "posiciones": [
+        "MIDDLE",
+        "UTILITY"
+      ]
     },
     "92": {
       "id": "Riven",
-      "nombre": "Riven"
+      "nombre": "Riven",
+      "posiciones": [
+        "TOP"
+      ]
     },
     "950": {
       "id": "Naafiri",
-      "nombre": "Naafiri"
+      "nombre": "Naafiri",
+      "posiciones": [
+        "MIDDLE"
+      ]
     },
     "96": {
       "id": "KogMaw",
-      "nombre": "Kog'Maw"
+      "nombre": "Kog'Maw",
+      "posiciones": [
+        "BOTTOM"
+      ]
     },
     "98": {
       "id": "Shen",
-      "nombre": "Shen"
+      "nombre": "Shen",
+      "posiciones": [
+        "TOP",
+        "UTILITY"
+      ]
     },
     "99": {
       "id": "Lux",
-      "nombre": "Lux"
+      "nombre": "Lux",
+      "posiciones": [
+        "UTILITY",
+        "MIDDLE"
+      ]
     }
   },
   "hechizos": {
@@ -6763,5 +7358,5 @@
     }
   },
   "version": "16.23.1",
-  "version_cache": 3
+  "version_cache": 5
 }
