@@ -6,13 +6,17 @@ MIDDLE, BOTTOM, UTILITY) para diferentes períodos (30, 60, 90 días y todo lo r
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING
+from zoneinfo import ZoneInfo
 
 if TYPE_CHECKING:
     from lolsapo.modos import MapaModos
 
 POSICIONES = ("TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY")
 CATEGORIAS = {"normal", "ranked"}
+ZONA = ZoneInfo("America/Santiago")
+PRIMER_ANIO = 2026
 
 PERIODOS: dict[str, int | None] = {
     "dias_30": 30,
@@ -278,18 +282,40 @@ def calcular_estadisticas_campeones(
                 validas.append(p)
         partidas_por_slug[slug] = validas
 
-    resultado: dict[str, dict] = {"global": {}, "por_amigo": {slug: {} for slug in registradas}}
+    anio_actual = max(
+        datetime.fromtimestamp(ahora_ms / 1000, tz=UTC).astimezone(ZONA).year, PRIMER_ANIO
+    )
+    anios = list(range(anio_actual, PRIMER_ANIO - 1, -1))
 
-    for clave_periodo, dias in PERIODOS.items():
-        limite_ms = (ahora_ms - dias * 24 * 60 * 60 * 1000) if dias is not None else 0
+    periodos_rango: dict[str, tuple[int, int | None]] = {
+        clave_periodo: (
+            (ahora_ms - dias * 24 * 60 * 60 * 1000) if dias is not None else 0,
+            None,
+        )
+        for clave_periodo, dias in PERIODOS.items()
+    }
+    for anio in anios:
+        inicio_ms = int(datetime(anio, 1, 1, 1, tzinfo=ZONA).timestamp() * 1000)
+        fin_ms = int(datetime(anio + 1, 1, 1, 1, tzinfo=ZONA).timestamp() * 1000)
+        periodos_rango[f"anio_{anio}"] = (inicio_ms, fin_ms)
 
+    resultado: dict[str, object] = {
+        "anio_actual": anio_actual,
+        "anios": anios,
+        "global": {},
+        "por_amigo": {slug: {} for slug in registradas},
+    }
+
+    for clave_periodo, (limite_ms, fin_ms) in periodos_rango.items():
         # 1. Por amigo
         todas_en_periodo: list[tuple[dict, str]] = []
         for slug, partidas in partidas_por_slug.items():
             en_periodo = [
                 (p, slug)
                 for p in partidas
-                if isinstance(p.get("fecha"), int) and p["fecha"] >= limite_ms
+                if isinstance(p.get("fecha"), int)
+                and p["fecha"] >= limite_ms
+                and (fin_ms is None or p["fecha"] < fin_ms)
             ]
             resultado["por_amigo"][slug][clave_periodo] = _agregar_partidas(en_periodo)
             todas_en_periodo.extend(en_periodo)

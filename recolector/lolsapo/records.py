@@ -10,11 +10,14 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING
+from zoneinfo import ZoneInfo
 
 if TYPE_CHECKING:
     from .modos import MapaModos
 
 CATEGORIAS = {"normal", "ranked"}
+ZONA = ZoneInfo("America/Santiago")
+PRIMER_ANIO = 2026
 
 
 def _formatear_duracion(segundos: int) -> str:
@@ -315,20 +318,23 @@ def calcular_records(
         partidas_filtradas[slug] = validas
 
     # Límites temporales
-    dt_ahora = datetime.fromtimestamp(ahora_ms / 1000, tz=UTC)
-    anio_actual = dt_ahora.year
-    inicio_anio_ms = int(datetime(anio_actual, 1, 1, tzinfo=UTC).timestamp() * 1000)
-    fin_anio_ms = int(datetime(anio_actual + 1, 1, 1, tzinfo=UTC).timestamp() * 1000)
+    dt_ahora = datetime.fromtimestamp(ahora_ms / 1000, tz=UTC).astimezone(ZONA)
+    anio_actual = max(dt_ahora.year, PRIMER_ANIO)
+    anios = list(range(anio_actual, PRIMER_ANIO - 1, -1))
 
     periodos_def: dict[str, tuple[int, int | None]] = {
         "dias_30": (ahora_ms - 30 * 24 * 60 * 60 * 1000, None),
         "dias_90": (ahora_ms - 90 * 24 * 60 * 60 * 1000, None),
-        f"anio_{anio_actual}": (inicio_anio_ms, fin_anio_ms),
         "todo": (0, None),
     }
+    for anio in anios:
+        inicio_anio_ms = int(datetime(anio, 1, 1, 1, tzinfo=ZONA).timestamp() * 1000)
+        fin_anio_ms = int(datetime(anio + 1, 1, 1, 1, tzinfo=ZONA).timestamp() * 1000)
+        periodos_def[f"anio_{anio}"] = (inicio_anio_ms, fin_anio_ms)
 
-    resultado: dict[str, dict] = {
+    resultado: dict[str, object] = {
         "anio_actual": anio_actual,
+        "anios": anios,
         "global": {},
         "por_amigo": {slug: {} for slug in registradas},
     }

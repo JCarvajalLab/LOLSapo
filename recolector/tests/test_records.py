@@ -183,3 +183,41 @@ def test_calcular_records_desempates():
     assert rec_kills["valor_raw"] == 15
     assert rec_kills["campeon"] == "Caitlyn"
     assert rec_kills["partida_id"] == "p2"
+
+
+def test_calcular_records_separa_anios_en_2027():
+    mapa = crear_mapa()
+    f_2026 = int(datetime(2026, 11, 10, 15, 0, tzinfo=UTC).timestamp() * 1000)
+    f_2027 = int(datetime(2027, 1, 5, 15, 0, tzinfo=UTC).timestamp() * 1000)
+    ahora_2027 = int(datetime(2027, 1, 10, 18, 0, tzinfo=UTC).timestamp() * 1000)
+
+    p_2026 = {
+        "id": "r26",
+        "fecha": f_2026,
+        "queue_id": 420,
+        "campeon": "Viktor",
+        "campeon_id": 112,
+        "resultado": "victoria",
+        "asesinatos": 18,
+        "muertes": 1,
+        "asistencias": 5,
+        "duracion": 1800,
+    }
+    p_2027 = {
+        "id": "r27",
+        "fecha": f_2027,
+        "queue_id": 420,
+        "campeon": "Ahri",
+        "campeon_id": 103,
+        "resultado": "victoria",
+        "asesinatos": 9,
+        "muertes": 2,
+        "asistencias": 4,
+        "duracion": 1500,
+    }
+
+    res = calcular_records({"john": [p_2026, p_2027]}, {"john": "Johnadis"}, mapa, ahora_2027)
+    assert res["anio_actual"] == 2027
+    assert res["anios"] == [2027, 2026]
+    assert res["global"]["anio_2027"]["basicos"]["asesinatos"]["valor_raw"] == 9
+    assert res["global"]["anio_2026"]["basicos"]["asesinatos"]["valor_raw"] == 18
