@@ -735,3 +735,50 @@ def test_top_global_puede_repetir_al_mismo_amigo(mapa):
     assert set(destacados["tops_global"]) == {
         f"{t}_jugador_{p}" for t in ("mejor", "peor") for p in ("hoy", "semana", "mes")
     }
+
+
+def test_anual_calcula_top20_global_top10_por_jugador_y_habilita_2026_en_2027(mapa):
+    juntos = ("ana", "beto")
+    ahora_2026 = ms(2026, 11, 29, 17, 0)
+    partidas_ana = [
+        {
+            **hoy_en_grupo(f"p{i}", i, 10 + i, 1, 5, con=juntos),
+            "fecha": ms(2026, 10, 5 + i % 20, 15, i),
+        }
+        for i in range(25)
+    ]
+    # Partida en solitario no debe contar
+    solo_ana = {
+        **hoy_en_grupo("solo", 1, 99, 0, 99, con=("ana",)),
+        "fecha": ms(2026, 10, 10, 20, 0),
+    }
+    datos = {
+        "ana": [*partidas_ana, solo_ana],
+        "beto": [
+            {
+                **hoy_en_grupo("b1", 1, 1, 8, 1, "derrota", con=juntos),
+                "fecha": ms(2026, 10, 5, 15, 0),
+            }
+        ],
+    }
+
+    destacados_2026 = calcular_destacados(datos, mapa, ahora_2026)
+    anual_2026 = destacados_2026["anual"]
+    assert anual_2026["anio_actual"] == 2026
+    assert list(anual_2026["anios"]) == ["2026"]
+    b2026 = anual_2026["anios"]["2026"]
+    assert b2026["cerrado"] is False
+    assert b2026["mejor_jugador_anio"]["asesinatos"] == 34  # 10 + 24 (la solo de 99 no entra)
+    assert b2026["peor_jugador_anio"]["amigos"] == ["beto"]
+    assert len(b2026["tops_global"]["mejor_jugador_anio"]) == 20
+    assert len(b2026["tops_por_jugador"]["mejor_jugador_anio"]["ana"]) == 10
+    assert len(b2026["tops_por_jugador"]["peor_jugador_anio"]["ana"]) == 10
+
+    # El 1 de enero de 2027 en Chile (05:00 UTC = 02:00 CLST) se habilita 2026 cerrado junto a 2027
+    ahora_2027 = ms(2027, 1, 1, 5, 0)
+    anual_2027 = calcular_destacados(datos, mapa, ahora_2027)["anual"]
+    assert anual_2027["anio_actual"] == 2027
+    assert list(anual_2027["anios"]) == ["2027", "2026"]
+    assert anual_2027["anios"]["2026"]["cerrado"] is True
+    assert anual_2027["anios"]["2027"]["cerrado"] is False
+    assert anual_2027["anios"]["2027"]["mejor_jugador_anio"] is None
