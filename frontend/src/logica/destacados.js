@@ -307,6 +307,80 @@ export function validarTarjeta(clave, tarjeta, slugs) {
   return { ...tarjeta, amigos };
 }
 
+/** Valida una entrada de partida para el bloque anual, o null si no cumple el formato. */
+function validarEntradaPartidaAnual(entrada, slugs) {
+  if (!entrada || typeof entrada !== "object" || Array.isArray(entrada)) return null;
+  if (!validarPartida(entrada)) return null;
+  const amigos = amigosConocidos(entrada.amigos, slugs);
+  if (amigos.length === 0) return null;
+  return { ...entrada, amigos, danio: validarDanio(entrada.danio) };
+}
+
+function validarListaAnual(crudas, slugs, limite) {
+  if (!Array.isArray(crudas)) return [];
+  const validas = [];
+  for (const entrada of crudas) {
+    const ok = validarEntradaPartidaAnual(entrada, slugs);
+    if (!ok) continue;
+    validas.push(ok);
+    if (validas.length === limite) break;
+  }
+  return validas;
+}
+
+/** Valida `destacados.anual` (años calendario desde 2026 con Top 20 global y Top 10 por jugador). */
+export function validarAnual(anual, slugs) {
+  if (!anual || typeof anual !== "object" || Array.isArray(anual)) return null;
+  const { anio_actual: anioActual, anios } = anual;
+  if (!Number.isInteger(anioActual) || anioActual < 2026 || anioActual > 2100) return null;
+  if (!anios || typeof anios !== "object" || Array.isArray(anios)) return null;
+
+  const aniosValidados = {};
+  for (const [anioStr, datos] of Object.entries(anios)) {
+    if (!datos || typeof datos !== "object" || Array.isArray(datos)) continue;
+    const { anio, cerrado, desde, hasta } = datos;
+    if (!Number.isInteger(anio) || anio < 2026 || anio > 2100 || String(anio) !== anioStr) continue;
+    if (typeof cerrado !== "boolean") continue;
+
+    const tg = datos.tops_global && typeof datos.tops_global === "object" ? datos.tops_global : {};
+    const tpj =
+      datos.tops_por_jugador && typeof datos.tops_por_jugador === "object"
+        ? datos.tops_por_jugador
+        : {};
+
+    const porJugadorValidado = (clave) => {
+      const mapa = tpj[clave] && typeof tpj[clave] === "object" ? tpj[clave] : {};
+      const salida = {};
+      for (const [slug, lista] of Object.entries(mapa)) {
+        if (!slugs.has(slug)) continue;
+        const ok = validarListaAnual(lista, slugs, 10);
+        if (ok.length > 0) salida[slug] = ok;
+      }
+      return salida;
+    };
+
+    aniosValidados[anioStr] = {
+      anio,
+      desde: fechaMs(desde),
+      hasta: fechaMs(hasta),
+      cerrado,
+      mejor_jugador_anio: validarEntradaPartidaAnual(datos.mejor_jugador_anio, slugs),
+      peor_jugador_anio: validarEntradaPartidaAnual(datos.peor_jugador_anio, slugs),
+      tops_global: {
+        mejor_jugador_anio: validarListaAnual(tg.mejor_jugador_anio, slugs, 20),
+        peor_jugador_anio: validarListaAnual(tg.peor_jugador_anio, slugs, 20),
+      },
+      tops_por_jugador: {
+        mejor_jugador_anio: porJugadorValidado("mejor_jugador_anio"),
+        peor_jugador_anio: porJugadorValidado("peor_jugador_anio"),
+      },
+    };
+  }
+
+  if (Object.keys(aniosValidados).length === 0) return null;
+  return { anio_actual: anioActual, anios: aniosValidados };
+}
+
 /**
  * Destacados validados o null si el archivo no trae el campo (archivos viejos).
  * `amigos` es la lista ya validada de lol.json; solo se aceptan sus slugs.
@@ -326,6 +400,7 @@ export function validarDestacados(destacados, amigos) {
     ...tarjetas,
     tops: validarTops(destacados.tops, slugs),
     tops_global: validarTopsGlobal(destacados.tops_global, slugs),
+    anual: validarAnual(destacados.anual, slugs),
   };
 }
 

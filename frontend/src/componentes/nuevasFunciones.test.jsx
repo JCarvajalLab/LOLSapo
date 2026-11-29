@@ -1,0 +1,226 @@
+import { describe, expect, it, vi } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { SeccionConexion } from "./SeccionConexion.jsx";
+import { ModalRotacao } from "./ModalRotacao.jsx";
+import { SeccionDestacadosAnual } from "./SeccionDestacadosAnual.jsx";
+import { validarDatos } from "../logica/datos.js";
+import { AHORA, crearDatos, ddragon } from "../test/fixtures/lol.js";
+
+function crearAmigo(campos = {}) {
+  return {
+    slug: "sapito-las",
+    riot_id: "Sapito#LAS",
+    nombre: "Sapito",
+    perfil: { icono: 7, nivel: 100 },
+    jugando: null,
+    ultima_conexion: null,
+    partidas: [],
+    ...campos,
+  };
+}
+
+describe("SeccionConexion", () => {
+  it("muestra punto verde para jugadores en partida y punto rojo con última conexión para desconectados", () => {
+    const amigos = [
+      crearAmigo({
+        slug: "sapito-las",
+        riot_id: "Sapito#LAS",
+        nombre: "Sapito",
+        jugando: null,
+        ultima_conexion: AHORA - 2 * 3600 * 1000,
+      }),
+      crearAmigo({
+        slug: "rana-las",
+        riot_id: "Rana#LAS",
+        nombre: "Rana",
+        jugando: { modo: "ARAM Caos" },
+        ultima_conexion: AHORA,
+      }),
+    ];
+
+    render(<SeccionConexion amigos={amigos} ddragon={ddragon} ahora={AHORA} />);
+
+    expect(screen.getByText("(1/2 en línea)")).toBeInTheDocument();
+    const estados = screen.getAllByText(/Conectado|Sin conexión/);
+    expect(estados[0]).toHaveTextContent("Conectado");
+    expect(estados[0]).toHaveAttribute("data-estado-conexion", "conectado");
+    expect(screen.getByText("Jugando ARAM Caos")).toBeInTheDocument();
+    expect(estados[1]).toHaveTextContent("Sin conexión");
+    expect(estados[1]).toHaveAttribute("data-estado-conexion", "desconectado");
+    expect(screen.getByText(/Última: hace 2 horas/)).toBeInTheDocument();
+  });
+});
+
+describe("ModalRotacao", () => {
+  it("permite sortear líneas en equipo y en Ruleta de campeón habilita Solo campeones jugados únicamente con jugador", async () => {
+    const user = userEvent.setup();
+    const amigos = [
+      crearAmigo({ slug: "a1", riot_id: "Uno#LAS", nombre: "Uno" }),
+      crearAmigo({ slug: "a2", riot_id: "Dos#LAS", nombre: "Dos" }),
+    ];
+    const ddConRoles = {
+      ...ddragon,
+      campeones: {
+        32: { id: "Amumu", nombre: "Amumu", posiciones: ["JUNGLE"] },
+        103: { id: "Ahri", nombre: "Ahri", posiciones: ["MIDDLE"] },
+      },
+    };
+    const campeonesStats = {
+      por_amigo: {
+        a1: {
+          todo: {
+            por_linea: {
+              JUNGLE: [{ campeon_id: 32, campeon: "Amumu", partidas: 4, winrate: 50 }],
+            },
+            campeones: [{ campeon_id: 32, campeon: "Amumu", partidas: 4, winrate: 50 }],
+          },
+        },
+      },
+    };
+
+    render(
+      <ModalRotacao
+        amigos={amigos}
+        ddragon={ddConRoles}
+        campeonesStats={campeonesStats}
+        onCerrar={vi.fn()}
+      />,
+    );
+
+    // Cambiar a la pestaña de Ruleta de campeón
+    await user.click(screen.getByRole("tab", { name: "Ruleta de campeón" }));
+
+    const checkbox = screen.getByRole("checkbox", { name: "Solo campeones jugados" });
+    expect(checkbox).toBeDisabled();
+
+    // Seleccionar jugador habilita el checkbox
+    await user.selectOptions(screen.getByLabelText(/Jugador/), "a1");
+    expect(checkbox).toBeEnabled();
+
+    // En Mid hay 1 campeón en el catálogo; en Jungla también 1
+    await user.click(screen.getByRole("button", { name: "Mid" }));
+    expect(screen.getByText(/1 campeones disponibles en Mid/)).toBeInTheDocument();
+  });
+});
+
+describe("SeccionDestacadosAnual", () => {
+  const crearPartidaAnual = (id, slug, kills, deaths) => ({
+    amigos: [slug],
+    partida_id: id,
+    campeon_id: 103,
+    campeon: "Ahri",
+    asesinatos: kills,
+    muertes: deaths,
+    asistencias: 5,
+    kda: Number(((kills + 5) / Math.max(deaths, 1)).toFixed(2)),
+    resultado: deaths > kills ? "derrota" : "victoria",
+    modo: "Normal (Reclutamiento)",
+    fecha: AHORA - 3600 * 1000,
+    danio: 18000,
+  });
+
+  it("muestra 6 bloques con Mejor y Peor arriba, selector de años cuando llega 2027 y Top 10 -> Ver más hasta Top 20", async () => {
+    const user = userEvent.setup();
+    const amigos = [
+      crearAmigo({ slug: "sapito-las", riot_id: "Sapito#LAS", nombre: "Sapito" }),
+      crearAmigo({ slug: "rana-las", riot_id: "Rana#LAS", nombre: "Rana" }),
+    ];
+    const top20Mejores = Array.from({ length: 15 }, (_, i) =>
+      crearPartidaAnual(`m${i}`, "sapito-las", 20 - i, 1),
+    );
+    const top10Jugador = top20Mejores.slice(0, 10);
+
+    const destacados = {
+      anual: {
+        anio_actual: 2027,
+        anios: {
+          2027: {
+            anio: 2027,
+            cerrado: false,
+            mejor_jugador_anio: null,
+            peor_jugador_anio: null,
+            tops_global: { mejor_jugador_anio: [], peor_jugador_anio: [] },
+            tops_por_jugador: { mejor_jugador_anio: {}, peor_jugador_anio: {} },
+          },
+          2026: {
+            anio: 2026,
+            cerrado: true,
+            mejor_jugador_anio: top20Mejores[0],
+            peor_jugador_anio: crearPartidaAnual("p1", "rana-las", 0, 12),
+            tops_global: {
+              mejor_jugador_anio: top20Mejores,
+              peor_jugador_anio: [crearPartidaAnual("p1", "rana-las", 0, 12)],
+            },
+            tops_por_jugador: {
+              mejor_jugador_anio: { "sapito-las": top10Jugador },
+              peor_jugador_anio: { "rana-las": [crearPartidaAnual("p1", "rana-las", 0, 12)] },
+            },
+          },
+        },
+      },
+    };
+
+    render(<SeccionDestacadosAnual destacados={destacados} amigos={amigos} ddragon={ddragon} ahora={AHORA} />);
+
+    // 4 bloques Próximamente
+    expect(screen.getAllByText("Próximamente")).toHaveLength(4);
+
+    // Cambiar de 2027 a 2026
+    await user.click(screen.getByRole("button", { name: "2026" }));
+    const abrirMejor = screen.getByRole("button", { name: /Ver top anual: Mejor jugador del año/ });
+    await user.click(abrirMejor);
+
+    const dialogo = screen.getByRole("dialog");
+    expect(within(dialogo).getAllByRole("listitem")).toHaveLength(10);
+
+    await user.click(within(dialogo).getByRole("button", { name: /Ver más/ }));
+    expect(within(dialogo).getAllByRole("listitem")).toHaveLength(15);
+
+    // Pestaña Por jugador
+    await user.click(within(dialogo).getByRole("button", { name: "Por jugador" }));
+    expect(within(dialogo).getAllByRole("listitem")).toHaveLength(10);
+  });
+
+  it("validarDatos preserva destacados.anual sin descartarlo", () => {
+    const crudo = crearDatos({
+      destacados: {
+        hoy_desde: AHORA - 1000,
+        semana_desde: AHORA - 1000,
+        mes: null,
+        anual: {
+          anio_actual: 2026,
+          anios: {
+            2026: {
+              anio: 2026,
+              desde: Date.UTC(2026, 0, 1, 4),
+              hasta: Date.UTC(2027, 0, 1, 4),
+              cerrado: false,
+              mejor_jugador_anio: crearPartidaAnual("a1", "sapito-las", 15, 1),
+              peor_jugador_anio: crearPartidaAnual("a2", "rana-azul-las", 0, 10),
+              tops_global: {
+                mejor_jugador_anio: [crearPartidaAnual("a1", "sapito-las", 15, 1)],
+                peor_jugador_anio: [crearPartidaAnual("a2", "rana-azul-las", 0, 10)],
+              },
+              tops_por_jugador: {
+                mejor_jugador_anio: {
+                  "sapito-las": [crearPartidaAnual("a1", "sapito-las", 15, 1)],
+                },
+                peor_jugador_anio: {
+                  "rana-azul-las": [crearPartidaAnual("a2", "rana-azul-las", 0, 10)],
+                },
+              },
+            },
+          },
+        },
+      },
+    });
+    const validado = validarDatos(crudo);
+    expect(validado.destacados.anual?.anio_actual).toBe(2026);
+    expect(validado.destacados.anual?.anios["2026"].mejor_jugador_anio?.amigos).toEqual(["sapito-las"]);
+    expect(validado.destacados.anual?.anios["2026"].tops_global.mejor_jugador_anio).toHaveLength(1);
+    expect(
+      validado.destacados.anual?.anios["2026"].tops_por_jugador.peor_jugador_anio["rana-azul-las"],
+    ).toHaveLength(1);
+  });
+});
