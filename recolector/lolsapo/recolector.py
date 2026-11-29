@@ -253,6 +253,8 @@ def procesar_amigo(
         registro["perfil"] = datos["perfil"]
         registro["rangos"] = datos["rangos"]
         jugando = datos["jugando"]
+        if jugando is not None and ahora_ms:
+            registro["ultima_actividad"] = ahora_ms
         nuevas = agregar_partidas(registro, datos["resumenes"])
         if datos["relleno_completo"]:
             registro["relleno_90_dias"] = True
@@ -299,6 +301,18 @@ def _entrada(
         modo = mapa.obtener(partida.get("queue_id"))
         partidas.append({**partida, "modo": modo.nombre, "categoria": modo.categoria})
 
+    ultima_partida = max(
+        (p["fecha"] for p in registro["partidas"].values() if isinstance(p.get("fecha"), int)),
+        default=0,
+    )
+    ultima_act = (
+        registro.get("ultima_actividad")
+        if isinstance(registro.get("ultima_actividad"), int)
+        and not isinstance(registro.get("ultima_actividad"), bool)
+        else 0
+    )
+    ultima_conexion = max(ultima_partida, ultima_act) or None
+
     return {
         "riot_id": amigo.riot_id,
         "nombre": amigo.nombre,
@@ -310,6 +324,7 @@ def _entrada(
         "perfil": registro["perfil"],
         "rangos": registro["rangos"] or {"solo": None, "flex": None},
         "jugando": jugando,
+        "ultima_conexion": ultima_conexion,
         "estadisticas": calcular_estadisticas(registro["partidas"].values(), mapa),
         "actividad": resumir_actividad_diaria(
             registro["partidas"].values(), limite_dias=120, ahora_ms=ahora_ms

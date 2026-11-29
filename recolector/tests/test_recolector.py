@@ -1,7 +1,7 @@
 """Prueba de punta a punta con la API simulada: de las respuestas de Riot a lol.json."""
 
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import pytest
 import responses
@@ -133,7 +133,7 @@ def test_incluye_data_dragon_solo_con_lo_usado(cliente, mapa, tmp_path):
         ddragon=ddragon,
     )
     assert salida["ddragon"]["version"] == "16.19.1"
-    assert set(salida["ddragon"]["campeones"]) == {"1", "62", "86", "103"}  # sin el 2
+    assert set(salida["ddragon"]["campeones"]) == {"1", "2", "62", "86", "103"}  # catálogo completo
     assert set(salida["ddragon"]["hechizos"]) == {"4"}
     assert set(salida["ddragon"]["items"]) == {"3031"}
     assert set(salida["ddragon"]["runas"]) == {"8112"}
@@ -792,3 +792,32 @@ def test_main_cada_se_detiene_si_la_key_es_rechazada(monkeypatch):
 def test_main_rechaza_cantidad_fuera_de_rango():
     with pytest.raises(SystemExit):
         main(["--cantidad", "500"])
+
+
+@responses.activate
+def test_ultima_conexion_guarda_actividad_en_vivo_de_aram_caos(cliente, mapa, tmp_path):
+    # Simula que Johnadis está jugando ARAM Caos (queue 2400) sin partidas nuevas en Match-v5
+    en_vivo = partida_activa(P_JOHN, 2400, 103, id_partida=202)
+    # Quitar rivales sin mock para evitar reintentos HTTP de 503/ConnectionError
+    en_vivo["participants"] = [p for p in en_vivo["participants"] if p.get("puuid") == P_JOHN]
+    simular_amigo("Johnadis", P_JOHN, [], jugando=en_vivo)
+    responses.get(
+        f"{URL_PLATAFORMA}/lol/champion-mastery/v4/champion-masteries/by-puuid/{P_JOHN}/by-champion/103",
+        json={"championLevel": 5, "championPoints": 1000},
+    )
+
+    salida_en_vivo = ejecutar(
+        cliente, KEY_FALSA, [JOHN], mapa, tmp_path, tmp_path / "lol.json", ahora=AHORA
+    )
+    ahora_ms = int(AHORA.timestamp() * 1000)
+    assert salida_en_vivo["amigos"][0]["ultima_conexion"] == ahora_ms
+
+    # Al terminar el ARAM Caos (sin historial en Match-v5), conserva esa última conexión
+    responses.reset()
+    simular_amigo("Johnadis", P_JOHN, [], jugando=None)
+    despues = AHORA + timedelta(minutes=20)
+    salida_despues = ejecutar(
+        cliente, KEY_FALSA, [JOHN], mapa, tmp_path, tmp_path / "lol.json", ahora=despues
+    )
+    assert salida_despues["amigos"][0]["jugando"] is None
+    assert salida_despues["amigos"][0]["ultima_conexion"] == ahora_ms
