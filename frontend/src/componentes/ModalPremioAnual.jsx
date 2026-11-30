@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { nombreCampeon, urlCampeon, urlIconoPerfil } from "../logica/ddragon.js";
+import { colorResultado, formatearDanio, formatearKdaDestacado } from "../logica/destacados.js";
 import { fechaCorta } from "../logica/formato.js";
 import { Dialogo } from "./Dialogo.jsx";
+import { MarcaResultado } from "./Etiquetas.jsx";
 import { ImagenDD } from "./ImagenDD.jsx";
 
 const fmtEntero = new Intl.NumberFormat("es-CL");
@@ -16,25 +18,29 @@ function nombreAmigo(porSlug, slug) {
   return amigo?.nombre || amigo?.riot_id?.split("#")[0] || slug;
 }
 
-function claseKda(kda) {
-  if (typeof kda !== "number" || !Number.isFinite(kda)) return "text-texto-suave";
-  if (kda < 1) return "text-derrota";
-  if (kda >= 3) return "text-victoria";
-  return "text-texto-suave";
+function KdaColores({ a, m, asi }) {
+  return (
+    <>
+      <span aria-hidden="true" className="marcador text-lg leading-none">
+        <span className="text-victoria">{a}</span>{" "}
+        <span className="font-normal text-texto-suave">/</span>{" "}
+        <span className="text-derrota">{m}</span>{" "}
+        <span className="font-normal text-texto-suave">/</span>{" "}
+        <span className="text-sapo">{asi}</span>
+      </span>
+      <span className="sr-only">
+        {a} asesinatos, {m} muertes, {asi} asistencias
+      </span>
+    </>
+  );
 }
 
-function FilaCampeonMaldito({ item, primero, porSlug, ddragon }) {
-  const [abierto, setAbierto] = useState(false);
+function FilaCampeonMaldito({ item, primero, porSlug, ddragon, onElegir }) {
   const campeon = nombreCampeon(ddragon, item.campeon_id, item.campeon);
   const nombres = (item.amigos ?? []).slice(0, 3).map((s) => nombreAmigo(porSlug, s));
-  const detalle = item.partidas_detalle ?? [];
-  const expandible = detalle.length > 0;
-  const maxDanio = Math.max(
-    1,
-    ...detalle.map((d) => (typeof d.danio === "number" && Number.isFinite(d.danio) ? d.danio : 0)),
-  );
+  const tieneDetalle = (item.partidas_detalle ?? []).length > 0;
 
-  const cabecera = (
+  const contenido = (
     <div className="flex w-full items-center justify-between gap-3">
       <div className="flex min-w-0 flex-1 items-center gap-2.5">
         <ImagenDD
@@ -45,138 +51,101 @@ function FilaCampeonMaldito({ item, primero, porSlug, ddragon }) {
           className="shrink-0 rounded-md border border-borde/70"
         />
         <div className="min-w-0">
-          <p className="flex items-center gap-1.5 font-semibold text-texto">
-            <span className="truncate">{campeon}</span>
-            {expandible && (
-              <span
-                aria-hidden="true"
-                className={`shrink-0 text-xs text-texto-suave transition-transform ${
-                  abierto ? "rotate-180 text-sapo" : ""
-                }`}
-              >
-                ▾
-              </span>
-            )}
-          </p>
+          <p className="truncate font-semibold text-texto">{campeon}</p>
           {nombres.length > 0 && (
             <p className="truncate text-xs text-texto-suave">Jugado por {nombres.join(", ")}</p>
           )}
         </div>
       </div>
 
-      <div className="cifras flex shrink-0 flex-col items-end text-right">
-        <span
-          className={`marcador text-xl leading-none ${
-            primero ? "text-derrota" : "text-derrota/85"
-          }`}
-        >
-          {fmtDecimal(item.winrate, 1)}% WR
-        </span>
-        <span className="mt-1 text-xs text-texto-suave">
-          {item.victorias}V – {item.derrotas}D ({item.partidas}) · KDA {fmtDecimal(item.kda, 2)}
-        </span>
+      <div className="flex shrink-0 items-center gap-2.5">
+        <div className="cifras flex flex-col items-end text-right">
+          <span
+            className={`marcador text-xl leading-none ${
+              primero ? "text-derrota" : "text-derrota/85"
+            }`}
+          >
+            {fmtDecimal(item.winrate, 1)}% WR
+          </span>
+          <span className="mt-1 text-xs text-texto-suave">
+            {item.victorias}V – {item.derrotas}D ({item.partidas}) · KDA {fmtDecimal(item.kda, 2)}
+          </span>
+        </div>
+        {tieneDetalle && (
+          <span
+            aria-hidden="true"
+            className="text-base text-texto-suave transition-transform group-hover/fila:translate-x-0.5 group-hover/fila:text-sapo"
+          >
+            ›
+          </span>
+        )}
       </div>
     </div>
   );
 
+  if (!tieneDetalle) return <div className="min-w-0 flex-1">{contenido}</div>;
+
   return (
-    <div className="min-w-0 flex-1">
-      {expandible ? (
-        <button
-          type="button"
-          aria-expanded={abierto}
-          onClick={() => setAbierto((v) => !v)}
-          className="w-full cursor-pointer rounded text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-sapo"
-        >
-          {cabecera}
-        </button>
-      ) : (
-        cabecera
-      )}
+    <button
+      type="button"
+      onClick={onElegir}
+      className="group/fila min-w-0 flex-1 cursor-pointer rounded text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-sapo"
+    >
+      {contenido}
+    </button>
+  );
+}
 
-      {abierto && expandible && (
-        <div className="mt-3 rounded-lg border border-borde/60 bg-fondo/65 p-2">
-          <p className="mb-2 px-1 text-[11px] font-medium text-texto-suave">
-            Partidas registradas ({detalle.length})
-          </p>
-          <ul aria-label={`Partidas jugadas con ${campeon}`} className="space-y-1.5">
-            {detalle.map((p, idx) => {
-              const slug = p.amigos?.[0] ?? "";
-              const amigo = porSlug.get(slug);
-              const jugador = nombreAmigo(porSlug, slug);
-              const gano = p.resultado === "victoria";
-              const tieneDanio = typeof p.danio === "number" && Number.isFinite(p.danio);
-              const pctDanio = tieneDanio ? Math.max(8, Math.round((p.danio / maxDanio) * 100)) : 0;
+function VistaPartidasCampeon({ campeonItem, porSlug, ddragon }) {
+  const campeon = nombreCampeon(ddragon, campeonItem.campeon_id, campeonItem.campeon);
+  const detalle = campeonItem.partidas_detalle ?? [];
 
-              return (
-                <li
-                  key={`${p.partida_id ?? idx}-${slug}`}
-                  className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 rounded-md border border-borde/40 border-l-2 bg-superficie/70 px-3 py-2 ${
-                    gano ? "border-l-victoria" : "border-l-derrota"
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <div className="flex min-w-0 items-center gap-2">
-                      <ImagenDD
-                        src={urlIconoPerfil(ddragon, amigo?.perfil?.icono)}
-                        alt=""
-                        respaldo={amigo?.riot_id ?? jugador}
-                        tamaño={24}
-                        redonda
-                      />
-                      <span className="truncate text-sm font-semibold text-texto">{jugador}</span>
-                      <span
-                        className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                          gano
-                            ? "bg-victoria-fondo/80 text-victoria"
-                            : "bg-derrota-fondo/80 text-derrota"
-                        }`}
-                      >
-                        {gano ? "Victoria" : "Derrota"}
-                      </span>
-                    </div>
-                    <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[11px] text-texto-suave/80">
-                      <span>{p.modo || "Partida"}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{fechaCorta(p.fecha)}</span>
-                    </p>
-                  </div>
+  return (
+    <ol aria-label={`Partidas jugadas con ${campeon}`} className="cascada space-y-2.5">
+      {detalle.map((p, idx) => {
+        const slug = p.amigos?.[0] ?? "";
+        const amigo = porSlug.get(slug);
+        const jugador = nombreAmigo(porSlug, slug);
+        const gano = p.resultado === "victoria";
+        const danio = formatearDanio(p.danio);
+        const colorRes = colorResultado(p.resultado);
 
-                  <div className="cifras flex shrink-0 flex-col items-end text-right">
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-sm font-bold text-texto">
-                        {p.asesinatos} / {p.muertes} / {p.asistencias}
-                      </span>
-                      <span className={`text-xs font-semibold ${claseKda(p.kda)}`}>
-                        KDA {fmtDecimal(p.kda, 2)}
-                      </span>
-                    </div>
-                    {tieneDanio && (
-                      <div className="mt-1 flex items-center gap-2">
-                        <div
-                          aria-hidden="true"
-                          className="hidden h-1 w-14 overflow-hidden rounded-full bg-superficie-alta sm:block"
-                        >
-                          <div
-                            className={`h-full rounded-full ${
-                              gano ? "bg-victoria/75" : "bg-derrota/75"
-                            }`}
-                            style={{ width: `${pctDanio}%` }}
-                          />
-                        </div>
-                        <span className="text-[11px] text-texto-suave">
-                          {fmtEntero.format(p.danio)} daño
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
-    </div>
+        return (
+          <li
+            key={`${p.partida_id ?? idx}-${slug}`}
+            className={`flex items-center justify-between gap-3 rounded-lg border border-borde border-l-2 bg-fondo px-3.5 py-3 ${
+              gano ? "border-l-victoria" : "border-l-derrota"
+            }`}
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              <ImagenDD
+                src={urlIconoPerfil(ddragon, amigo?.perfil?.icono)}
+                alt=""
+                respaldo={amigo?.riot_id ?? jugador}
+                tamaño={32}
+                redonda
+              />
+              <div className="min-w-0">
+                <p className="truncate font-semibold text-texto">{jugador}</p>
+                <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-texto-suave">
+                  <span>{p.modo || "Partida"}</span>
+                  <span>{fechaCorta(p.fecha)}</span>
+                  <MarcaResultado resultado={p.resultado} />
+                </p>
+              </div>
+            </div>
+
+            <div className="cifras flex shrink-0 flex-col items-end text-right">
+              <KdaColores a={p.asesinatos} m={p.muertes} asi={p.asistencias} />
+              <p className={`mt-0.5 text-xs font-semibold ${colorRes}`}>
+                KDA {formatearKdaDestacado(p.kda)}
+              </p>
+              {danio && <p className={`text-xs font-semibold ${colorRes}`}>{danio}</p>}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -273,29 +242,66 @@ function descripcionModal(tipo, anio, cantidad) {
 
 /**
  * Modal de ranking para los premios anuales:
- * - «campeon_maldito»: Top 10 campeones con peor winrate del grupo (desplegable por partida).
+ * - «campeon_maldito»: Top 10 campeones con vista dedicada de sus partidas al tocar uno.
  * - «modo_pve»: ranking de los integrantes de menor a mayor KP%.
  * - «ladron_kills»: ranking de los integrantes de menor a mayor daño por kill.
  */
 export function ModalPremioAnual({ tipo, anio, lista = [], porSlug, ddragon, onCerrar }) {
+  const [campeonActivo, setCampeonActivo] = useState(null);
   const idTitulo = `titulo-modal-premio-${tipo}`;
+  const enDetalle = tipo === "campeon_maldito" && campeonActivo !== null;
   const { titulo, subtitulo } = descripcionModal(tipo, anio, lista.length);
+
+  const cabeceraTitulo = enDetalle ? (
+    <div>
+      <button
+        type="button"
+        onClick={() => setCampeonActivo(null)}
+        className="mb-2 inline-flex cursor-pointer items-center gap-1 rounded border border-borde bg-fondo/70 px-2.5 py-1 text-xs font-medium text-texto-suave transition-colors hover:border-sapo/60 hover:text-texto"
+      >
+        ← Volver al Top {lista.length}
+      </button>
+      <div className="flex items-center gap-3">
+        <ImagenDD
+          src={urlCampeon(ddragon, campeonActivo.campeon_id, campeonActivo.campeon)}
+          alt={nombreCampeon(ddragon, campeonActivo.campeon_id, campeonActivo.campeon)}
+          respaldo={campeonActivo.campeon}
+          tamaño={40}
+          className="shrink-0 rounded-md border border-borde"
+        />
+        <div className="min-w-0">
+          <h2 id={idTitulo} className="titulo-seccion text-lg break-words">
+            {nombreCampeon(ddragon, campeonActivo.campeon_id, campeonActivo.campeon)} · {anio}
+          </h2>
+          <p className="cifras mt-0.5 text-xs text-texto-suave">
+            <span className="font-semibold text-derrota">
+              {fmtDecimal(campeonActivo.winrate, 1)}% WR
+            </span>{" "}
+            · {campeonActivo.victorias}V – {campeonActivo.derrotas}D ({campeonActivo.partidas}) ·
+            KDA {fmtDecimal(campeonActivo.kda, 2)}
+          </p>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <>
+      <h2 id={idTitulo} className="titulo-seccion text-lg break-words">
+        {titulo}
+      </h2>
+      <p className="mt-1 text-xs break-words text-texto-suave">{subtitulo}</p>
+    </>
+  );
 
   return (
     <Dialogo
       idTitulo={idTitulo}
       onCerrar={onCerrar}
       anchoMax={tipo === "campeon_maldito" ? "max-w-xl" : "max-w-lg"}
-      titulo={
-        <>
-          <h2 id={idTitulo} className="titulo-seccion text-lg break-words">
-            {titulo}
-          </h2>
-          <p className="mt-1 text-xs break-words text-texto-suave">{subtitulo}</p>
-        </>
-      }
+      titulo={cabeceraTitulo}
     >
-      {lista.length === 0 ? (
+      {enDetalle ? (
+        <VistaPartidasCampeon campeonItem={campeonActivo} porSlug={porSlug} ddragon={ddragon} />
+      ) : lista.length === 0 ? (
         <p className="rounded-md border border-dashed border-borde p-4 text-center text-xs text-texto-suave">
           No hay datos suficientes para mostrar en este ranking.
         </p>
@@ -330,6 +336,7 @@ export function ModalPremioAnual({ tipo, anio, lista = [], porSlug, ddragon, onC
                     primero={primero}
                     porSlug={porSlug}
                     ddragon={ddragon}
+                    onElegir={() => setCampeonActivo(item)}
                   />
                 ) : tipo === "modo_pve" ? (
                   <FilaModoPve item={item} porSlug={porSlug} ddragon={ddragon} />
