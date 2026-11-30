@@ -193,7 +193,8 @@ function FilaRankingJugador({
 }
 
 function FilaModoPve({ item, primero, ultimo, porSlug, ddragon }) {
-  const ausencia = Math.max(0, 100 - (item.kp_promedio ?? 0));
+  const kp = item.kp_promedio ?? 0;
+  const ausencia = Math.max(0, 100 - kp);
   return (
     <FilaRankingJugador
       slug={item.amigos?.[0] ?? ""}
@@ -202,7 +203,7 @@ function FilaModoPve({ item, primero, ultimo, porSlug, ddragon }) {
       etiquetaPrimero="Más PvE"
       etiquetaUltimo="Más en peleas"
       valorDerecha={`${fmtDecimal(item.kp_promedio, 1)}% KP`}
-      anchoBarra={Math.max(4, Math.min(100, ausencia))}
+      anchoBarra={Math.max(4, Math.min(100, kp))}
       detalle={`Ausente en ${fmtDecimal(ausencia, 1)}% de las kills · ${fmtDecimal(item.cs_min, 1)} CS/min · ${item.partidas} partidas`}
       porSlug={porSlug}
       ddragon={ddragon}
