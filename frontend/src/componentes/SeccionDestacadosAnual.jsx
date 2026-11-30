@@ -133,8 +133,8 @@ function CuerpoPremioAnual({ bloque, dato, porSlug, ddragon }) {
           <span className="text-xs text-texto-suave">daño por kill</span>
         </p>
         <p className="cifras mt-1 text-xs text-texto-suave/85">
-          {dato.asesinatos} kills · {fmtEntero.format(dato.danio_promedio)} daño prom. (
-          {dato.partidas} partidas)
+          {fmtEntero.format(dato.asesinatos)} kills · {fmtEntero.format(dato.danio_promedio)} daño
+          prom. · {dato.partidas} partidas
         </p>
       </div>
     </>

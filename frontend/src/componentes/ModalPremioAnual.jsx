@@ -138,13 +138,21 @@ function VistaPartidasCampeon({ campeonItem, porSlug, ddragon }) {
   );
 }
 
-function FilaModoPve({ item, primero, ultimo, porSlug, ddragon }) {
-  const slug = item.amigos?.[0] ?? "";
+function FilaRankingJugador({
+  slug,
+  primero,
+  ultimo,
+  etiquetaPrimero,
+  etiquetaUltimo,
+  valorDerecha,
+  anchoBarra,
+  detalle,
+  porSlug,
+  ddragon,
+}) {
   const amigo = porSlug.get(slug);
   const nombre = nombreAmigo(porSlug, slug);
-  const ausencia = Math.max(0, 100 - (item.kp_promedio ?? 0));
-  const ancho = Math.max(4, Math.min(100, ausencia));
-  const colorKp = primero ? "text-derrota" : ultimo ? "text-victoria" : "text-sapo";
+  const colorValor = primero ? "text-derrota" : ultimo ? "text-victoria" : "text-sapo";
   const colorBarra = primero ? "bg-derrota/80" : ultimo ? "bg-victoria/75" : "bg-sapo/75";
 
   return (
@@ -161,63 +169,66 @@ function FilaModoPve({ item, primero, ultimo, porSlug, ddragon }) {
           <span className="truncate font-semibold text-texto">{nombre}</span>
           {primero && (
             <span className="shrink-0 rounded bg-derrota-fondo/80 px-1.5 py-0.5 text-[10px] font-semibold text-derrota">
-              Más PvE
+              {etiquetaPrimero}
             </span>
           )}
           {!primero && ultimo && (
             <span className="shrink-0 rounded bg-victoria-fondo/80 px-1.5 py-0.5 text-[10px] font-semibold text-victoria">
-              Más en peleas
+              {etiquetaUltimo}
             </span>
           )}
         </div>
-        <span className={`marcador cifras shrink-0 text-xl leading-none ${colorKp}`}>
-          {fmtDecimal(item.kp_promedio, 1)}% KP
+        <span className={`marcador cifras shrink-0 text-xl leading-none ${colorValor}`}>
+          {valorDerecha}
         </span>
       </div>
 
       <div className="h-1.5 overflow-hidden rounded-full border border-borde/40 bg-superficie-alta">
-        <div className={`h-full rounded-full ${colorBarra}`} style={{ width: `${ancho}%` }} />
+        <div className={`h-full rounded-full ${colorBarra}`} style={{ width: `${anchoBarra}%` }} />
       </div>
 
-      <p className="cifras text-xs text-texto-suave">
-        Ausente en {fmtDecimal(ausencia, 1)}% de las kills · {fmtDecimal(item.cs_min, 1)} CS/min ·{" "}
-        {item.partidas} partidas
-      </p>
+      <p className="cifras text-xs text-texto-suave">{detalle}</p>
     </div>
   );
 }
 
-function FilaLadronKills({ item, porSlug, ddragon }) {
-  const slug = item.amigos?.[0] ?? "";
-  const amigo = porSlug.get(slug);
-  const nombre = nombreAmigo(porSlug, slug);
+function FilaModoPve({ item, primero, ultimo, porSlug, ddragon }) {
+  const ausencia = Math.max(0, 100 - (item.kp_promedio ?? 0));
+  return (
+    <FilaRankingJugador
+      slug={item.amigos?.[0] ?? ""}
+      primero={primero}
+      ultimo={ultimo}
+      etiquetaPrimero="Más PvE"
+      etiquetaUltimo="Más en peleas"
+      valorDerecha={`${fmtDecimal(item.kp_promedio, 1)}% KP`}
+      anchoBarra={Math.max(4, Math.min(100, ausencia))}
+      detalle={`Ausente en ${fmtDecimal(ausencia, 1)}% de las kills · ${fmtDecimal(item.cs_min, 1)} CS/min · ${item.partidas} partidas`}
+      porSlug={porSlug}
+      ddragon={ddragon}
+    />
+  );
+}
+
+function FilaLadronKills({ item, primero, ultimo, minDanioPorKill, porSlug, ddragon }) {
+  const ancho =
+    minDanioPorKill > 0 && item.danio_por_kill > 0
+      ? Math.max(12, Math.min(100, Math.round((minDanioPorKill / item.danio_por_kill) * 100)))
+      : 100;
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex min-w-0 items-center gap-2">
-        <ImagenDD
-          src={urlIconoPerfil(ddragon, amigo?.perfil?.icono)}
-          alt={`Ícono de ${amigo?.riot_id ?? nombre}`}
-          respaldo={amigo?.riot_id ?? nombre}
-          tamaño={26}
-          redonda
-        />
-        <div className="min-w-0">
-          <p className="truncate font-semibold text-texto">{nombre}</p>
-          <p className="cifras text-xs text-texto-suave">
-            {fmtEntero.format(item.asesinatos)} kills · {fmtEntero.format(item.danio_promedio)} daño
-            prom. ({item.partidas})
-          </p>
-        </div>
-      </div>
-
-      <span className="cifras shrink-0 text-right">
-        <span className="marcador text-xl leading-none text-sapo">
-          {fmtEntero.format(item.danio_por_kill)}
-        </span>{" "}
-        <span className="text-xs text-texto-suave">daño/kill</span>
-      </span>
-    </div>
+    <FilaRankingJugador
+      slug={item.amigos?.[0] ?? ""}
+      primero={primero}
+      ultimo={ultimo}
+      etiquetaPrimero="Más KS"
+      etiquetaUltimo="Más daño/kill"
+      valorDerecha={`${fmtEntero.format(item.danio_por_kill)} daño/kill`}
+      anchoBarra={ancho}
+      detalle={`${fmtEntero.format(item.asesinatos)} kills · ${fmtEntero.format(item.danio_promedio)} daño prom. · ${item.partidas} partidas`}
+      porSlug={porSlug}
+      ddragon={ddragon}
+    />
   );
 }
 
@@ -239,7 +250,7 @@ function descripcionModal(tipo, anio, cantidad) {
   return {
     titulo: `Ranking · Ladrón de kills de ${anio}`,
     subtitulo:
-      "Ordenado por menor daño promedio infligido por cada asesinato (mínimo 5 partidas y 10 kills).",
+      "Mide cuánto daño promedio necesita cada jugador para llevarse una kill (menor daño por kill = remata con menos daño). Arriba el más KS, abajo el que más daño pone por kill.",
   };
 }
 
@@ -313,16 +324,21 @@ export function ModalPremioAnual({ tipo, anio, lista = [], porSlug, ddragon, onC
         </p>
       ) : (
         <>
-          {tipo === "modo_pve" && (
+          {(tipo === "modo_pve" || tipo === "ladron_kills") && (
             <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-medium text-texto-suave">
-              <span className="text-derrota/90">↑ Más PvE (menos peleas)</span>
-              <span className="text-victoria/90">Más en peleas ↓</span>
+              <span className="text-derrota/90">
+                {tipo === "modo_pve" ? "↑ Más PvE (menos peleas)" : "↑ Más KS (menos daño/kill)"}
+              </span>
+              <span className="text-victoria/90">
+                {tipo === "modo_pve" ? "Más en peleas ↓" : "Más daño por kill ↓"}
+              </span>
             </div>
           )}
           <ol className="cascada space-y-2">
             {lista.map((item, idx) => {
               const primero = idx === 0;
               const ultimo = lista.length > 1 && idx === lista.length - 1;
+              const minDanioPorKill = lista[0]?.danio_por_kill ?? 0;
               const claveItem =
                 tipo === "campeon_maldito"
                   ? `champ-${item.campeon_id}`
@@ -360,7 +376,14 @@ export function ModalPremioAnual({ tipo, anio, lista = [], porSlug, ddragon, onC
                   ddragon={ddragon}
                 />
               ) : (
-                <FilaLadronKills item={item} porSlug={porSlug} ddragon={ddragon} />
+                <FilaLadronKills
+                  item={item}
+                  primero={primero}
+                  ultimo={ultimo}
+                  minDanioPorKill={minDanioPorKill}
+                  porSlug={porSlug}
+                  ddragon={ddragon}
+                />
               );
 
               return (
