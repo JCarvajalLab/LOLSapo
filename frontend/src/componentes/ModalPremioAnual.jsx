@@ -35,23 +35,24 @@ function KdaColores({ a, m, asi }) {
   );
 }
 
-function FilaCampeonMaldito({ item, primero, porSlug, ddragon, onElegir }) {
+function FilaCampeonMaldito({ item, primero, porSlug, ddragon, clickable = false }) {
   const campeon = nombreCampeon(ddragon, item.campeon_id, item.campeon);
   const nombres = (item.amigos ?? []).slice(0, 3).map((s) => nombreAmigo(porSlug, s));
-  const tieneDetalle = (item.partidas_detalle ?? []).length > 0;
 
-  const contenido = (
-    <div className="flex w-full items-center justify-between gap-3">
+  return (
+    <div className="flex min-w-0 flex-1 items-center justify-between gap-3">
       <div className="flex min-w-0 flex-1 items-center gap-2.5">
         <ImagenDD
           src={urlCampeon(ddragon, item.campeon_id, item.campeon)}
           alt={campeon}
           respaldo={campeon}
           tamaño={34}
-          className="shrink-0 rounded-md border border-borde/70"
+          className="shrink-0 rounded-md border border-borde/70 transition-colors group-hover/fila:border-sapo/60"
         />
         <div className="min-w-0">
-          <p className="truncate font-semibold text-texto">{campeon}</p>
+          <p className="truncate font-semibold text-texto transition-colors group-hover/fila:text-sapo">
+            {campeon}
+          </p>
           {nombres.length > 0 && (
             <p className="truncate text-xs text-texto-suave">Jugado por {nombres.join(", ")}</p>
           )}
@@ -71,28 +72,16 @@ function FilaCampeonMaldito({ item, primero, porSlug, ddragon, onElegir }) {
             {item.victorias}V – {item.derrotas}D ({item.partidas}) · KDA {fmtDecimal(item.kda, 2)}
           </span>
         </div>
-        {tieneDetalle && (
+        {clickable && (
           <span
             aria-hidden="true"
-            className="text-base text-texto-suave transition-transform group-hover/fila:translate-x-0.5 group-hover/fila:text-sapo"
+            className="flex size-7 shrink-0 items-center justify-center rounded-full border border-borde/80 bg-superficie-alta/60 text-sm font-semibold text-texto-suave transition-all group-hover/fila:translate-x-0.5 group-hover/fila:border-sapo/70 group-hover/fila:bg-sapo/15 group-hover/fila:text-sapo"
           >
             ›
           </span>
         )}
       </div>
     </div>
-  );
-
-  if (!tieneDetalle) return <div className="min-w-0 flex-1">{contenido}</div>;
-
-  return (
-    <button
-      type="button"
-      onClick={onElegir}
-      className="group/fila min-w-0 flex-1 cursor-pointer rounded text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-sapo"
-    >
-      {contenido}
-    </button>
   );
 }
 
@@ -316,35 +305,52 @@ export function ModalPremioAnual({ tipo, anio, lista = [], porSlug, ddragon, onC
               tipo === "campeon_maldito"
                 ? `champ-${item.campeon_id}`
                 : `amigo-${item.amigos?.[0] ?? idx}`;
+            const esMaldito = tipo === "campeon_maldito";
+            const clicable = esMaldito && (item.partidas_detalle ?? []).length > 0;
+            const estiloBase = `flex w-full gap-2 rounded-md border p-2.5 sm:gap-3 ${
+              primero ? "border-sapo/60 bg-sapo-fondo" : "border-borde bg-fondo"
+            }`;
 
-            return (
-              <li
-                key={claveItem}
-                data-primero={primero ? "" : undefined}
-                className={`flex gap-2 rounded-md border p-2.5 sm:gap-3 ${
-                  primero ? "border-sapo/60 bg-sapo-fondo" : "border-borde bg-fondo"
+            const numero = (
+              <span
+                className={`marcador w-8 shrink-0 leading-none ${
+                  primero ? "text-3xl text-sapo" : "pt-0.5 text-xl text-texto-suave"
                 }`}
               >
-                <span
-                  className={`marcador w-8 shrink-0 leading-none ${
-                    primero ? "text-3xl text-sapo" : "pt-0.5 text-xl text-texto-suave"
-                  }`}
-                >
-                  #{idx + 1}
-                </span>
+                #{idx + 1}
+              </span>
+            );
 
-                {tipo === "campeon_maldito" ? (
-                  <FilaCampeonMaldito
-                    item={item}
-                    primero={primero}
-                    porSlug={porSlug}
-                    ddragon={ddragon}
-                    onElegir={() => setCampeonActivo(item)}
-                  />
-                ) : tipo === "modo_pve" ? (
-                  <FilaModoPve item={item} porSlug={porSlug} ddragon={ddragon} />
+            const cuerpo = esMaldito ? (
+              <FilaCampeonMaldito
+                item={item}
+                primero={primero}
+                porSlug={porSlug}
+                ddragon={ddragon}
+                clickable={clicable}
+              />
+            ) : tipo === "modo_pve" ? (
+              <FilaModoPve item={item} porSlug={porSlug} ddragon={ddragon} />
+            ) : (
+              <FilaLadronKills item={item} porSlug={porSlug} ddragon={ddragon} />
+            );
+
+            return (
+              <li key={claveItem} data-primero={primero ? "" : undefined}>
+                {clicable ? (
+                  <button
+                    type="button"
+                    onClick={() => setCampeonActivo(item)}
+                    className={`group/fila ${estiloBase} cursor-pointer text-left transition-all duration-150 hover:-translate-y-0.5 hover:border-sapo/80 hover:bg-superficie-alta/70 hover:shadow-[0_6px_18px_-8px_rgba(245,184,61,0.35)] active:translate-y-0 motion-reduce:hover:translate-y-0 focus-visible:ring-2 focus-visible:ring-sapo focus-visible:outline-none`}
+                  >
+                    {numero}
+                    {cuerpo}
+                  </button>
                 ) : (
-                  <FilaLadronKills item={item} porSlug={porSlug} ddragon={ddragon} />
+                  <div className={estiloBase}>
+                    {numero}
+                    {cuerpo}
+                  </div>
                 )}
               </li>
             );
