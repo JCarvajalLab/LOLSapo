@@ -210,10 +210,10 @@ function FilaModoPve({ item, primero, ultimo, porSlug, ddragon }) {
   );
 }
 
-function FilaLadronKills({ item, primero, ultimo, minDanioPorKill, porSlug, ddragon }) {
+function FilaLadronKills({ item, primero, ultimo, maxDanioPorKill, porSlug, ddragon }) {
   const ancho =
-    minDanioPorKill > 0 && item.danio_por_kill > 0
-      ? Math.max(12, Math.min(100, Math.round((minDanioPorKill / item.danio_por_kill) * 100)))
+    maxDanioPorKill > 0
+      ? Math.max(8, Math.min(100, Math.round((item.danio_por_kill / maxDanioPorKill) * 100)))
       : 100;
 
   return (
@@ -338,7 +338,7 @@ export function ModalPremioAnual({ tipo, anio, lista = [], porSlug, ddragon, onC
             {lista.map((item, idx) => {
               const primero = idx === 0;
               const ultimo = lista.length > 1 && idx === lista.length - 1;
-              const minDanioPorKill = lista[0]?.danio_por_kill ?? 0;
+              const maxDanioPorKill = lista[lista.length - 1]?.danio_por_kill ?? 0;
               const claveItem =
                 tipo === "campeon_maldito"
                   ? `champ-${item.campeon_id}`
@@ -380,7 +380,7 @@ export function ModalPremioAnual({ tipo, anio, lista = [], porSlug, ddragon, onC
                   item={item}
                   primero={primero}
                   ultimo={ultimo}
-                  minDanioPorKill={minDanioPorKill}
+                  maxDanioPorKill={maxDanioPorKill}
                   porSlug={porSlug}
                   ddragon={ddragon}
                 />
