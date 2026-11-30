@@ -102,6 +102,7 @@ function CuerpoPremioAnual({ bloque, dato, porSlug, ddragon }) {
   const nombre = slug ? nombreDeAmigo(porSlug, slug) : "—";
 
   if (bloque.tipo === "modo_pve") {
+    const ausencia = Math.max(0, 100 - (dato.kp_promedio ?? 0));
     return (
       <>
         <CabeceraAmigoAnual amigo={amigo} nombre={nombre} ddragon={ddragon} />
@@ -110,10 +111,11 @@ function CuerpoPremioAnual({ bloque, dato, porSlug, ddragon }) {
             <span className="marcador cifras text-3xl leading-none text-sapo">
               {fmtDecimal(dato.kp_promedio, 1)}%
             </span>
-            <span className="text-xs text-texto-suave">participación en kills</span>
+            <span className="text-xs text-texto-suave">en peleas (KP)</span>
           </p>
           <p className="cifras mt-1 text-xs text-texto-suave/85">
-            {fmtDecimal(dato.cs_min, 1)} CS/min · {dato.partidas} partidas
+            Ausente en {fmtDecimal(ausencia, 1)}% de kills · {fmtDecimal(dato.cs_min, 1)} CS/min ·{" "}
+            {dato.partidas} partidas
           </p>
         </div>
       </>

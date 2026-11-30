@@ -138,11 +138,14 @@ function VistaPartidasCampeon({ campeonItem, porSlug, ddragon }) {
   );
 }
 
-function FilaModoPve({ item, porSlug, ddragon }) {
+function FilaModoPve({ item, primero, ultimo, porSlug, ddragon }) {
   const slug = item.amigos?.[0] ?? "";
   const amigo = porSlug.get(slug);
   const nombre = nombreAmigo(porSlug, slug);
-  const ancho = Math.max(4, Math.min(100, item.kp_promedio ?? 0));
+  const ausencia = Math.max(0, 100 - (item.kp_promedio ?? 0));
+  const ancho = Math.max(4, Math.min(100, ausencia));
+  const colorKp = primero ? "text-derrota" : ultimo ? "text-victoria" : "text-sapo";
+  const colorBarra = primero ? "bg-derrota/80" : ultimo ? "bg-victoria/75" : "bg-sapo/75";
 
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -156,18 +159,29 @@ function FilaModoPve({ item, porSlug, ddragon }) {
             redonda
           />
           <span className="truncate font-semibold text-texto">{nombre}</span>
+          {primero && (
+            <span className="shrink-0 rounded bg-derrota-fondo/80 px-1.5 py-0.5 text-[10px] font-semibold text-derrota">
+              Más PvE
+            </span>
+          )}
+          {!primero && ultimo && (
+            <span className="shrink-0 rounded bg-victoria-fondo/80 px-1.5 py-0.5 text-[10px] font-semibold text-victoria">
+              Más en peleas
+            </span>
+          )}
         </div>
-        <span className="marcador cifras shrink-0 text-xl leading-none text-sapo">
+        <span className={`marcador cifras shrink-0 text-xl leading-none ${colorKp}`}>
           {fmtDecimal(item.kp_promedio, 1)}% KP
         </span>
       </div>
 
       <div className="h-1.5 overflow-hidden rounded-full border border-borde/40 bg-superficie-alta">
-        <div className="h-full rounded-full bg-sapo/80" style={{ width: `${ancho}%` }} />
+        <div className={`h-full rounded-full ${colorBarra}`} style={{ width: `${ancho}%` }} />
       </div>
 
       <p className="cifras text-xs text-texto-suave">
-        {fmtDecimal(item.cs_min, 1)} CS/min · {item.partidas} partidas
+        Ausente en {fmtDecimal(ausencia, 1)}% de las kills · {fmtDecimal(item.cs_min, 1)} CS/min ·{" "}
+        {item.partidas} partidas
       </p>
     </div>
   );
@@ -219,7 +233,7 @@ function descripcionModal(tipo, anio, cantidad) {
     return {
       titulo: `Ranking · Modo PvE de ${anio}`,
       subtitulo:
-        "Ordenado de menor a mayor participación en asesinatos (KP%) promedio con mínimo 5 partidas.",
+        "Mide quién participa menos en las kills del equipo (menor KP% = más tiempo farmeando lejos de las peleas). Arriba el más PvE, abajo el más presente en teamfights.",
     };
   }
   return {
@@ -298,64 +312,79 @@ export function ModalPremioAnual({ tipo, anio, lista = [], porSlug, ddragon, onC
           No hay datos suficientes para mostrar en este ranking.
         </p>
       ) : (
-        <ol className="cascada space-y-2">
-          {lista.map((item, idx) => {
-            const primero = idx === 0;
-            const claveItem =
-              tipo === "campeon_maldito"
-                ? `champ-${item.campeon_id}`
-                : `amigo-${item.amigos?.[0] ?? idx}`;
-            const esMaldito = tipo === "campeon_maldito";
-            const clicable = esMaldito && (item.partidas_detalle ?? []).length > 0;
-            const estiloBase = `flex w-full gap-2 rounded-md border p-2.5 sm:gap-3 ${
-              primero ? "border-sapo/60 bg-sapo-fondo" : "border-borde bg-fondo"
-            }`;
+        <>
+          {tipo === "modo_pve" && (
+            <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-medium text-texto-suave">
+              <span className="text-derrota/90">↑ Más PvE (menos peleas)</span>
+              <span className="text-victoria/90">Más en peleas ↓</span>
+            </div>
+          )}
+          <ol className="cascada space-y-2">
+            {lista.map((item, idx) => {
+              const primero = idx === 0;
+              const ultimo = lista.length > 1 && idx === lista.length - 1;
+              const claveItem =
+                tipo === "campeon_maldito"
+                  ? `champ-${item.campeon_id}`
+                  : `amigo-${item.amigos?.[0] ?? idx}`;
+              const esMaldito = tipo === "campeon_maldito";
+              const clicable = esMaldito && (item.partidas_detalle ?? []).length > 0;
+              const estiloBase = `flex w-full gap-2 rounded-md border p-2.5 sm:gap-3 ${
+                primero ? "border-sapo/60 bg-sapo-fondo" : "border-borde bg-fondo"
+              }`;
 
-            const numero = (
-              <span
-                className={`marcador w-8 shrink-0 leading-none ${
-                  primero ? "text-3xl text-sapo" : "pt-0.5 text-xl text-texto-suave"
-                }`}
-              >
-                #{idx + 1}
-              </span>
-            );
+              const numero = (
+                <span
+                  className={`marcador w-8 shrink-0 leading-none ${
+                    primero ? "text-3xl text-sapo" : "pt-0.5 text-xl text-texto-suave"
+                  }`}
+                >
+                  #{idx + 1}
+                </span>
+              );
 
-            const cuerpo = esMaldito ? (
-              <FilaCampeonMaldito
-                item={item}
-                primero={primero}
-                porSlug={porSlug}
-                ddragon={ddragon}
-                clickable={clicable}
-              />
-            ) : tipo === "modo_pve" ? (
-              <FilaModoPve item={item} porSlug={porSlug} ddragon={ddragon} />
-            ) : (
-              <FilaLadronKills item={item} porSlug={porSlug} ddragon={ddragon} />
-            );
+              const cuerpo = esMaldito ? (
+                <FilaCampeonMaldito
+                  item={item}
+                  primero={primero}
+                  porSlug={porSlug}
+                  ddragon={ddragon}
+                  clickable={clicable}
+                />
+              ) : tipo === "modo_pve" ? (
+                <FilaModoPve
+                  item={item}
+                  primero={primero}
+                  ultimo={ultimo}
+                  porSlug={porSlug}
+                  ddragon={ddragon}
+                />
+              ) : (
+                <FilaLadronKills item={item} porSlug={porSlug} ddragon={ddragon} />
+              );
 
-            return (
-              <li key={claveItem} data-primero={primero ? "" : undefined}>
-                {clicable ? (
-                  <button
-                    type="button"
-                    onClick={() => setCampeonActivo(item)}
-                    className={`group/fila ${estiloBase} cursor-pointer text-left transition-all duration-150 hover:-translate-y-0.5 hover:border-sapo/80 hover:bg-superficie-alta/70 hover:shadow-[0_6px_18px_-8px_rgba(245,184,61,0.35)] active:translate-y-0 motion-reduce:hover:translate-y-0 focus-visible:ring-2 focus-visible:ring-sapo focus-visible:outline-none`}
-                  >
-                    {numero}
-                    {cuerpo}
-                  </button>
-                ) : (
-                  <div className={estiloBase}>
-                    {numero}
-                    {cuerpo}
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ol>
+              return (
+                <li key={claveItem} data-primero={primero ? "" : undefined}>
+                  {clicable ? (
+                    <button
+                      type="button"
+                      onClick={() => setCampeonActivo(item)}
+                      className={`group/fila ${estiloBase} cursor-pointer text-left transition-all duration-150 hover:-translate-y-0.5 hover:border-sapo/80 hover:bg-superficie-alta/70 hover:shadow-[0_6px_18px_-8px_rgba(245,184,61,0.35)] active:translate-y-0 motion-reduce:hover:translate-y-0 focus-visible:ring-2 focus-visible:ring-sapo focus-visible:outline-none`}
+                    >
+                      {numero}
+                      {cuerpo}
+                    </button>
+                  ) : (
+                    <div className={estiloBase}>
+                      {numero}
+                      {cuerpo}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </>
       )}
     </Dialogo>
   );
