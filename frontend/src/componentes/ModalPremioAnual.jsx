@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { nombreCampeon, urlCampeon, urlIconoPerfil } from "../logica/ddragon.js";
+import { fechaCorta } from "../logica/formato.js";
 import { Dialogo } from "./Dialogo.jsx";
 import { ImagenDD } from "./ImagenDD.jsx";
 
@@ -15,12 +17,15 @@ function nombreAmigo(porSlug, slug) {
 }
 
 function FilaCampeonMaldito({ item, primero, porSlug, ddragon }) {
+  const [abierto, setAbierto] = useState(false);
   const campeon = nombreCampeon(ddragon, item.campeon_id, item.campeon);
   const nombres = (item.amigos ?? []).slice(0, 3).map((s) => nombreAmigo(porSlug, s));
+  const detalle = item.partidas_detalle ?? [];
+  const expandible = detalle.length > 0;
 
-  return (
-    <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex min-w-0 items-center gap-2.5">
+  const cabecera = (
+    <div className="flex w-full items-center justify-between gap-3">
+      <div className="flex min-w-0 flex-1 items-center gap-2.5">
         <ImagenDD
           src={urlCampeon(ddragon, item.campeon_id, item.campeon)}
           alt={campeon}
@@ -29,14 +34,26 @@ function FilaCampeonMaldito({ item, primero, porSlug, ddragon }) {
           className="shrink-0 rounded-md border border-borde/70"
         />
         <div className="min-w-0">
-          <p className="truncate font-semibold text-texto">{campeon}</p>
+          <p className="flex items-center gap-1.5 font-semibold text-texto">
+            <span className="truncate">{campeon}</span>
+            {expandible && (
+              <span
+                aria-hidden="true"
+                className={`shrink-0 text-xs text-texto-suave transition-transform ${
+                  abierto ? "rotate-180 text-sapo" : ""
+                }`}
+              >
+                ▾
+              </span>
+            )}
+          </p>
           {nombres.length > 0 && (
             <p className="truncate text-xs text-texto-suave">Jugado por {nombres.join(", ")}</p>
           )}
         </div>
       </div>
 
-      <div className="cifras flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 sm:justify-end">
+      <div className="cifras flex shrink-0 flex-col items-end text-right">
         <span
           className={`marcador text-xl leading-none ${
             primero ? "text-derrota" : "text-derrota/85"
@@ -44,10 +61,80 @@ function FilaCampeonMaldito({ item, primero, porSlug, ddragon }) {
         >
           {fmtDecimal(item.winrate, 1)}% WR
         </span>
-        <span className="text-xs text-texto-suave">
+        <span className="mt-1 text-xs text-texto-suave">
           {item.victorias}V – {item.derrotas}D ({item.partidas}) · KDA {fmtDecimal(item.kda, 2)}
         </span>
       </div>
+    </div>
+  );
+
+  return (
+    <div className="min-w-0 flex-1">
+      {expandible ? (
+        <button
+          type="button"
+          aria-expanded={abierto}
+          onClick={() => setAbierto((v) => !v)}
+          className="w-full cursor-pointer text-left focus-visible:outline-none"
+        >
+          {cabecera}
+        </button>
+      ) : (
+        cabecera
+      )}
+
+      {abierto && expandible && (
+        <ul
+          aria-label={`Partidas jugadas con ${campeon}`}
+          className="mt-2.5 space-y-1.5 border-t border-borde/60 pt-2.5"
+        >
+          {detalle.map((p, idx) => {
+            const slug = p.amigos?.[0] ?? "";
+            const amigo = porSlug.get(slug);
+            const jugador = nombreAmigo(porSlug, slug);
+            const gano = p.resultado === "victoria";
+            const tieneDanio = typeof p.danio === "number" && Number.isFinite(p.danio);
+
+            return (
+              <li
+                key={`${p.partida_id ?? idx}-${slug}`}
+                className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded border border-borde/50 bg-superficie/60 px-2.5 py-1.5 text-xs"
+              >
+                <div className="flex min-w-0 items-center gap-2">
+                  <ImagenDD
+                    src={urlIconoPerfil(ddragon, amigo?.perfil?.icono)}
+                    alt=""
+                    respaldo={amigo?.riot_id ?? jugador}
+                    tamaño={20}
+                    redonda
+                  />
+                  <span className="truncate font-medium text-texto">{jugador}</span>
+                  <span
+                    className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold ${
+                      gano
+                        ? "border-victoria/30 bg-victoria-fondo/60 text-victoria"
+                        : "border-derrota/30 bg-derrota-fondo/60 text-derrota"
+                    }`}
+                  >
+                    {gano ? "Victoria" : "Derrota"}
+                  </span>
+                </div>
+
+                <div className="cifras flex flex-wrap items-center gap-x-2.5 text-texto-suave">
+                  <span className="font-semibold text-texto">
+                    {p.asesinatos} / {p.muertes} / {p.asistencias}
+                  </span>
+                  <span>KDA {fmtDecimal(p.kda, 2)}</span>
+                  {tieneDanio && <span>{fmtEntero.format(p.danio)} daño</span>}
+                  <span>
+                    {p.modo || "Partida"} · {fechaCorta(p.fecha)}
+                  </span>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }
@@ -126,7 +213,7 @@ function descripcionModal(tipo, anio, cantidad) {
     return {
       titulo: `Top ${cantidad} · Campeones malditos de ${anio}`,
       subtitulo:
-        "Campeones en grupo con menor winrate del año (mínimo 5 partidas, o 3 de respaldo).",
+        "Campeones en grupo con menor winrate del año (mínimo 5 partidas, o 3 de respaldo). Toca un campeón para ver sus partidas.",
     };
   }
   if (tipo === "modo_pve") {
@@ -145,7 +232,7 @@ function descripcionModal(tipo, anio, cantidad) {
 
 /**
  * Modal de ranking para los premios anuales:
- * - «campeon_maldito»: Top 10 campeones con peor winrate del grupo.
+ * - «campeon_maldito»: Top 10 campeones con peor winrate del grupo (desplegable por partida).
  * - «modo_pve»: ranking de los integrantes de menor a mayor KP%.
  * - «ladron_kills»: ranking de los integrantes de menor a mayor daño por kill.
  */

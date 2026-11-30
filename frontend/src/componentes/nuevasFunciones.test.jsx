@@ -235,6 +235,14 @@ describe("SeccionDestacadosAnual", () => {
                 winrate: 20.0,
                 kda: 1.45,
                 amigos: ["sapito-las", "rana-las"],
+                partidas_detalle: [
+                  {
+                    ...crearPartidaAnual("y1", "sapito-las", 2, 11),
+                    campeon_id: 157,
+                    campeon: "Yasuo",
+                    danio: 9500,
+                  },
+                ],
               },
               {
                 campeon_id: 99,
@@ -331,6 +339,10 @@ describe("SeccionDestacadosAnual", () => {
     const modalMaldito = screen.getByRole("dialog");
     expect(within(modalMaldito).getByText(/Campeones malditos de 2026/)).toBeInTheDocument();
     expect(within(modalMaldito).getAllByRole("listitem")).toHaveLength(2);
+    // Desplegar partidas de Yasuo y verificar jugador, K/D/A y daño
+    await user.click(within(modalMaldito).getByRole("button", { name: /Yasuo/i }));
+    expect(within(modalMaldito).getByText("2 / 11 / 5")).toBeInTheDocument();
+    expect(within(modalMaldito).getByText("9.500 daño")).toBeInTheDocument();
     await user.click(within(modalMaldito).getByRole("button", { name: "Cerrar" }));
     expect(abrirMaldito).toHaveFocus();
 

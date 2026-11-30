@@ -331,7 +331,16 @@ function validarCampeonMaldito(entrada, slugs) {
     entrada.winrate <= 100 &&
     decimal(entrada.kda);
   if (!ok) return null;
-  return { ...entrada, amigos: amigosConocidos(entrada.amigos, slugs) };
+  return {
+    ...entrada,
+    amigos: amigosConocidos(entrada.amigos, slugs),
+    partidas_detalle: validarListaAnual(
+      entrada.partidas_detalle,
+      validarEntradaPartidaAnual,
+      slugs,
+      50,
+    ),
+  };
 }
 
 function validarModoPve(entrada, slugs) {
