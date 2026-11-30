@@ -836,8 +836,11 @@ def test_anual_campeon_maldito_modo_pve_y_ladron_kills(mapa):
     assert b2026["campeon_maldito_anio"]["victorias"] == 1
     assert b2026["campeon_maldito_anio"]["derrotas"] == 4
     assert [c["campeon"] for c in b2026["ranking_campeones_malditos"]] == ["Yasuo", "Lux"]
-    assert len(b2026["campeon_maldito_anio"]["partidas_detalle"]) == 5
-    assert b2026["campeon_maldito_anio"]["partidas_detalle"][0]["asesinatos"] >= 0
+    detalle_yasuo = b2026["campeon_maldito_anio"]["partidas_detalle"]
+    assert len(detalle_yasuo) == 5
+    # Ordenado de peor a mejor KDA (0.86 en a3 hasta 5.0 en b2)
+    assert [p["kda"] for p in detalle_yasuo] == sorted(p["kda"] for p in detalle_yasuo)
+    assert detalle_yasuo[0]["partida_id"] == "a3"
 
     # Modo PvE: ana tiene 25.0% KP promedio vs carlos 50% vs beto 63%
     assert b2026["modo_pve_anio"]["amigos"] == ["ana"]

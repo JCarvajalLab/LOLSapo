@@ -314,7 +314,7 @@ def _calcular_campeones_malditos(actuaciones: dict[str, list[dict]], mapa: MapaM
             item["muertes"] += int(p.get("muertes") or 0)
             item["asistencias"] += int(p.get("asistencias") or 0)
             item["por_amigo"][slug] = item["por_amigo"].get(slug, 0) + 1
-            item["detalle"].append(_entrada_partida(slug, p, mapa))
+            item["detalle"].append((slug, p))
 
     candidatos = [s for s in acumulados.values() if s["partidas"] >= MINIMO_CAMPEON_MALDITO]
     if not candidatos:
@@ -325,9 +325,10 @@ def _calcular_campeones_malditos(actuaciones: dict[str, list[dict]], mapa: MapaM
     salida = []
     for s in candidatos:
         amigos_ord = sorted(s["por_amigo"], key=lambda sm: (-s["por_amigo"][sm], sm))
-        partidas_detalle = sorted(
-            s["detalle"], key=lambda e: (-e["fecha"], e["amigos"][0], e["partida_id"])
-        )[:50]
+        partidas_ord = sorted(
+            s["detalle"], key=lambda par: _orden_partida(par[0], par[1], mejor=False)
+        )
+        partidas_detalle = [_entrada_partida(slug, p, mapa) for slug, p in partidas_ord[:50]]
         salida.append(
             {
                 "campeon_id": s["campeon_id"],
