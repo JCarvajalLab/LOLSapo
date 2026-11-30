@@ -282,7 +282,7 @@ def _rango_anio(anio: int) -> tuple[int, int]:
     return _ms(inicio), _ms(fin)
 
 
-def _calcular_campeones_malditos(actuaciones: dict[str, list[dict]]) -> list[dict]:
+def _calcular_campeones_malditos(actuaciones: dict[str, list[dict]], mapa: MapaModos) -> list[dict]:
     """Campeones con peor winrate del grupo en el año (mínimo 5 partidas, o 3 de respaldo)."""
     acumulados: dict[int, dict] = {}
     for slug, ps in actuaciones.items():
@@ -302,6 +302,7 @@ def _calcular_campeones_malditos(actuaciones: dict[str, list[dict]]) -> list[dic
                     "muertes": 0,
                     "asistencias": 0,
                     "por_amigo": {},
+                    "detalle": [],
                 },
             )
             item["partidas"] += 1
@@ -313,6 +314,7 @@ def _calcular_campeones_malditos(actuaciones: dict[str, list[dict]]) -> list[dic
             item["muertes"] += int(p.get("muertes") or 0)
             item["asistencias"] += int(p.get("asistencias") or 0)
             item["por_amigo"][slug] = item["por_amigo"].get(slug, 0) + 1
+            item["detalle"].append(_entrada_partida(slug, p, mapa))
 
     candidatos = [s for s in acumulados.values() if s["partidas"] >= MINIMO_CAMPEON_MALDITO]
     if not candidatos:
@@ -323,6 +325,9 @@ def _calcular_campeones_malditos(actuaciones: dict[str, list[dict]]) -> list[dic
     salida = []
     for s in candidatos:
         amigos_ord = sorted(s["por_amigo"], key=lambda sm: (-s["por_amigo"][sm], sm))
+        partidas_detalle = sorted(
+            s["detalle"], key=lambda e: (-e["fecha"], e["amigos"][0], e["partida_id"])
+        )[:50]
         salida.append(
             {
                 "campeon_id": s["campeon_id"],
@@ -333,6 +338,7 @@ def _calcular_campeones_malditos(actuaciones: dict[str, list[dict]]) -> list[dic
                 "winrate": winrate(s["victorias"], s["derrotas"]),
                 "kda": kda(s["asesinatos"], s["muertes"], s["asistencias"]),
                 "amigos": amigos_ord,
+                "partidas_detalle": partidas_detalle,
             }
         )
 
@@ -420,7 +426,7 @@ def _calcular_anual(
         actuaciones = {
             s: [p for p in ps if desde_ms <= p["fecha"] < hasta_ms] for s, ps in en_grupo.items()
         }
-        ranking_malditos = _calcular_campeones_malditos(actuaciones)
+        ranking_malditos = _calcular_campeones_malditos(actuaciones, mapa)
         ranking_pve = _calcular_modo_pve(actuaciones)
         ranking_ks = _calcular_ladron_kills(actuaciones)
 
