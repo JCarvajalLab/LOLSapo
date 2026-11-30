@@ -86,6 +86,11 @@ PRIMER_MES = (2026, 10)  # antes de octubre de 2026 no hay registro completo
 PRIMER_ANIO = 2026
 TOP_ANUAL_GLOBAL = 20
 TOP_ANUAL_JUGADOR = 10
+MINIMO_CAMPEON_MALDITO = 5
+MINIMO_CAMPEON_MALDITO_RESPALDO = 3
+TOP_CAMPEONES_MALDITOS = 10
+MINIMO_ANUAL_PREMIO = 5
+MINIMO_KILLS_KS = 10
 MESES = (
     "enero",
     "febrero",
@@ -277,6 +282,127 @@ def _rango_anio(anio: int) -> tuple[int, int]:
     return _ms(inicio), _ms(fin)
 
 
+def _calcular_campeones_malditos(actuaciones: dict[str, list[dict]]) -> list[dict]:
+    """Campeones con peor winrate del grupo en el año (mínimo 5 partidas, o 3 de respaldo)."""
+    acumulados: dict[int, dict] = {}
+    for slug, ps in actuaciones.items():
+        for p in ps:
+            cid = p.get("campeon_id")
+            if not isinstance(cid, int) or isinstance(cid, bool) or cid <= 0:
+                continue
+            item = acumulados.setdefault(
+                cid,
+                {
+                    "campeon_id": cid,
+                    "campeon": str(p.get("campeon") or "Desconocido"),
+                    "partidas": 0,
+                    "victorias": 0,
+                    "derrotas": 0,
+                    "asesinatos": 0,
+                    "muertes": 0,
+                    "asistencias": 0,
+                    "por_amigo": {},
+                },
+            )
+            item["partidas"] += 1
+            if p.get("resultado") == "victoria":
+                item["victorias"] += 1
+            else:
+                item["derrotas"] += 1
+            item["asesinatos"] += int(p.get("asesinatos") or 0)
+            item["muertes"] += int(p.get("muertes") or 0)
+            item["asistencias"] += int(p.get("asistencias") or 0)
+            item["por_amigo"][slug] = item["por_amigo"].get(slug, 0) + 1
+
+    candidatos = [s for s in acumulados.values() if s["partidas"] >= MINIMO_CAMPEON_MALDITO]
+    if not candidatos:
+        candidatos = [
+            s for s in acumulados.values() if s["partidas"] >= MINIMO_CAMPEON_MALDITO_RESPALDO
+        ]
+
+    salida = []
+    for s in candidatos:
+        amigos_ord = sorted(s["por_amigo"], key=lambda sm: (-s["por_amigo"][sm], sm))
+        salida.append(
+            {
+                "campeon_id": s["campeon_id"],
+                "campeon": s["campeon"],
+                "partidas": s["partidas"],
+                "victorias": s["victorias"],
+                "derrotas": s["derrotas"],
+                "winrate": winrate(s["victorias"], s["derrotas"]),
+                "kda": kda(s["asesinatos"], s["muertes"], s["asistencias"]),
+                "amigos": amigos_ord,
+            }
+        )
+
+    salida.sort(
+        key=lambda c: (c["winrate"], -c["derrotas"], -c["partidas"], c["kda"], c["campeon"])
+    )
+    return salida[:TOP_CAMPEONES_MALDITOS]
+
+
+def _calcular_modo_pve(actuaciones: dict[str, list[dict]]) -> list[dict]:
+    """Ranking anual de menor participación en asesinatos (KP%) con mínimo 5 partidas."""
+    salida = []
+    for slug, ps in actuaciones.items():
+        con_kp = [
+            p
+            for p in ps
+            if isinstance(p.get("participacion"), (int, float))
+            and not isinstance(p.get("participacion"), bool)
+        ]
+        if len(con_kp) < MINIMO_ANUAL_PREMIO:
+            continue
+        n = len(con_kp)
+        kp_prom = round(sum(float(p["participacion"]) for p in con_kp) / n, 1)
+        total_cs = sum(int(p.get("cs") or 0) for p in con_kp)
+        total_dur = sum(int(p.get("duracion") or 0) for p in con_kp)
+        cs_min = round(total_cs / (total_dur / 60), 1) if total_dur > 0 else 0.0
+        salida.append(
+            {
+                "amigos": [slug],
+                "partidas": n,
+                "kp_promedio": kp_prom,
+                "cs_min": cs_min,
+            }
+        )
+
+    salida.sort(key=lambda e: (e["kp_promedio"], -e["cs_min"], -e["partidas"], e["amigos"][0]))
+    return salida
+
+
+def _calcular_ladron_kills(actuaciones: dict[str, list[dict]]) -> list[dict]:
+    """Ranking anual de menor daño promedio por asesinato (mínimo 5 partidas y 10 kills)."""
+    salida = []
+    for slug, ps in actuaciones.items():
+        con_danio = [p for p in ps if _danio(p) is not None]
+        if len(con_danio) < MINIMO_ANUAL_PREMIO:
+            continue
+        total_kills = sum(int(p.get("asesinatos") or 0) for p in con_danio)
+        if total_kills < MINIMO_KILLS_KS:
+            continue
+        n = len(con_danio)
+        total_danio = sum(_danio(p) for p in con_danio)
+        danio_por_kill = round(total_danio / total_kills)
+        danio_promedio = round(total_danio / n)
+        salida.append(
+            {
+                "amigos": [slug],
+                "partidas": n,
+                "asesinatos": total_kills,
+                "danio_total": total_danio,
+                "danio_por_kill": danio_por_kill,
+                "danio_promedio": danio_promedio,
+            }
+        )
+
+    salida.sort(
+        key=lambda e: (e["danio_por_kill"], -e["asesinatos"], e["danio_promedio"], e["amigos"][0])
+    )
+    return salida
+
+
 def _calcular_anual(
     partidas_por_amigo: dict[str, Iterable[dict]], mapa: MapaModos, ahora_ms: int
 ) -> dict:
@@ -294,6 +420,10 @@ def _calcular_anual(
         actuaciones = {
             s: [p for p in ps if desde_ms <= p["fecha"] < hasta_ms] for s, ps in en_grupo.items()
         }
+        ranking_malditos = _calcular_campeones_malditos(actuaciones)
+        ranking_pve = _calcular_modo_pve(actuaciones)
+        ranking_ks = _calcular_ladron_kills(actuaciones)
+
         anios[str(anio)] = {
             "anio": anio,
             "desde": desde_ms,
@@ -301,6 +431,12 @@ def _calcular_anual(
             "cerrado": ahora_ms >= hasta_ms,
             "mejor_jugador_anio": _partida_destacada(actuaciones, mapa, mejor=True),
             "peor_jugador_anio": _partida_destacada(actuaciones, mapa, mejor=False),
+            "campeon_maldito_anio": ranking_malditos[0] if ranking_malditos else None,
+            "ranking_campeones_malditos": ranking_malditos,
+            "modo_pve_anio": ranking_pve[0] if ranking_pve else None,
+            "ranking_modo_pve": ranking_pve,
+            "ladron_kills_anio": ranking_ks[0] if ranking_ks else None,
+            "ranking_ladron_kills": ranking_ks,
             "tops_global": {
                 "mejor_jugador_anio": [
                     _entrada_partida(s, p, mapa)

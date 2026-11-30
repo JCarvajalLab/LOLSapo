@@ -782,3 +782,100 @@ def test_anual_calcula_top20_global_top10_por_jugador_y_habilita_2026_en_2027(ma
     assert anual_2027["anios"]["2026"]["cerrado"] is True
     assert anual_2027["anios"]["2027"]["cerrado"] is False
     assert anual_2027["anios"]["2027"]["mejor_jugador_anio"] is None
+
+
+def test_anual_campeon_maldito_modo_pve_y_ladron_kills(mapa):
+    ahora_2026 = ms(2026, 11, 29, 17, 0)
+    juntos = ("ana", "beto", "carlos")
+
+    def m(id_p, cid, champ, res, k, d, a, kp, danio, cs=180, dur=1800):
+        return {
+            **hoy_en_grupo(id_p, 1, k, d, a, res, con=juntos),
+            "fecha": ms(2026, 10, 10, 15, 0),
+            "campeon_id": cid,
+            "campeon": champ,
+            "participacion": kp,
+            "danio": danio,
+            "cs": cs,
+            "duracion": dur,
+        }
+
+    # Yasuo (157): 5 partidas en grupo con 1V-4D (20% WR) -> campeón maldito
+    # Lux (99): 5 partidas en grupo con 4V-1D (80% WR)
+    # Teemo (17): solo 2 partidas 0V-2D -> no cumple mínimo de 5 (ni respaldo)
+    datos = {
+        "ana": [
+            m("a1", 157, "Yasuo", "derrota", 4, 6, 3, 25, 10_000, cs=240, dur=1800),
+            m("a2", 157, "Yasuo", "derrota", 3, 5, 2, 20, 8_000, cs=220, dur=1800),
+            m("a3", 157, "Yasuo", "derrota", 5, 7, 1, 30, 9_000, cs=230, dur=1800),
+            m("a4", 99, "Lux", "victoria", 6, 2, 10, 22, 15_000, cs=210, dur=1800),
+            m("a5", 99, "Lux", "victoria", 2, 3, 8, 28, 12_000, cs=200, dur=1800),
+            m("a6", 17, "Teemo", "derrota", 0, 8, 0, None, 4_000),  # sin kp no rompe pve
+        ],
+        "beto": [
+            m("b1", 157, "Yasuo", "derrota", 8, 4, 2, 65, 10_000, cs=150, dur=1800),
+            m("b2", 157, "Yasuo", "victoria", 7, 2, 3, 60, 11_000, cs=160, dur=1800),
+            m("b3", 99, "Lux", "victoria", 5, 1, 9, 70, 9_000, cs=140, dur=1800),
+            m("b4", 99, "Lux", "victoria", 4, 2, 8, 62, 10_000, cs=150, dur=1800),
+            m("b5", 99, "Lux", "derrota", 6, 4, 4, 58, 10_000, cs=155, dur=1800),
+        ],
+        # Carlos tiene < 10 kills en total (solo 5 kills en 5 partidas): queda fuera de KS
+        "carlos": [
+            m(f"c{i}", 17, "Teemo", "victoria", 1, 1, 10, 50, 5_000)
+            if i == 0
+            else m(f"c{i}", 99, "Lux", "victoria", 1, 1, 10, 50, 5_000)
+            for i in range(5)
+        ],
+    }
+
+    b2026 = calcular_destacados(datos, mapa, ahora_2026)["anual"]["anios"]["2026"]
+
+    # Campeón maldito: Yasuo 20% WR (1V-4D)
+    assert b2026["campeon_maldito_anio"]["campeon"] == "Yasuo"
+    assert b2026["campeon_maldito_anio"]["winrate"] == 20.0
+    assert b2026["campeon_maldito_anio"]["victorias"] == 1
+    assert b2026["campeon_maldito_anio"]["derrotas"] == 4
+    assert [c["campeon"] for c in b2026["ranking_campeones_malditos"]] == ["Yasuo", "Lux"]
+
+    # Modo PvE: ana tiene 25.0% KP promedio vs carlos 50% vs beto 63%
+    assert b2026["modo_pve_anio"]["amigos"] == ["ana"]
+    assert b2026["modo_pve_anio"]["kp_promedio"] == 25.0
+    assert b2026["modo_pve_anio"]["partidas"] == 5  # a6 tenía kp=None
+    assert [r["amigos"][0] for r in b2026["ranking_modo_pve"]] == ["ana", "carlos", "beto"]
+
+    # Ladrón de kills: beto (50.000 / 30 kills = 1667) gana a ana (58.000 / 20 kills = 2900)
+    assert b2026["ladron_kills_anio"]["amigos"] == ["beto"]
+    assert b2026["ladron_kills_anio"]["danio_por_kill"] == 1667
+    assert [r["amigos"][0] for r in b2026["ranking_ladron_kills"]] == ["beto", "ana"]
+
+
+def test_anual_campeon_maldito_usa_respaldo_de_3_partidas_si_ninguno_llega_a_5(mapa):
+    ahora_2026 = ms(2026, 11, 29, 17, 0)
+    juntos = ("ana", "beto")
+    datos = {
+        "ana": [
+            {
+                **hoy_en_grupo(f"y{i}", i, 2, 6, 1, "derrota", con=juntos),
+                "fecha": ms(2026, 10, 10 + i, 15, 0),
+                "campeon_id": 157,
+                "campeon": "Yasuo",
+            }
+            for i in range(3)
+        ],
+        "beto": [
+            {
+                **hoy_en_grupo(f"l{i}", i, 4, 2, 5, "victoria", con=juntos),
+                "fecha": ms(2026, 10, 10 + i, 15, 0),
+                "campeon_id": 99,
+                "campeon": "Lux",
+            }
+            for i in range(3)
+        ],
+    }
+
+    b2026 = calcular_destacados(datos, mapa, ahora_2026)["anual"]["anios"]["2026"]
+    assert b2026["campeon_maldito_anio"]["campeon"] == "Yasuo"
+    assert b2026["campeon_maldito_anio"]["partidas"] == 3
+    # Con <5 partidas por jugador no hay ganador de PvE ni KS
+    assert b2026["modo_pve_anio"] is None
+    assert b2026["ladron_kills_anio"] is None
