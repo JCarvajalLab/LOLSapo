@@ -316,11 +316,59 @@ function validarEntradaPartidaAnual(entrada, slugs) {
   return { ...entrada, amigos, danio: validarDanio(entrada.danio) };
 }
 
-function validarListaAnual(crudas, slugs, limite) {
+function validarCampeonMaldito(entrada, slugs) {
+  if (!entrada || typeof entrada !== "object" || Array.isArray(entrada)) return null;
+  const ok =
+    conteo(entrada.campeon_id) &&
+    entrada.campeon_id > 0 &&
+    typeof entrada.campeon === "string" &&
+    entrada.campeon.length > 0 &&
+    conteo(entrada.partidas) &&
+    entrada.partidas > 0 &&
+    conteo(entrada.victorias) &&
+    conteo(entrada.derrotas) &&
+    decimal(entrada.winrate) &&
+    entrada.winrate <= 100 &&
+    decimal(entrada.kda);
+  if (!ok) return null;
+  return { ...entrada, amigos: amigosConocidos(entrada.amigos, slugs) };
+}
+
+function validarModoPve(entrada, slugs) {
+  if (!entrada || typeof entrada !== "object" || Array.isArray(entrada)) return null;
+  const ok =
+    conteo(entrada.partidas) &&
+    entrada.partidas > 0 &&
+    decimal(entrada.kp_promedio) &&
+    entrada.kp_promedio <= 100 &&
+    decimal(entrada.cs_min);
+  if (!ok) return null;
+  const amigos = amigosConocidos(entrada.amigos, slugs);
+  if (amigos.length === 0) return null;
+  return { ...entrada, amigos };
+}
+
+function validarLadronKills(entrada, slugs) {
+  if (!entrada || typeof entrada !== "object" || Array.isArray(entrada)) return null;
+  const ok =
+    conteo(entrada.partidas) &&
+    entrada.partidas > 0 &&
+    conteo(entrada.asesinatos) &&
+    entrada.asesinatos > 0 &&
+    conteo(entrada.danio_total) &&
+    conteo(entrada.danio_por_kill) &&
+    conteo(entrada.danio_promedio);
+  if (!ok) return null;
+  const amigos = amigosConocidos(entrada.amigos, slugs);
+  if (amigos.length === 0) return null;
+  return { ...entrada, amigos };
+}
+
+function validarListaAnual(crudas, validador, slugs, limite) {
   if (!Array.isArray(crudas)) return [];
   const validas = [];
   for (const entrada of crudas) {
-    const ok = validarEntradaPartidaAnual(entrada, slugs);
+    const ok = validador(entrada, slugs);
     if (!ok) continue;
     validas.push(ok);
     if (validas.length === limite) break;
@@ -353,7 +401,7 @@ export function validarAnual(anual, slugs) {
       const salida = {};
       for (const [slug, lista] of Object.entries(mapa)) {
         if (!slugs.has(slug)) continue;
-        const ok = validarListaAnual(lista, slugs, 10);
+        const ok = validarListaAnual(lista, validarEntradaPartidaAnual, slugs, 10);
         if (ok.length > 0) salida[slug] = ok;
       }
       return salida;
@@ -366,9 +414,30 @@ export function validarAnual(anual, slugs) {
       cerrado,
       mejor_jugador_anio: validarEntradaPartidaAnual(datos.mejor_jugador_anio, slugs),
       peor_jugador_anio: validarEntradaPartidaAnual(datos.peor_jugador_anio, slugs),
+      campeon_maldito_anio: validarCampeonMaldito(datos.campeon_maldito_anio, slugs),
+      ranking_campeones_malditos: validarListaAnual(
+        datos.ranking_campeones_malditos,
+        validarCampeonMaldito,
+        slugs,
+        10,
+      ),
+      modo_pve_anio: validarModoPve(datos.modo_pve_anio, slugs),
+      ranking_modo_pve: validarListaAnual(datos.ranking_modo_pve, validarModoPve, slugs, 20),
+      ladron_kills_anio: validarLadronKills(datos.ladron_kills_anio, slugs),
+      ranking_ladron_kills: validarListaAnual(datos.ranking_ladron_kills, validarLadronKills, slugs, 20),
       tops_global: {
-        mejor_jugador_anio: validarListaAnual(tg.mejor_jugador_anio, slugs, 20),
-        peor_jugador_anio: validarListaAnual(tg.peor_jugador_anio, slugs, 20),
+        mejor_jugador_anio: validarListaAnual(
+          tg.mejor_jugador_anio,
+          validarEntradaPartidaAnual,
+          slugs,
+          20,
+        ),
+        peor_jugador_anio: validarListaAnual(
+          tg.peor_jugador_anio,
+          validarEntradaPartidaAnual,
+          slugs,
+          20,
+        ),
       },
       tops_por_jugador: {
         mejor_jugador_anio: porJugadorValidado("mejor_jugador_anio"),
