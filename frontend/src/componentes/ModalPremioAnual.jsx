@@ -257,9 +257,12 @@ export function ModalPremioAnual({ tipo, anio, lista = [], porSlug, ddragon, onC
       <button
         type="button"
         onClick={() => setCampeonActivo(null)}
-        className="mb-2 inline-flex cursor-pointer items-center gap-1 rounded border border-borde bg-fondo/70 px-2.5 py-1 text-xs font-medium text-texto-suave transition-colors hover:border-sapo/60 hover:text-texto"
+        className="group mb-3 inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-sapo/50 bg-sapo/15 px-3 py-1.5 text-xs font-semibold text-sapo shadow-sm transition-all hover:border-sapo hover:bg-sapo/25 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-sapo focus-visible:outline-none"
       >
-        ← Volver al Top {lista.length}
+        <span aria-hidden="true" className="transition-transform group-hover:-translate-x-0.5">
+          ←
+        </span>
+        <span>Volver al Top {lista.length}</span>
       </button>
       <div className="flex items-center gap-3">
         <ImagenDD
