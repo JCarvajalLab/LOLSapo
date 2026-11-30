@@ -225,12 +225,38 @@ describe("SeccionDestacadosAnual", () => {
               kda: 1.45,
               amigos: ["sapito-las", "rana-las"],
             },
+            ranking_campeones_malditos: [
+              {
+                campeon_id: 157,
+                campeon: "Yasuo",
+                partidas: 5,
+                victorias: 1,
+                derrotas: 4,
+                winrate: 20.0,
+                kda: 1.45,
+                amigos: ["sapito-las", "rana-las"],
+              },
+              {
+                campeon_id: 99,
+                campeon: "Lux",
+                partidas: 6,
+                victorias: 3,
+                derrotas: 3,
+                winrate: 50.0,
+                kda: 3.1,
+                amigos: ["rana-las"],
+              },
+            ],
             modo_pve_anio: {
               amigos: ["sapito-las"],
               partidas: 12,
               kp_promedio: 25.4,
               cs_min: 7.8,
             },
+            ranking_modo_pve: [
+              { amigos: ["sapito-las"], partidas: 12, kp_promedio: 25.4, cs_min: 7.8 },
+              { amigos: ["rana-las"], partidas: 10, kp_promedio: 61.0, cs_min: 5.5 },
+            ],
             ladron_kills_anio: {
               amigos: ["rana-las"],
               partidas: 10,
@@ -239,6 +265,24 @@ describe("SeccionDestacadosAnual", () => {
               danio_por_kill: 1667,
               danio_promedio: 5001,
             },
+            ranking_ladron_kills: [
+              {
+                amigos: ["rana-las"],
+                partidas: 10,
+                asesinatos: 30,
+                danio_total: 50010,
+                danio_por_kill: 1667,
+                danio_promedio: 5001,
+              },
+              {
+                amigos: ["sapito-las"],
+                partidas: 12,
+                asesinatos: 20,
+                danio_total: 80000,
+                danio_por_kill: 4000,
+                danio_promedio: 6667,
+              },
+            ],
             tops_global: {
               mejor_jugador_anio: top20Mejores,
               peor_jugador_anio: [crearPartidaAnual("p1", "rana-las", 0, 12)],
@@ -279,6 +323,30 @@ describe("SeccionDestacadosAnual", () => {
     // Pestaña Por jugador
     await user.click(within(dialogo).getByRole("button", { name: "Por jugador" }));
     expect(within(dialogo).getAllByRole("listitem")).toHaveLength(10);
+    await user.click(within(dialogo).getByRole("button", { name: "Cerrar" }));
+
+    // Abrir modales de los 3 premios anuales
+    const abrirMaldito = screen.getByRole("button", { name: "Ver ranking anual: Campeón maldito" });
+    await user.click(abrirMaldito);
+    const modalMaldito = screen.getByRole("dialog");
+    expect(within(modalMaldito).getByText(/Campeones malditos de 2026/)).toBeInTheDocument();
+    expect(within(modalMaldito).getAllByRole("listitem")).toHaveLength(2);
+    await user.click(within(modalMaldito).getByRole("button", { name: "Cerrar" }));
+    expect(abrirMaldito).toHaveFocus();
+
+    const abrirPve = screen.getByRole("button", { name: "Ver ranking anual: Modo PvE" });
+    await user.click(abrirPve);
+    const modalPve = screen.getByRole("dialog");
+    expect(within(modalPve).getByText(/Modo PvE de 2026/)).toBeInTheDocument();
+    expect(within(modalPve).getAllByRole("listitem")).toHaveLength(2);
+    await user.click(within(modalPve).getByRole("button", { name: "Cerrar" }));
+
+    const abrirKs = screen.getByRole("button", { name: "Ver ranking anual: Ladrón de kills" });
+    await user.click(abrirKs);
+    const modalKs = screen.getByRole("dialog");
+    expect(within(modalKs).getByText(/Ladrón de kills de 2026/)).toBeInTheDocument();
+    expect(within(modalKs).getAllByRole("listitem")).toHaveLength(2);
+    await user.click(within(modalKs).getByRole("button", { name: "Cerrar" }));
   });
 
   it("validarDatos preserva destacados.anual sin descartarlo", () => {

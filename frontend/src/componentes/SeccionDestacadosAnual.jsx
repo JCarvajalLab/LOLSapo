@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { nombreCampeon, urlCampeon, urlIconoPerfil } from "../logica/ddragon.js";
 import { ImagenDD } from "./ImagenDD.jsx";
+import { ModalPremioAnual } from "./ModalPremioAnual.jsx";
 import { ModalTopAnual } from "./ModalTopAnual.jsx";
 import { PartidaDestacada } from "./PartidaDestacada.jsx";
 import { TituloSeccion } from "./TituloSeccion.jsx";
@@ -12,9 +13,24 @@ const BLOQUES_ANUALES = [
   { tipo: "destacado", clave: "mejor_jugador_anio", titulo: "Mejor jugador del año", mejor: true },
   { tipo: "proximo", id: "proximo-1", titulo: "Próxima estadística" },
   { tipo: "destacado", clave: "peor_jugador_anio", titulo: "Peor jugador del año", mejor: false },
-  { tipo: "campeon_maldito", clave: "campeon_maldito_anio", titulo: "Campeón maldito" },
-  { tipo: "modo_pve", clave: "modo_pve_anio", titulo: "Modo PvE" },
-  { tipo: "ladron_kills", clave: "ladron_kills_anio", titulo: "Ladrón de kills" },
+  {
+    tipo: "campeon_maldito",
+    clave: "campeon_maldito_anio",
+    claveRanking: "ranking_campeones_malditos",
+    titulo: "Campeón maldito",
+  },
+  {
+    tipo: "modo_pve",
+    clave: "modo_pve_anio",
+    claveRanking: "ranking_modo_pve",
+    titulo: "Modo PvE",
+  },
+  {
+    tipo: "ladron_kills",
+    clave: "ladron_kills_anio",
+    claveRanking: "ranking_ladron_kills",
+    titulo: "Ladrón de kills",
+  },
 ];
 
 const fmtEntero = new Intl.NumberFormat("es-CL");
@@ -44,7 +60,95 @@ function CabeceraAmigoAnual({ amigo, nombre, ddragon }) {
   );
 }
 
-function TarjetaPremioAnual({ bloque, dato, anioActivo, porSlug, ddragon }) {
+function CuerpoPremioAnual({ bloque, dato, porSlug, ddragon }) {
+  if (bloque.tipo === "campeon_maldito") {
+    const campeon = nombreCampeon(ddragon, dato.campeon_id, dato.campeon);
+    const nombres = (dato.amigos ?? []).slice(0, 3).map((s) => nombreDeAmigo(porSlug, s));
+    return (
+      <>
+        <div className="flex items-center gap-2.5">
+          <ImagenDD
+            src={urlCampeon(ddragon, dato.campeon_id, dato.campeon)}
+            alt={campeon}
+            respaldo={campeon}
+            tamaño={32}
+            className="rounded-md border border-borde/70"
+          />
+          <span className="truncate font-semibold text-texto">{campeon}</span>
+        </div>
+
+        <div>
+          <p className="flex items-baseline gap-2">
+            <span className="marcador cifras text-3xl leading-none text-derrota">
+              {fmtDecimal(dato.winrate, 1)}%
+            </span>
+            <span className="cifras text-xs text-texto-suave">
+              {dato.victorias}V – {dato.derrotas}D ({dato.partidas} partidas) · KDA{" "}
+              {fmtDecimal(dato.kda, 2)}
+            </span>
+          </p>
+          {nombres.length > 0 && (
+            <p className="mt-1 truncate text-xs text-texto-suave/85">
+              Jugado por {nombres.join(", ")}
+            </p>
+          )}
+        </div>
+      </>
+    );
+  }
+
+  const slug = dato.amigos?.[0];
+  const amigo = slug ? porSlug.get(slug) ?? { slug, riot_id: slug } : null;
+  const nombre = slug ? nombreDeAmigo(porSlug, slug) : "—";
+
+  if (bloque.tipo === "modo_pve") {
+    return (
+      <>
+        <CabeceraAmigoAnual amigo={amigo} nombre={nombre} ddragon={ddragon} />
+        <div>
+          <p className="flex items-baseline gap-2">
+            <span className="marcador cifras text-3xl leading-none text-sapo">
+              {fmtDecimal(dato.kp_promedio, 1)}%
+            </span>
+            <span className="text-xs text-texto-suave">participación en kills</span>
+          </p>
+          <p className="cifras mt-1 text-xs text-texto-suave/85">
+            {fmtDecimal(dato.cs_min, 1)} CS/min · {dato.partidas} partidas
+          </p>
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <CabeceraAmigoAnual amigo={amigo} nombre={nombre} ddragon={ddragon} />
+      <div>
+        <p className="flex items-baseline gap-2">
+          <span className="marcador cifras text-3xl leading-none text-sapo">
+            {fmtEntero.format(dato.danio_por_kill)}
+          </span>
+          <span className="text-xs text-texto-suave">daño por kill</span>
+        </p>
+        <p className="cifras mt-1 text-xs text-texto-suave/85">
+          {dato.asesinatos} kills · {fmtEntero.format(dato.danio_promedio)} daño prom. (
+          {dato.partidas} partidas)
+        </p>
+      </div>
+    </>
+  );
+}
+
+function TarjetaPremioAnual({
+  bloque,
+  dato,
+  ranking = [],
+  anioActivo,
+  porSlug,
+  ddragon,
+  onAbrir,
+  refBoton,
+}) {
   const etiquetas = {
     campeon_maldito: "Peor WR",
     modo_pve: "Menor KP%",
@@ -73,112 +177,39 @@ function TarjetaPremioAnual({ bloque, dato, anioActivo, porSlug, ddragon }) {
     );
   }
 
-  if (bloque.tipo === "campeon_maldito") {
-    const campeon = nombreCampeon(ddragon, dato.campeon_id, dato.campeon);
-    const nombres = (dato.amigos ?? []).slice(0, 3).map((s) => nombreDeAmigo(porSlug, s));
-    return (
-      <article
-        data-anual={bloque.clave}
-        className="losa filo-derrota flex h-full flex-col justify-between gap-2.5 rounded-lg border p-3 sm:p-4"
-      >
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm leading-5 text-texto-suave">{bloque.titulo}</h3>
-          <span className="rounded-full border border-borde px-2 py-0.5 text-[11px] text-texto-suave">
-            {etiquetas.campeon_maldito}
-          </span>
-        </div>
-
-        <div className="flex items-center gap-2.5">
-          <ImagenDD
-            src={urlCampeon(ddragon, dato.campeon_id, dato.campeon)}
-            alt={campeon}
-            respaldo={campeon}
-            tamaño={32}
-            className="rounded-md border border-borde/70"
-          />
-          <span className="truncate font-semibold text-texto">{campeon}</span>
-        </div>
-
-        <div>
-          <p className="flex items-baseline gap-2">
-            <span className="marcador cifras text-3xl leading-none text-derrota">
-              {fmtDecimal(dato.winrate, 1)}%
-            </span>
-            <span className="cifras text-xs text-texto-suave">
-              {dato.victorias}V – {dato.derrotas}D ({dato.partidas} partidas) · KDA{" "}
-              {fmtDecimal(dato.kda, 2)}
-            </span>
-          </p>
-          {nombres.length > 0 && (
-            <p className="mt-1 truncate text-xs text-texto-suave/85">
-              Jugado por {nombres.join(", ")}
-            </p>
-          )}
-        </div>
-      </article>
-    );
-  }
-
-  const slug = dato.amigos?.[0];
-  const amigo = slug ? porSlug.get(slug) ?? { slug, riot_id: slug } : null;
-  const nombre = slug ? nombreDeAmigo(porSlug, slug) : "—";
-
-  if (bloque.tipo === "modo_pve") {
-    return (
-      <article
-        data-anual={bloque.clave}
-        className="losa flex h-full flex-col justify-between gap-2.5 rounded-lg border p-3 sm:p-4"
-      >
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm leading-5 text-texto-suave">{bloque.titulo}</h3>
-          <span className="rounded-full border border-borde px-2 py-0.5 text-[11px] text-texto-suave">
-            {etiquetas.modo_pve}
-          </span>
-        </div>
-
-        <CabeceraAmigoAnual amigo={amigo} nombre={nombre} ddragon={ddragon} />
-
-        <div>
-          <p className="flex items-baseline gap-2">
-            <span className="marcador cifras text-3xl leading-none text-sapo">
-              {fmtDecimal(dato.kp_promedio, 1)}%
-            </span>
-            <span className="text-xs text-texto-suave">participación en kills</span>
-          </p>
-          <p className="cifras mt-1 text-xs text-texto-suave/85">
-            {fmtDecimal(dato.cs_min, 1)} CS/min · {dato.partidas} partidas
-          </p>
-        </div>
-      </article>
-    );
-  }
+  const clicable = ranking.length > 0;
+  const etiquetaAccion =
+    bloque.tipo === "campeon_maldito" ? `Top ${ranking.length} ›` : "Ranking ›";
+  const filo = bloque.tipo === "campeon_maldito" ? "filo-derrota" : "";
 
   return (
     <article
       data-anual={bloque.clave}
-      className="losa flex h-full flex-col justify-between gap-2.5 rounded-lg border p-3 sm:p-4"
+      className={`group relative losa ${filo} flex h-full flex-col justify-between gap-2.5 rounded-lg border p-3 sm:p-4`}
     >
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-sm leading-5 text-texto-suave">{bloque.titulo}</h3>
-        <span className="rounded-full border border-borde px-2 py-0.5 text-[11px] text-texto-suave">
-          {etiquetas.ladron_kills}
+        <span
+          aria-hidden="true"
+          className={`shrink-0 rounded-full border border-borde px-2 py-0.5 text-xs whitespace-nowrap text-texto-suave ${
+            clicable ? "group-hover:border-sapo/60 group-hover:text-sapo" : "text-[11px]"
+          }`}
+        >
+          {clicable ? etiquetaAccion : etiquetas[bloque.tipo]}
         </span>
       </div>
 
-      <CabeceraAmigoAnual amigo={amigo} nombre={nombre} ddragon={ddragon} />
+      <CuerpoPremioAnual bloque={bloque} dato={dato} porSlug={porSlug} ddragon={ddragon} />
 
-      <div>
-        <p className="flex items-baseline gap-2">
-          <span className="marcador cifras text-3xl leading-none text-sapo">
-            {fmtEntero.format(dato.danio_por_kill)}
-          </span>
-          <span className="text-xs text-texto-suave">daño por kill</span>
-        </p>
-        <p className="cifras mt-1 text-xs text-texto-suave/85">
-          {dato.asesinatos} kills · {fmtEntero.format(dato.danio_promedio)} daño prom. (
-          {dato.partidas} partidas)
-        </p>
-      </div>
+      {clicable && (
+        <button
+          ref={refBoton}
+          type="button"
+          onClick={onAbrir}
+          aria-label={`Ver ranking anual: ${bloque.titulo}`}
+          className="absolute -inset-px cursor-pointer rounded-lg border border-transparent hover:border-sapo/60"
+        />
+      )}
     </article>
   );
 }
@@ -198,6 +229,7 @@ export function SeccionDestacadosAnual({ destacados, amigos, ddragon, ahora }) {
     () => (anual?.anio_actual ? String(anual.anio_actual) : aniosDisponibles[0] ?? ""),
   );
   const [abierta, setAbierta] = useState(null);
+  const [premioAbierto, setPremioAbierto] = useState(null);
   const botones = useRef({});
 
   if (!anual || aniosDisponibles.length === 0) return null;
@@ -213,6 +245,12 @@ export function SeccionDestacadosAnual({ destacados, amigos, ddragon, ahora }) {
     const clave = abierta;
     setAbierta(null);
     botones.current[clave]?.focus();
+  };
+
+  const cerrarPremioModal = () => {
+    const clave = premioAbierto?.clave;
+    setPremioAbierto(null);
+    if (clave) botones.current[clave]?.focus();
   };
 
   return (
@@ -235,6 +273,7 @@ export function SeccionDestacadosAnual({ destacados, amigos, ddragon, ahora }) {
                   onClick={() => {
                     setAnioSeleccionado(anioStr);
                     setAbierta(null);
+                    setPremioAbierto(null);
                   }}
                   className="segmento min-h-8 text-xs"
                 >
@@ -276,9 +315,14 @@ export function SeccionDestacadosAnual({ destacados, amigos, ddragon, ahora }) {
                 <TarjetaPremioAnual
                   bloque={bloque}
                   dato={datosAnio[bloque.clave]}
+                  ranking={datosAnio[bloque.claveRanking] ?? []}
                   anioActivo={anioActivo}
                   porSlug={porSlug}
                   ddragon={ddragon}
+                  onAbrir={() => setPremioAbierto(bloque)}
+                  refBoton={(el) => {
+                    botones.current[bloque.clave] = el;
+                  }}
                 />
               </li>
             );
@@ -362,6 +406,17 @@ export function SeccionDestacadosAnual({ destacados, amigos, ddragon, ahora }) {
           ddragon={ddragon}
           ahora={ahora}
           onCerrar={cerrarModal}
+        />
+      )}
+
+      {premioAbierto && (
+        <ModalPremioAnual
+          tipo={premioAbierto.tipo}
+          anio={anioActivo}
+          lista={datosAnio[premioAbierto.claveRanking] ?? []}
+          porSlug={porSlug}
+          ddragon={ddragon}
+          onCerrar={cerrarPremioModal}
         />
       )}
     </section>
