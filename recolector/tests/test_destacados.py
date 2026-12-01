@@ -838,9 +838,10 @@ def test_anual_campeon_maldito_modo_pve_y_ladron_kills(mapa):
     assert [c["campeon"] for c in b2026["ranking_campeones_malditos"]] == ["Yasuo", "Lux"]
     detalle_yasuo = b2026["campeon_maldito_anio"]["partidas_detalle"]
     assert len(detalle_yasuo) == 5
-    # Ordenado de peor a mejor KDA (0.86 en a3 hasta 5.0 en b2)
+    # Ordenado de peor a mejor KDA (0.86 en a3 hasta 5.0 en b2) e incluye duración
     assert [p["kda"] for p in detalle_yasuo] == sorted(p["kda"] for p in detalle_yasuo)
     assert detalle_yasuo[0]["partida_id"] == "a3"
+    assert detalle_yasuo[0]["duracion"] == 1800
 
     # Modo PvE: ana tiene 25.0% KP promedio vs carlos 50% vs beto 63%
     assert b2026["modo_pve_anio"]["amigos"] == ["ana"]
@@ -851,7 +852,10 @@ def test_anual_campeon_maldito_modo_pve_y_ladron_kills(mapa):
     # Ladrón de kills: beto (50.000 / 30 kills = 1667) gana a ana (58.000 / 20 kills = 2900)
     assert b2026["ladron_kills_anio"]["amigos"] == ["beto"]
     assert b2026["ladron_kills_anio"]["danio_por_kill"] == 1667
+    assert b2026["ladron_kills_anio"]["campeones_ks"][0]["campeon"] == "Lux"
+    assert b2026["ladron_kills_anio"]["campeones_ks"][0]["danio_por_kill"] == 1933
     assert [r["amigos"][0] for r in b2026["ranking_ladron_kills"]] == ["beto", "ana"]
+    assert b2026["ranking_ladron_kills"][1]["campeones_ks"][0]["campeon"] == "Yasuo"
 
 
 def test_anual_campeon_maldito_usa_respaldo_de_3_partidas_si_ninguno_llega_a_5(mapa):

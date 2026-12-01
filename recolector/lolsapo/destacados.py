@@ -328,7 +328,10 @@ def _calcular_campeones_malditos(actuaciones: dict[str, list[dict]], mapa: MapaM
         partidas_ord = sorted(
             s["detalle"], key=lambda par: _orden_partida(par[0], par[1], mejor=False)
         )
-        partidas_detalle = [_entrada_partida(slug, p, mapa) for slug, p in partidas_ord[:50]]
+        partidas_detalle = [
+            {**_entrada_partida(slug, p, mapa), "duracion": _duracion(p)}
+            for slug, p in partidas_ord[:50]
+        ]
         salida.append(
             {
                 "campeon_id": s["campeon_id"],
@@ -379,6 +382,48 @@ def _calcular_modo_pve(actuaciones: dict[str, list[dict]]) -> list[dict]:
     return salida
 
 
+def _campeones_ks_jugador(con_danio: list[dict]) -> list[dict]:
+    """Top 5 campeones con los que el jugador promedia menor daño por kill (mín. 3 partidas)."""
+    por_campeon: dict[int, dict] = {}
+    for p in con_danio:
+        cid = p.get("campeon_id")
+        if not isinstance(cid, int) or isinstance(cid, bool) or cid <= 0:
+            continue
+        item = por_campeon.setdefault(
+            cid,
+            {
+                "campeon_id": cid,
+                "campeon": str(p.get("campeon") or "Desconocido"),
+                "partidas": 0,
+                "asesinatos": 0,
+                "danio_total": 0,
+            },
+        )
+        item["partidas"] += 1
+        item["asesinatos"] += int(p.get("asesinatos") or 0)
+        item["danio_total"] += _danio(p) or 0
+
+    candidatos = [s for s in por_campeon.values() if s["partidas"] >= 3 and s["asesinatos"] >= 3]
+    if not candidatos:
+        candidatos = [
+            s for s in por_campeon.values() if s["partidas"] >= 2 and s["asesinatos"] >= 2
+        ]
+
+    salida = [
+        {
+            "campeon_id": s["campeon_id"],
+            "campeon": s["campeon"],
+            "partidas": s["partidas"],
+            "asesinatos": s["asesinatos"],
+            "danio_por_kill": round(s["danio_total"] / s["asesinatos"]),
+            "danio_promedio": round(s["danio_total"] / s["partidas"]),
+        }
+        for s in candidatos
+    ]
+    salida.sort(key=lambda c: (c["danio_por_kill"], -c["partidas"], -c["asesinatos"], c["campeon"]))
+    return salida[:5]
+
+
 def _calcular_ladron_kills(actuaciones: dict[str, list[dict]]) -> list[dict]:
     """Ranking anual de menor daño promedio por asesinato (mínimo 5 partidas y 10 kills)."""
     salida = []
@@ -393,6 +438,7 @@ def _calcular_ladron_kills(actuaciones: dict[str, list[dict]]) -> list[dict]:
         total_danio = sum(_danio(p) for p in con_danio)
         danio_por_kill = round(total_danio / total_kills)
         danio_promedio = round(total_danio / n)
+
         salida.append(
             {
                 "amigos": [slug],
@@ -401,6 +447,7 @@ def _calcular_ladron_kills(actuaciones: dict[str, list[dict]]) -> list[dict]:
                 "danio_total": total_danio,
                 "danio_por_kill": danio_por_kill,
                 "danio_promedio": danio_promedio,
+                "campeones_ks": _campeones_ks_jugador(con_danio),
             }
         )
 
@@ -633,6 +680,11 @@ def _en_grupo_actual(partida: dict, validas: dict) -> bool:
 def _danio(partida: dict) -> int | None:
     danio = partida.get("danio")
     return danio if isinstance(danio, int) and not isinstance(danio, bool) else None
+
+
+def _duracion(partida: dict) -> int | None:
+    dur = partida.get("duracion")
+    return dur if isinstance(dur, int) and not isinstance(dur, bool) and dur > 0 else None
 
 
 def _orden_partida(slug: str, p: dict, *, mejor: bool) -> tuple:
