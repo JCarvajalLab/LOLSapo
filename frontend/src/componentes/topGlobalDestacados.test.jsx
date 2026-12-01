@@ -30,14 +30,14 @@ async function abrir(titulo) {
 describe("Top 5 global de mejor y peor jugador", () => {
   it("las pestañas van «Global» primero y «Por jugador» después", async () => {
     renderSeccion(SeccionDestacadosSemana, conGlobal());
-    const dialogo = await abrir("Mejor jugador de la semana");
+    const dialogo = await abrir("Mejor KDA de la semana");
     const botones = within(grupoVista(dialogo)).getAllByRole("button");
     expect(botones.map((b) => b.textContent)).toEqual(["Global", "Por jugador"]);
   });
 
   it("«Global» va por defecto: muestra las partidas de tops_global con el amigo repetido, su modo y fecha", async () => {
     renderSeccion(SeccionDestacadosSemana, conGlobal());
-    const dialogo = await abrir("Mejor jugador de la semana");
+    const dialogo = await abrir("Mejor KDA de la semana");
     expect(grupoVista(dialogo)).toBeInTheDocument();
     expect(boton(dialogo, "Global")).toHaveAttribute("aria-pressed", "true");
     expect(boton(dialogo, "Por jugador")).toHaveAttribute("aria-pressed", "false");
@@ -63,7 +63,7 @@ describe("Top 5 global de mejor y peor jugador", () => {
 
   it("«Por jugador» muestra los tops, con su ayuda y una fila por amigo", async () => {
     renderSeccion(SeccionDestacadosSemana, conGlobal());
-    const dialogo = await abrir("Mejor jugador de la semana");
+    const dialogo = await abrir("Mejor KDA de la semana");
     await userEvent.click(boton(dialogo, "Por jugador"));
     expect(boton(dialogo, "Por jugador")).toHaveAttribute("aria-pressed", "true");
     expect(boton(dialogo, "Global")).toHaveAttribute("aria-pressed", "false");
@@ -83,7 +83,7 @@ describe("Top 5 global de mejor y peor jugador", () => {
 
   it("en peor jugador la ayuda dice «peor»", async () => {
     renderSeccion(SeccionDestacadosMes, conGlobal());
-    const dialogo = await abrir("Peor jugador del mes");
+    const dialogo = await abrir("Peor KDA del mes");
     expect(dialogo).toHaveTextContent("Global: las peores partidas, aunque se repita un jugador");
     expect(within(filas(dialogo)[0]).getByText("Renacuajo")).toBeInTheDocument();
     await userEvent.click(boton(dialogo, "Por jugador"));
@@ -92,12 +92,12 @@ describe("Top 5 global de mejor y peor jugador", () => {
 
   it("al cerrar con Escape el foco vuelve a la tarjeta y al reabrir vuelve a «Global»", async () => {
     renderSeccion(SeccionDestacadosSemana, conGlobal());
-    let dialogo = await abrir("Mejor jugador de la semana");
+    let dialogo = await abrir("Mejor KDA de la semana");
     await userEvent.click(boton(dialogo, "Por jugador"));
     await userEvent.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).toBeNull();
-    expect(screen.getByRole("button", { name: "Ver top 5: Mejor jugador de la semana" })).toHaveFocus();
-    dialogo = await abrir("Mejor jugador de la semana");
+    expect(screen.getByRole("button", { name: "Ver top 5: Mejor KDA de la semana" })).toHaveFocus();
+    dialogo = await abrir("Mejor KDA de la semana");
     expect(boton(dialogo, "Global")).toHaveAttribute("aria-pressed", "true");
   });
 
@@ -116,13 +116,13 @@ describe("Top 5 global de mejor y peor jugador", () => {
     let dialogo = await abrir("Balance del grupo hoy");
     expect(grupoVista(dialogo)).toBeNull();
     await userEvent.keyboard("{Escape}");
-    dialogo = await abrir("Mejor jugador de la partida - Hoy");
+    dialogo = await abrir("Mejor KDA del día");
     expect(grupoVista(dialogo)).toBeInTheDocument();
   });
 
   it("sin tops_global (archivos viejos) no hay pestañas", async () => {
     renderSeccion(SeccionDestacadosSemana, crearDestacados({ tops: crearTops() }));
-    const dialogo = await abrir("Mejor jugador de la semana");
+    const dialogo = await abrir("Mejor KDA de la semana");
     expect(grupoVista(dialogo)).toBeNull();
     expect(dialogo).not.toHaveTextContent("Por jugador");
     expect(filas(dialogo)).toHaveLength(5);
@@ -130,7 +130,7 @@ describe("Top 5 global de mejor y peor jugador", () => {
 
   it("con la lista global vacía para esa clave no hay pestañas", async () => {
     renderSeccion(SeccionDestacadosSemana, conGlobal(crearTopsGlobal({ peor_jugador_semana: [] })));
-    const dialogo = await abrir("Peor jugador de la semana");
+    const dialogo = await abrir("Peor KDA de la semana");
     expect(grupoVista(dialogo)).toBeNull();
   });
 });

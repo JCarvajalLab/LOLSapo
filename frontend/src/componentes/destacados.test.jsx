@@ -35,10 +35,10 @@ const SIN_RECORTE = ["truncate", "line-clamp-1", "line-clamp-2", "line-clamp-3",
 const TITULOS_SEMANA = [
   "Más partidas",
   "Mejor winrate",
-  "Mejor jugador de la semana",
+  "Mejor KDA de la semana",
   "Racha de victorias en equipo",
   "Racha de derrotas en equipo",
-  "Peor jugador de la semana",
+  "Peor KDA de la semana",
 ];
 
 /** Una tarjeta de la semana vacía: título, mensaje único y cuándo se reinicia. */
@@ -65,9 +65,9 @@ describe("Destacados", () => {
     renderDestacados(crearDestacados());
     const hoy = seccion(HOY);
     expect(titulosEn(hoy)).toEqual([
-      "Mejor jugador de la partida - Hoy",
+      "Mejor KDA del día",
       "Balance del grupo hoy",
-      "Peor jugador de la partida - Hoy",
+      "Peor KDA del día",
     ]);
     expect(within(hoy).getAllByRole("listitem")).toHaveLength(3);
     expect(within(hoy).getByRole("list")).toHaveClass("grid-cols-1", "sm:grid-cols-2", "lg:grid-cols-3");
@@ -86,10 +86,10 @@ describe("Destacados", () => {
     expect(titulosEn(semana)).toEqual([
       "Más partidas",
       "Mejor winrate",
-      "Mejor jugador de la semana",
+      "Mejor KDA de la semana",
       "Racha de victorias en equipo",
       "Racha de derrotas en equipo",
-      "Peor jugador de la semana",
+      "Peor KDA de la semana",
     ]);
     expect(within(semana).getAllByRole("listitem")).toHaveLength(6);
     expect(screen.queryByText("Peor KDA")).toBeNull();
@@ -120,7 +120,7 @@ describe("Destacados", () => {
 
   it("muestra la mejor partida con campeón de Data Dragon, KDA en color victoria, modo, fecha y resultado", () => {
     renderDestacados(crearDestacados());
-    const m = tarjeta("Mejor jugador de la partida - Hoy");
+    const m = tarjeta("Mejor KDA del día");
     expect(within(m).getByText("Sapito")).toBeInTheDocument();
     expect(m).toHaveTextContent("Maestro Yi · 11 / 2 / 8");
     expect(m).not.toHaveTextContent("MasterYi");
@@ -140,13 +140,13 @@ describe("Destacados", () => {
     const dd = { ...ddragon, campeones: {} };
     const datos = validarDatos(crearDatos({ destacados: crearDestacados(), ddragon: dd }));
     render(<Destacados destacados={datos.destacados} amigos={datos.amigos} ddragon={dd} ahora={AHORA} />);
-    expect(tarjeta("Mejor jugador de la partida - Hoy")).toHaveTextContent("MasterYi · 11 / 2 / 8");
-    expect(tarjeta("Peor jugador de la partida - Hoy")).toHaveTextContent("Annie · 0 / 4 / 0");
+    expect(tarjeta("Mejor KDA del día")).toHaveTextContent("MasterYi · 11 / 2 / 8");
+    expect(tarjeta("Peor KDA del día")).toHaveTextContent("Annie · 0 / 4 / 0");
   });
 
   it("muestra la peor partida con campeón, KDA, modo, fecha relativa y resultado", () => {
     renderDestacados(crearDestacados());
-    const p = tarjeta("Peor jugador de la partida - Hoy");
+    const p = tarjeta("Peor KDA del día");
     expect(p).toHaveTextContent("Annie");
     expect(p).toHaveTextContent("0 / 4 / 0");
     expect(within(p).getByText("KDA 0")).toHaveClass("text-derrota");
@@ -161,8 +161,8 @@ describe("Destacados", () => {
 
   it("muestra el daño a campeones con punto de miles en mejor y peor partida", () => {
     renderDestacados(crearDestacados());
-    const m = tarjeta("Mejor jugador de la partida - Hoy");
-    const p = tarjeta("Peor jugador de la partida - Hoy");
+    const m = tarjeta("Mejor KDA del día");
+    const p = tarjeta("Peor KDA del día");
     const danioM = within(m).getByText("Daño: 32.450");
     const danioP = within(p).getByText("Daño: 4.180");
     // Elemento propio, justo después de la línea del KDA (que queda sola), mismo tamaño y peso.
@@ -184,8 +184,8 @@ describe("Destacados", () => {
   it("colorea el daño según el resultado de esa partida, no según la tarjeta", () => {
     // Fixture: la mejor partida es una derrota y la peor una victoria.
     renderDestacados(crearDestacados());
-    const danioM = within(tarjeta("Mejor jugador de la partida - Hoy")).getByText("Daño: 32.450");
-    const danioP = within(tarjeta("Peor jugador de la partida - Hoy")).getByText("Daño: 4.180");
+    const danioM = within(tarjeta("Mejor KDA del día")).getByText("Daño: 32.450");
+    const danioP = within(tarjeta("Peor KDA del día")).getByText("Daño: 4.180");
     expect(danioM).toHaveClass("text-derrota");
     expect(danioM).not.toHaveClass("text-victoria");
     expect(danioP).toHaveClass("text-victoria");
@@ -200,8 +200,8 @@ describe("Destacados", () => {
         peor_jugador_hoy: { ...base.peor_jugador_hoy, resultado: "derrota" },
       }),
     );
-    expect(within(tarjeta("Mejor jugador de la partida - Hoy")).getByText("Daño: 32.450")).toHaveClass("text-victoria");
-    expect(within(tarjeta("Peor jugador de la partida - Hoy")).getByText("Daño: 4.180")).toHaveClass("text-derrota");
+    expect(within(tarjeta("Mejor KDA del día")).getByText("Daño: 32.450")).toHaveClass("text-victoria");
+    expect(within(tarjeta("Peor KDA del día")).getByText("Daño: 4.180")).toHaveClass("text-derrota");
   });
 
   it.each([
@@ -220,14 +220,14 @@ describe("Destacados", () => {
       delete peor.danio;
     }
     const { container } = renderDestacados(crearDestacados({ mejor_jugador_hoy: mejor, peor_jugador_hoy: peor }));
-    for (const nombre of ["Mejor jugador de la partida - Hoy", "Peor jugador de la partida - Hoy"]) {
+    for (const nombre of ["Mejor KDA del día", "Peor KDA del día"]) {
       const t = tarjeta(nombre);
       expect(t).not.toHaveTextContent(/daño/i);
       expect(t).not.toHaveTextContent(/sin datos/i);
       expect(t.querySelector("[data-danio]")).toBeNull();
     }
     // La partida se sigue mostrando y nada se inserta como HTML.
-    expect(tarjeta("Mejor jugador de la partida - Hoy")).toHaveTextContent("KDA 9,5");
+    expect(tarjeta("Mejor KDA del día")).toHaveTextContent("KDA 9,5");
     expect(container.querySelector("img[src='x']")).toBeNull();
   });
 
@@ -235,7 +235,7 @@ describe("Destacados", () => {
     const dd = { ...ddragon, campeones: { 1: { id: "../evil", nombre: "Annie" } } };
     const datos = validarDatos(crearDatos({ destacados: crearDestacados(), ddragon: dd }));
     render(<Destacados destacados={datos.destacados} amigos={datos.amigos} ddragon={dd} ahora={AHORA} />);
-    const p = tarjeta("Peor jugador de la partida - Hoy");
+    const p = tarjeta("Peor KDA del día");
     expect(within(p).queryByRole("img", { name: "Annie" })?.tagName).toBe("SPAN");
     expect(p.querySelector("img[src*='evil']")).toBeNull();
   });
@@ -373,7 +373,7 @@ describe("Destacados", () => {
   it("tarjetas null: la de la semana dice que no hay partidas en equipo; las de hoy, en grupo hoy", () => {
     renderDestacados(crearDestacados({ mejor_winrate: null, mejor_jugador_hoy: null, peor_jugador_hoy: null }));
     esperarVacioSemana("Mejor winrate");
-    for (const titulo of ["Mejor jugador de la partida - Hoy", "Peor jugador de la partida - Hoy"]) {
+    for (const titulo of ["Mejor KDA del día", "Peor KDA del día"]) {
       const t = tarjeta(titulo);
       expect(within(t).getByText("No hay partidas en grupo registradas hoy")).not.toHaveClass("text-xs");
       expect(within(t).getByText("Se reinicia a las 12:00")).toHaveClass("text-xs", "text-texto-suave");
@@ -409,8 +409,8 @@ describe("Destacados", () => {
     delete viejo.peor_jugador_hoy;
     renderDestacados(viejo);
     expect(screen.getByText(NOTA_HOY)).toBeInTheDocument();
-    expect(within(tarjeta("Mejor jugador de la partida - Hoy")).getByText("No hay partidas en grupo registradas hoy")).toBeInTheDocument();
-    expect(within(tarjeta("Peor jugador de la partida - Hoy")).getByText("No hay partidas en grupo registradas hoy")).toBeInTheDocument();
+    expect(within(tarjeta("Mejor KDA del día")).getByText("No hay partidas en grupo registradas hoy")).toBeInTheDocument();
+    expect(within(tarjeta("Peor KDA del día")).getByText("No hay partidas en grupo registradas hoy")).toBeInTheDocument();
     expect(within(seccion(HOY)).queryByText(/Maestro Yi|Annie|99/)).toBeNull();
     expect(screen.queryByText("Mejor partida")).toBeNull();
     expect(screen.queryByText("Peor partida")).toBeNull();
@@ -426,7 +426,7 @@ describe("Destacados", () => {
       }),
     );
     esperarVacioSemana("Más partidas");
-    expect(within(tarjeta("Mejor jugador de la partida - Hoy")).getByText("No hay partidas en grupo registradas hoy")).toBeInTheDocument();
+    expect(within(tarjeta("Mejor KDA del día")).getByText("No hay partidas en grupo registradas hoy")).toBeInTheDocument();
     esperarVacioSemana("Racha de victorias en equipo");
     esperarVacioSemana("Racha de derrotas en equipo");
     expect(screen.queryByText(/intruso/)).toBeNull();
@@ -643,7 +643,7 @@ describe("Mejor winrate", () => {
 describe("Mejor y peor jugador de la semana", () => {
   it("usan el mismo bloque que los de hoy: campeón, K/D/A, KDA, daño, modo, fecha y resultado", () => {
     renderDestacados(crearDestacados());
-    const m = tarjeta("Mejor jugador de la semana");
+    const m = tarjeta("Mejor KDA de la semana");
     expect(within(m).getByText("Charco")).toBeInTheDocument();
     expect(m).toHaveTextContent("Ahri · 15 / 1 / 9");
     expect(within(m).getByText("KDA 24")).toHaveClass("text-victoria");
@@ -656,7 +656,7 @@ describe("Mejor y peor jugador de la semana", () => {
       "https://ddragon.leagueoflegends.com/cdn/16.1.1/img/champion/Ahri.png",
     );
 
-    const p = tarjeta("Peor jugador de la semana");
+    const p = tarjeta("Peor KDA de la semana");
     expect(within(p).getByText("Sapito")).toBeInTheDocument();
     expect(p).toHaveTextContent("Ashe · 1 / 9 / 2");
     expect(within(p).getByText("KDA 0,33")).toHaveClass("text-derrota");
@@ -667,7 +667,7 @@ describe("Mejor y peor jugador de la semana", () => {
 
   it("sin datos dicen que no hay partidas en equipo esta semana", () => {
     renderDestacados(crearDestacados({ mejor_jugador_semana: null, peor_jugador_semana: undefined }));
-    for (const titulo of ["Mejor jugador de la semana", "Peor jugador de la semana"]) {
+    for (const titulo of ["Mejor KDA de la semana", "Peor KDA de la semana"]) {
       esperarVacioSemana(titulo);
       expect(tarjeta(titulo)).not.toHaveTextContent("12:00");
     }
@@ -676,7 +676,7 @@ describe("Mejor y peor jugador de la semana", () => {
 
 describe("Destacados con lol.json viejo", () => {
   const HORA = 3600 * 1000;
-  const TITULOS_HOY = ["Mejor jugador de la partida - Hoy", "Balance del grupo hoy", "Peor jugador de la partida - Hoy"];
+  const TITULOS_HOY = ["Mejor KDA del día", "Balance del grupo hoy", "Peor KDA del día"];
 
   it("si el día de los datos ya terminó (hoy_desde de hace 25 h), las 3 tarjetas de hoy quedan vacías", () => {
     renderDestacados(crearDestacados({ hoy_desde: AHORA - 25 * HORA }));
@@ -688,8 +688,8 @@ describe("Destacados con lol.json viejo", () => {
     }
     // El resto de las tarjetas (semana) se mantiene, incluidos los jugadores de la semana.
     expect(within(tarjeta("Más partidas")).getByText("20")).toBeInTheDocument();
-    expect(tarjeta("Mejor jugador de la semana")).toHaveTextContent("Ahri · 15 / 1 / 9");
-    expect(tarjeta("Peor jugador de la semana")).toHaveTextContent("Ashe · 1 / 9 / 2");
+    expect(tarjeta("Mejor KDA de la semana")).toHaveTextContent("Ahri · 15 / 1 / 9");
+    expect(tarjeta("Peor KDA de la semana")).toHaveTextContent("Ashe · 1 / 9 / 2");
   });
 
   it("con hoy_desde reciente muestra mejor y peor jugador y el balance", () => {

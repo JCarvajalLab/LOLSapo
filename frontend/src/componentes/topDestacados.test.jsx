@@ -29,10 +29,10 @@ async function abrir(titulo) {
 describe("Top 5 de los destacados", () => {
   it("la tarjeta clicable abre la ventana con título, nota y 5 filas numeradas en el orden recibido", async () => {
     renderSeccion(SeccionDestacadosSemana, conTops());
-    const t = tarjeta("Mejor jugador de la semana");
+    const t = tarjeta("Mejor KDA de la semana");
     expect(within(t).getByText("Top 5 ›")).toBeInTheDocument();
-    const dialogo = await abrir("Mejor jugador de la semana");
-    expect(within(dialogo).getByRole("heading", { level: 2 })).toHaveTextContent("Top 5 · Mejor jugador de la semana");
+    const dialogo = await abrir("Mejor KDA de la semana");
+    expect(within(dialogo).getByRole("heading", { level: 2 })).toHaveTextContent("Top 5 · Mejor KDA de la semana");
     expect(dialogo).toHaveTextContent(NOTA_SEMANA);
     const lista = filas(dialogo);
     expect(lista).toHaveLength(5);
@@ -56,7 +56,7 @@ describe("Top 5 de los destacados", () => {
 
   it("fila de partida: amigo, campeón, K/D/A, KDA, daño en color del resultado, modo, fecha y resultado", async () => {
     renderSeccion(SeccionDestacadosSemana, conTops());
-    const lista = filas(await abrir("Mejor jugador de la semana"));
+    const lista = filas(await abrir("Mejor KDA de la semana"));
     const f = lista[0];
     expect(within(f).getByText("Charco")).toBeInTheDocument();
     expect(f).toHaveTextContent("Ahri · 15 / 1 / 9");
@@ -77,7 +77,7 @@ describe("Top 5 de los destacados", () => {
 
   it("peor jugador: el KDA va en color derrota", async () => {
     renderSeccion(SeccionDestacadosSemana, conTops());
-    const lista = filas(await abrir("Peor jugador de la semana"));
+    const lista = filas(await abrir("Peor KDA de la semana"));
     expect(within(lista[0]).getByText("Pozo")).toBeInTheDocument();
     expect(within(lista[0]).getByText(/^KDA /)).toHaveClass("text-derrota");
   });
@@ -121,9 +121,9 @@ describe("Top 5 de los destacados", () => {
 
   it("tarjetas vacías y tops vacíos no son clicables", () => {
     renderSeccion(SeccionDestacadosHoy, conTops({ peor_jugador_hoy: null }, crearTops({ balance_hoy: [] })));
-    expect(botonTop("Peor jugador de la partida - Hoy")).toBeNull();
+    expect(botonTop("Peor KDA del día")).toBeNull();
     expect(botonTop("Balance del grupo hoy")).toBeNull();
-    expect(botonTop("Mejor jugador de la partida - Hoy")).not.toBeNull();
+    expect(botonTop("Mejor KDA del día")).not.toBeNull();
   });
 
   it("sin tops (archivos viejos) ninguna tarjeta es clicable", () => {
@@ -143,8 +143,8 @@ describe("Top 5 de los destacados", () => {
 
   it("se cierra con ✕ y el foco vuelve a la tarjeta", async () => {
     renderSeccion(SeccionDestacadosMes, conTops());
-    const boton = botonTop("Peor jugador del mes");
-    const dialogo = await abrir("Peor jugador del mes");
+    const boton = botonTop("Peor KDA del mes");
+    const dialogo = await abrir("Peor KDA del mes");
     expect(dialogo).toHaveTextContent("Se actualiza hasta fin de mes");
     await userEvent.click(within(dialogo).getByRole("button", { name: "Cerrar" }));
     expect(screen.queryByRole("dialog")).toBeNull();
@@ -160,15 +160,15 @@ describe("Top 5 de los destacados", () => {
       <SeccionDestacadosMes destacados={datos.destacados} amigos={datos.amigos} ddragon={datos.ddragon} ahora={AHORA} />
     );
     const { rerender } = render(vista(datosCon));
-    await abrir("Mejor jugador del mes");
+    await abrir("Mejor KDA del mes");
     rerender(vista(datosSin));
     expect(screen.queryByRole("dialog")).toBeNull();
-    expect(botonTop("Mejor jugador del mes")).toBeNull();
-    expect(tarjeta("Mejor jugador del mes")).toHaveTextContent("Caitlyn");
+    expect(botonTop("Mejor KDA del mes")).toBeNull();
+    expect(tarjeta("Mejor KDA del mes")).toHaveTextContent("Caitlyn");
     rerender(vista(datosCon));
     expect(screen.queryByRole("dialog")).toBeNull();
-    expect(botonTop("Mejor jugador del mes")).toBeInTheDocument();
-    const dialogo = await abrir("Mejor jugador del mes");
+    expect(botonTop("Mejor KDA del mes")).toBeInTheDocument();
+    const dialogo = await abrir("Mejor KDA del mes");
     expect(dialogo).toBeInTheDocument();
   });
 
@@ -178,7 +178,7 @@ describe("Top 5 de los destacados", () => {
       <SeccionDestacadosHoy destacados={datos.destacados} amigos={datos.amigos} ddragon={datos.ddragon} ahora={ahora} />
     );
     const { rerender } = render(vista(AHORA));
-    await abrir("Mejor jugador de la partida - Hoy");
+    await abrir("Mejor KDA del día");
     rerender(vista(AHORA + 24 * 3600 * 1000));
     expect(screen.queryByRole("dialog")).toBeNull();
     rerender(vista(AHORA));

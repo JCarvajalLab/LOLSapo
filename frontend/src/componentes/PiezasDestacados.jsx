@@ -18,18 +18,18 @@ import { PartidaDestacada } from "./PartidaDestacada.jsx";
 import { TituloSeccion } from "./TituloSeccion.jsx";
 
 const TITULOS = {
-  mejor_jugador_hoy: "Mejor jugador de la partida - Hoy",
+  mejor_jugador_hoy: "Mejor KDA del día",
   balance_hoy: "Balance del grupo hoy",
-  peor_jugador_hoy: "Peor jugador de la partida - Hoy",
+  peor_jugador_hoy: "Peor KDA del día",
   mas_partidas: "Más partidas",
   mejor_winrate: "Mejor winrate",
-  mejor_jugador_semana: "Mejor jugador de la semana",
+  mejor_jugador_semana: "Mejor KDA de la semana",
   racha_victorias_grupo: "Racha de victorias en equipo",
   racha_derrotas_grupo: "Racha de derrotas en equipo",
-  peor_jugador_semana: "Peor jugador de la semana",
-  mejor_jugador_mes: "Mejor jugador del mes",
+  peor_jugador_semana: "Peor KDA de la semana",
+  mejor_jugador_mes: "Mejor KDA del mes",
   balance_mes: "Balance del grupo del mes",
-  peor_jugador_mes: "Peor jugador del mes",
+  peor_jugador_mes: "Peor KDA del mes",
 };
 
 /** Vacío de cualquier tarjeta de la semana (y de la sección entera si todas vienen vacías). */
