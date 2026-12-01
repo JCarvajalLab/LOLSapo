@@ -97,7 +97,14 @@ export function ModalTopDestacado({
               etiquetaClic={clicable ? `Ver detalles de la partida con ${campeon}` : undefined}
             >
               {esPartida ? (
-                <PartidaDestacada t={entrada} ddragon={ddragon} ahora={ahora} mejor={esMejor(clave)} compacta />
+                <PartidaDestacada
+                  t={entrada}
+                  ddragon={ddragon}
+                  ahora={ahora}
+                  mejor={esMejor(clave)}
+                  compacta
+                  enFilaClicable={clicable}
+                />
               ) : (
                 <Record t={entrada} porPartidas={clave === "mas_partidas"} maximo={maximo} />
               )}

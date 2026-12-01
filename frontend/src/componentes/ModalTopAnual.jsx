@@ -146,7 +146,14 @@ export function ModalTopAnual({
                       {nombre}
                     </span>
                   </p>
-                  <PartidaDestacada t={entrada} ddragon={ddragon} ahora={ahora} mejor={mejor} compacta />
+                  <PartidaDestacada
+                    t={entrada}
+                    ddragon={ddragon}
+                    ahora={ahora}
+                    mejor={mejor}
+                    compacta
+                    enFilaClicable={clicable}
+                  />
                 </div>
                 {clicable && (
                   <span
