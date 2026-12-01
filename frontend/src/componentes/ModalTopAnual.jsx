@@ -27,7 +27,7 @@ export function ModalTopAnual({
   onCerrar,
 }) {
   const mejor = clave.startsWith("mejor_");
-  const titulo = mejor ? `Mejor jugador de ${anio}` : `Peor jugador de ${anio}`;
+  const titulo = mejor ? `Mejor KDA de ${anio}` : `Peor KDA de ${anio}`;
   const idTitulo = `titulo-anual-${clave}`;
 
   const [vista, setVista] = useState("global");

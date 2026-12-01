@@ -10,9 +10,9 @@ import { TituloSeccion } from "./TituloSeccion.jsx";
 // Arriba: Mejor jugador del año | Próxima estadística | Peor jugador del año
 // Abajo:  Campeón maldito      | Modo PvE            | Ladrón de kills
 const BLOQUES_ANUALES = [
-  { tipo: "destacado", clave: "mejor_jugador_anio", titulo: "Mejor jugador del año", mejor: true },
+  { tipo: "destacado", clave: "mejor_jugador_anio", titulo: "Mejor KDA del año", mejor: true },
   { tipo: "proximo", id: "proximo-1", titulo: "Próxima estadística" },
-  { tipo: "destacado", clave: "peor_jugador_anio", titulo: "Peor jugador del año", mejor: false },
+  { tipo: "destacado", clave: "peor_jugador_anio", titulo: "Peor KDA del año", mejor: false },
   {
     tipo: "campeon_maldito",
     clave: "campeon_maldito_anio",

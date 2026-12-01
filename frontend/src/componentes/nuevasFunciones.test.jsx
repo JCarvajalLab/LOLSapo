@@ -330,7 +330,7 @@ describe("SeccionDestacadosAnual", () => {
     expect(screen.getByText("25,4%")).toBeInTheDocument();
     expect(screen.getByText("1.667")).toBeInTheDocument();
 
-    const abrirMejor = screen.getByRole("button", { name: /Ver top anual: Mejor jugador del año/ });
+    const abrirMejor = screen.getByRole("button", { name: /Ver top anual: Mejor KDA del año/ });
     await user.click(abrirMejor);
 
     const dialogo = screen.getByRole("dialog");

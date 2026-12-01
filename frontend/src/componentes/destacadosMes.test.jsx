@@ -23,7 +23,7 @@ const NOTA = "Partidas en equipo (2 o más del grupo) de Normal y Ranked del mes
 const NOTA_CERRADO =
   "Partidas en equipo (2 o más del grupo) de Normal y Ranked del mes · Mes cerrado; el actual aparece desde el día 4";
 const VACIO = "No existen partidas registradas en equipo este mes";
-const TITULOS = ["Mejor jugador del mes", "Balance del grupo del mes", "Peor jugador del mes"];
+const TITULOS = ["Mejor KDA del mes", "Balance del grupo del mes", "Peor KDA del mes"];
 
 /** Una tarjeta del mes vacía: título y el mensaje, sin nombres ni imágenes. */
 function esperarVacio(titulo) {
@@ -52,7 +52,7 @@ describe("Destacados del mes", () => {
     renderMes(crearDestacados(), MES.hasta);
     expect(screen.getByRole("heading", { level: 2, name: TITULO_CERRADO })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: TITULO_CERRADO })).toHaveAccessibleDescription(NOTA_CERRADO);
-    expect(tarjeta("Mejor jugador del mes")).toHaveTextContent("Caitlyn");
+    expect(tarjeta("Mejor KDA del mes")).toHaveTextContent("Caitlyn");
   });
 
   it("usa el nombre del mes que manda el recolector", () => {
@@ -72,12 +72,12 @@ describe("Destacados del mes", () => {
       "lg:order-none",
       "lg:col-span-1",
     );
-    expect(tarjeta("Mejor jugador del mes").closest("li")).not.toHaveClass("sm:order-last");
+    expect(tarjeta("Mejor KDA del mes").closest("li")).not.toHaveClass("sm:order-last");
   });
 
   it("mejor jugador del mes: campeón, K/D/A, KDA, daño en color del resultado, modo, fecha y victoria", () => {
     renderMes(crearDestacados());
-    const m = tarjeta("Mejor jugador del mes");
+    const m = tarjeta("Mejor KDA del mes");
     expect(within(m).getByText("Rana Azul")).toBeInTheDocument();
     expect(m).toHaveTextContent("Caitlyn · 18 / 2 / 6");
     expect(within(m).getByText("KDA 12")).toHaveClass("text-victoria");
@@ -93,7 +93,7 @@ describe("Destacados del mes", () => {
 
   it("peor jugador del mes: KDA en color derrota, daño en color del resultado y derrota", () => {
     renderMes(crearDestacados());
-    const p = tarjeta("Peor jugador del mes");
+    const p = tarjeta("Peor KDA del mes");
     expect(within(p).getByText("Charco")).toBeInTheDocument();
     expect(p).toHaveTextContent("Malphite · 0 / 11 / 3");
     expect(within(p).getByText("KDA 0,27")).toHaveClass("text-derrota");
@@ -108,7 +108,7 @@ describe("Destacados del mes", () => {
         mejor_jugador_mes: { ...crearDestacados().mejor_jugador_mes, resultado: "derrota" },
       }),
     );
-    const m = tarjeta("Mejor jugador del mes");
+    const m = tarjeta("Mejor KDA del mes");
     expect(within(m).getByText("KDA 12")).toHaveClass("text-victoria");
     expect(within(m).getByText("Daño: 52.300")).toHaveClass("text-derrota");
     expect(within(m).getByText("Derrota")).toBeInTheDocument();
@@ -119,7 +119,7 @@ describe("Destacados del mes", () => {
     renderMes(crearDestacados(), ahora);
     const texto = haceCuanto(AHORA - 6 * 3600 * 1000, ahora);
     expect(texto).not.toBe("—");
-    const fecha = within(tarjeta("Mejor jugador del mes")).getByText(texto);
+    const fecha = within(tarjeta("Mejor KDA del mes")).getByText(texto);
     expect(fecha.tagName).toBe("TIME");
     expect(fecha).toHaveClass("whitespace-nowrap");
     expect(fecha).toHaveAttribute("dateTime", new Date(AHORA - 6 * 3600 * 1000).toISOString());
@@ -146,8 +146,8 @@ describe("Destacados del mes", () => {
 
   it("solo una tarjeta vacía no afecta a las otras", () => {
     renderMes(crearDestacados({ peor_jugador_mes: null }));
-    esperarVacio("Peor jugador del mes");
-    expect(tarjeta("Mejor jugador del mes")).toHaveTextContent("Caitlyn");
+    esperarVacio("Peor KDA del mes");
+    expect(tarjeta("Mejor KDA del mes")).toHaveTextContent("Caitlyn");
     expect(within(tarjeta("Balance del grupo del mes")).getByText("15 V")).toBeInTheDocument();
   });
 
@@ -171,13 +171,13 @@ describe("Destacados del mes", () => {
 
   it("justo antes del vencimiento se mantienen las tarjetas", () => {
     renderMes(crearDestacados({ mes: { ...MES, cerrado: true } }), MES.hasta + 3 * DIA - 1);
-    expect(tarjeta("Mejor jugador del mes")).toHaveTextContent("Caitlyn");
+    expect(tarjeta("Mejor KDA del mes")).toHaveTextContent("Caitlyn");
     expect(screen.queryByText(VACIO)).toBeNull();
   });
 
   it("no depende del día ni de la semana: con ambos vencidos el mes se mantiene", () => {
     renderMes(crearDestacados({ hoy_desde: AHORA - 30 * 3600 * 1000, semana_desde: AHORA - 9 * DIA }));
-    expect(tarjeta("Peor jugador del mes")).toHaveTextContent("Malphite");
+    expect(tarjeta("Peor KDA del mes")).toHaveTextContent("Malphite");
     expect(within(tarjeta("Balance del grupo del mes")).getByText("13 D")).toBeInTheDocument();
   });
 });
