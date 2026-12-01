@@ -75,7 +75,7 @@ export function Dialogo({ idTitulo, titulo, onCerrar, children, anchoMax = "max-
             type="button"
             onClick={onCerrar}
             aria-label="Cerrar"
-            className="-mt-1 -mr-1 flex size-9 shrink-0 items-center justify-center rounded-full border border-borde text-base text-texto-suave hover:border-texto-suave hover:bg-superficie-alta hover:text-texto"
+            className="-mt-1 -mr-1 flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-borde/90 bg-superficie-alta/80 text-base text-texto shadow-sm transition-all hover:border-derrota/60 hover:bg-derrota-fondo/80 hover:text-derrota active:scale-95 focus-visible:ring-2 focus-visible:ring-sapo focus-visible:outline-none"
           >
             <span aria-hidden="true">✕</span>
           </button>
