@@ -469,4 +469,119 @@ describe("SeccionDestacadosAnual", () => {
       validado.destacados.anual?.anios["2026"].tops_por_jugador.peor_jugador_anio["rana-azul-las"],
     ).toHaveLength(1);
   });
+
+  it("al presionar el campeón en Mejor KDA del año abre ModalDetallePartida desde la tarjeta y apilado sobre Top 20", async () => {
+    const user = userEvent.setup();
+    const partidaCompleta = {
+      id: "m0",
+      modo: "Normal (Reclutamiento)",
+      duracion: 1800,
+      fecha: AHORA - 3600 * 1000,
+      resultado: "victoria",
+      equipos: {
+        100: { victoria: true, torres: 8, dragones: 3, barones: 1, baneos: [] },
+        200: { victoria: false, torres: 2, dragones: 1, barones: 0, baneos: [] },
+      },
+      participantes: [
+        {
+          amigo: "sapito-las",
+          nombre: "Sapito",
+          equipo: 100,
+          posicion: "MIDDLE",
+          campeon_id: 103,
+          campeon: "Ahri",
+          asesinatos: 20,
+          muertes: 1,
+          asistencias: 5,
+          cs: 210,
+          oro: 15000,
+          danio: 42000,
+          items: [3089],
+          hechizos: [4, 14],
+          runas: { primaria: 8112, secundaria: 8200 },
+        },
+        {
+          amigo: null,
+          nombre: "Rival",
+          equipo: 200,
+          posicion: "MIDDLE",
+          campeon_id: 157,
+          campeon: "Yasuo",
+          asesinatos: 1,
+          muertes: 7,
+          asistencias: 2,
+          cs: 150,
+          oro: 9000,
+          danio: 12000,
+          items: [],
+          hechizos: [4, 14],
+          runas: {},
+        },
+      ],
+    };
+    const amigos = [
+      crearAmigo({
+        slug: "sapito-las",
+        riot_id: "Sapito#LAS",
+        nombre: "Sapito",
+        partidas: [partidaCompleta],
+      }),
+    ];
+    const entrada = crearPartidaAnual("m0", "sapito-las", 20, 1);
+    const destacados = {
+      anual: {
+        anio_actual: 2026,
+        anios: {
+          2026: {
+            anio: 2026,
+            cerrado: false,
+            mejor_jugador_anio: entrada,
+            peor_jugador_anio: null,
+            tops_global: { mejor_jugador_anio: [entrada], peor_jugador_anio: [] },
+            tops_por_jugador: { mejor_jugador_anio: { "sapito-las": [entrada] }, peor_jugador_anio: {} },
+          },
+        },
+      },
+    };
+
+    render(<SeccionDestacadosAnual destacados={destacados} amigos={amigos} ddragon={ddragon} ahora={AHORA} />);
+
+    // 1. Clic directo al botón del campeón en la tarjeta (no abre el modal Top 20)
+    const btnCampeonTarjeta = screen.getByRole("button", { name: "Ver detalles de la partida con Ahri" });
+    await user.click(btnCampeonTarjeta);
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+    expect(within(screen.getByRole("dialog")).getByText("Rival")).toBeInTheDocument();
+    expect(screen.queryByText(/Top 1 · Mejor KDA de 2026/)).not.toBeInTheDocument();
+    expect(document.documentElement).toHaveClass("overflow-hidden");
+
+    await user.click(screen.getByRole("button", { name: "Cerrar" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(btnCampeonTarjeta).toHaveFocus();
+    expect(document.documentElement).not.toHaveClass("overflow-hidden");
+
+    // 2. Clic en Top 20 -> clic en el campeón dentro del modal -> Escape cierra solo el detalle
+    await user.click(screen.getByRole("button", { name: "Ver top anual: Mejor KDA del año" }));
+    const modalTop = screen.getByRole("dialog");
+    expect(within(modalTop).getByRole("heading", { level: 2 })).toHaveTextContent(
+      /Top 1 · Mejor KDA de 2026/,
+    );
+
+    const btnCampeonEnTop = within(modalTop).getByRole("button", {
+      name: "Ver detalles de la partida con Ahri",
+    });
+    await user.click(btnCampeonEnTop);
+    const dialogos = screen.getAllByRole("dialog");
+    expect(dialogos).toHaveLength(2);
+    expect(within(dialogos[1]).getByText("Rival")).toBeInTheDocument();
+
+    await user.keyboard("{Escape}");
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+    expect(within(screen.getByRole("dialog")).getByRole("heading", { level: 2 })).toHaveTextContent(
+      /Top 1 · Mejor KDA de 2026/,
+    );
+    expect(document.documentElement).toHaveClass("overflow-hidden");
+
+    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Cerrar" }));
+    expect(document.documentElement).not.toHaveClass("overflow-hidden");
+  });
 });

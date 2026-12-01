@@ -116,7 +116,7 @@ describe("Top 5 de los destacados", () => {
       expect(within(tarjeta(titulo)).queryByRole("button")).toBeNull();
       expect(within(tarjeta(titulo)).queryByText("Top 5 ›")).toBeNull();
     }
-    expect(screen.getAllByRole("button")).toHaveLength(4);
+    expect(screen.getAllByRole("button", { name: /^Ver top 5:/ })).toHaveLength(4);
   });
 
   it("tarjetas vacías y tops vacíos no son clicables", () => {
@@ -128,7 +128,7 @@ describe("Top 5 de los destacados", () => {
 
   it("sin tops (archivos viejos) ninguna tarjeta es clicable", () => {
     renderSeccion(SeccionDestacadosSemana, crearDestacados());
-    expect(screen.queryAllByRole("button")).toHaveLength(0);
+    expect(screen.queryAllByRole("button", { name: /^Ver top 5:/ })).toHaveLength(0);
     expect(screen.queryByText("Top 5 ›")).toBeNull();
   });
 
