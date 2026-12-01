@@ -352,10 +352,13 @@ describe("SeccionDestacadosAnual", () => {
     expect(within(modalMaldito).getAllByRole("listitem")).toHaveLength(2);
     // Entrar a la vista dedicada de partidas de Yasuo y volver al Top
     await user.click(within(modalMaldito).getByRole("button", { name: /Yasuo/i }));
+    const btnVolverMaldito = within(modalMaldito).getByRole("button", { name: /Volver al Top 2/ });
+    expect(btnVolverMaldito).toHaveFocus();
     expect(within(modalMaldito).getByText(/2 asesinatos, 11 muertes, 5 asistencias/)).toBeInTheDocument();
     expect(within(modalMaldito).getByText("Daño: 9.500")).toBeInTheDocument();
-    await user.click(within(modalMaldito).getByRole("button", { name: /Volver al Top 2/ }));
+    await user.click(btnVolverMaldito);
     expect(within(modalMaldito).getByText(/Campeones malditos de 2026/)).toBeInTheDocument();
+    expect(within(modalMaldito).getByRole("button", { name: /Yasuo/i })).toHaveFocus();
     await user.click(within(modalMaldito).getByRole("button", { name: "Cerrar" }));
     expect(abrirMaldito).toHaveFocus();
 
@@ -373,10 +376,13 @@ describe("SeccionDestacadosAnual", () => {
     expect(within(modalKs).getAllByRole("listitem")).toHaveLength(2);
     // Entrar al Top campeones KS de Rana y volver al ranking
     await user.click(within(modalKs).getByRole("button", { name: /Rana/i }));
+    const btnVolverKs = within(modalKs).getByRole("button", { name: /Volver al ranking/ });
+    expect(btnVolverKs).toHaveFocus();
     expect(within(modalKs).getByText("Shaco")).toBeInTheDocument();
     expect(within(modalKs).getByText("1.200 daño/kill")).toBeInTheDocument();
-    await user.click(within(modalKs).getByRole("button", { name: /Volver al ranking/ }));
+    await user.click(btnVolverKs);
     expect(within(modalKs).getByText(/Ladrón de kills de 2026/)).toBeInTheDocument();
+    expect(within(modalKs).getByRole("button", { name: /Rana/i })).toHaveFocus();
     await user.click(within(modalKs).getByRole("button", { name: "Cerrar" }));
   });
 

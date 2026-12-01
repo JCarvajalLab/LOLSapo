@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { nombreCampeon, urlCampeon, urlIconoPerfil } from "../logica/ddragon.js";
 import { colorResultado, formatearDanio, formatearKdaDestacado } from "../logica/destacados.js";
 import { fechaCorta, formatearDuracion } from "../logica/formato.js";
@@ -207,7 +207,10 @@ function VistaCampeonesKs({ jugadorItem, porSlug, ddragon }) {
                   </span>
                 </div>
 
-                <div className="h-1.5 overflow-hidden rounded-full border border-borde/40 bg-superficie-alta">
+                <div
+                  aria-hidden="true"
+                  className="h-1.5 overflow-hidden rounded-full border border-borde/40 bg-superficie-alta"
+                >
                   <div className={`h-full rounded-full ${colorBarra}`} style={{ width: `${ancho}%` }} />
                 </div>
 
@@ -273,7 +276,10 @@ function FilaRankingJugador({
           </span>
         </div>
 
-        <div className="h-1.5 overflow-hidden rounded-full border border-borde/40 bg-superficie-alta">
+        <div
+          aria-hidden="true"
+          className="h-1.5 overflow-hidden rounded-full border border-borde/40 bg-superficie-alta"
+        >
           <div className={`h-full rounded-full ${colorBarra}`} style={{ width: `${anchoBarra}%` }} />
         </div>
 
@@ -364,10 +370,30 @@ function descripcionModal(tipo, anio, cantidad) {
  */
 export function ModalPremioAnual({ tipo, anio, lista = [], porSlug, ddragon, onCerrar }) {
   const [detalleActivo, setDetalleActivo] = useState(null);
+  const refBotonVolver = useRef(null);
+  const refsFilas = useRef({});
+  const claveDetalleRef = useRef(null);
+  const debeRestaurarFilaRef = useRef(false);
   const idTitulo = `titulo-modal-premio-${tipo}`;
   const soportaDetalle = tipo === "campeon_maldito" || tipo === "ladron_kills";
   const enDetalle = soportaDetalle && detalleActivo !== null;
   const { titulo, subtitulo } = descripcionModal(tipo, anio, lista.length);
+
+  useEffect(() => {
+    if (enDetalle) {
+      refBotonVolver.current?.focus();
+    } else if (debeRestaurarFilaRef.current) {
+      debeRestaurarFilaRef.current = false;
+      if (claveDetalleRef.current) {
+        refsFilas.current[claveDetalleRef.current]?.focus();
+      }
+    }
+  }, [enDetalle]);
+
+  const volverAlListado = () => {
+    debeRestaurarFilaRef.current = true;
+    setDetalleActivo(null);
+  };
 
   let cabeceraTitulo;
   if (enDetalle && tipo === "campeon_maldito") {
@@ -375,8 +401,9 @@ export function ModalPremioAnual({ tipo, anio, lista = [], porSlug, ddragon, onC
     cabeceraTitulo = (
       <div>
         <button
+          ref={refBotonVolver}
           type="button"
-          onClick={() => setDetalleActivo(null)}
+          onClick={volverAlListado}
           className="group mb-3 inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-sapo/50 bg-sapo/15 px-3 py-1.5 text-xs font-semibold text-sapo shadow-sm transition-all hover:border-sapo hover:bg-sapo/25 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-sapo focus-visible:outline-none"
         >
           <span aria-hidden="true" className="transition-transform group-hover:-translate-x-0.5">
@@ -414,8 +441,9 @@ export function ModalPremioAnual({ tipo, anio, lista = [], porSlug, ddragon, onC
     cabeceraTitulo = (
       <div>
         <button
+          ref={refBotonVolver}
           type="button"
-          onClick={() => setDetalleActivo(null)}
+          onClick={volverAlListado}
           className="group mb-3 inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-sapo/50 bg-sapo/15 px-3 py-1.5 text-xs font-semibold text-sapo shadow-sm transition-all hover:border-sapo hover:bg-sapo/25 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-sapo focus-visible:outline-none"
         >
           <span aria-hidden="true" className="transition-transform group-hover:-translate-x-0.5">
@@ -551,8 +579,14 @@ export function ModalPremioAnual({ tipo, anio, lista = [], porSlug, ddragon, onC
                 <li key={claveItem} data-primero={primero ? "" : undefined}>
                   {clicable ? (
                     <button
+                      ref={(el) => {
+                        refsFilas.current[claveItem] = el;
+                      }}
                       type="button"
-                      onClick={() => setDetalleActivo(item)}
+                      onClick={() => {
+                        claveDetalleRef.current = claveItem;
+                        setDetalleActivo(item);
+                      }}
                       className={`group/fila ${estiloBase} cursor-pointer text-left transition-all duration-150 hover:-translate-y-0.5 hover:border-sapo/80 hover:bg-superficie-alta/70 hover:shadow-[0_6px_18px_-8px_rgba(245,184,61,0.35)] active:translate-y-0 motion-reduce:hover:translate-y-0 focus-visible:ring-2 focus-visible:ring-sapo focus-visible:outline-none`}
                     >
                       {numero}
