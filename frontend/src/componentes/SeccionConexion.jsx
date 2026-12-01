@@ -40,34 +40,33 @@ export function SeccionConexion({ amigos, ddragon, ahora, onElegirAmigo, compact
         </span>
       </TituloSeccion>
 
-      <div className="losa rounded-lg border p-2.5 sm:p-3">
-        <ul
-          className={
-            compacto
-              ? "flex flex-col gap-2"
-              : "grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5"
-          }
-          aria-label="Lista de conexión de amigos"
-        >
-          {ordenados.map(({ amigo, conectado, ultimaMs }) => {
-            const nombre = amigo.nombre || amigo.riot_id?.split("#")[0] || amigo.slug;
-            const relativo = ultimaMs ? haceCuanto(ultimaMs, ahora) : null;
-            const exacta = ultimaMs ? fechaCompleta(ultimaMs) : null;
-            const modo = amigo.jugando?.modo || "En partida";
+      <ul
+        className={
+          compacto
+            ? "flex flex-col gap-2"
+            : "grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5"
+        }
+        aria-label="Lista de conexión de amigos"
+      >
+        {ordenados.map(({ amigo, conectado, ultimaMs }) => {
+          const nombre = amigo.nombre || amigo.riot_id?.split("#")[0] || amigo.slug;
+          const relativo = ultimaMs ? haceCuanto(ultimaMs, ahora) : null;
+          const exacta = ultimaMs ? fechaCompleta(ultimaMs) : null;
+          const modo = amigo.jugando?.modo || "En partida";
 
-            return (
-              <li key={amigo.slug} className="min-w-0">
-                <button
-                  type="button"
-                  onClick={() => onElegirAmigo?.(amigo.slug)}
-                  aria-label={`Estado de conexión de ${nombre}: ${conectado ? `Conectado, jugando ${modo}` : "Sin conexión"}`}
-                  className={`flex w-full items-center gap-2.5 rounded-md border px-2.5 py-2 text-left transition-colors ${
-                    conectado
-                      ? "border-emerald-500/40 bg-emerald-950/20 hover:border-emerald-400/60"
-                      : "border-borde bg-fondo/60 hover:border-texto-suave/50 hover:bg-superficie-alta/40"
-                  }`}
-                  title={exacta ? `Última conexión: ${exacta}` : undefined}
-                >
+          return (
+            <li key={amigo.slug} className="min-w-0">
+              <button
+                type="button"
+                onClick={() => onElegirAmigo?.(amigo.slug)}
+                aria-label={`Estado de conexión de ${nombre}: ${conectado ? `Conectado, jugando ${modo}` : "Sin conexión"}`}
+                className={`flex w-full cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left transition-colors ${
+                  conectado
+                    ? "border-emerald-500/40 bg-emerald-950/20 hover:border-emerald-400/60"
+                    : "losa hover:border-texto-suave/50 hover:bg-superficie-alta/40"
+                }`}
+                title={exacta ? `Última conexión: ${exacta}` : undefined}
+              >
                   <div className="relative shrink-0">
                     <ImagenDD
                       src={urlIconoPerfil(ddragon, amigo.perfil?.icono)}
@@ -113,10 +112,9 @@ export function SeccionConexion({ amigos, ddragon, ahora, onElegirAmigo, compact
                   </div>
                 </button>
               </li>
-            );
-          })}
-        </ul>
-      </div>
+          );
+        })}
+      </ul>
     </section>
   );
 }
