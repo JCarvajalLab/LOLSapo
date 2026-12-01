@@ -373,13 +373,7 @@ export function SeccionDestacadosAnual({ destacados, amigos, ddragon, ahora }) {
                         {amigo.nombre || amigo.riot_id || slug}
                       </span>
                     </div>
-                    <PartidaDestacada
-                      t={tarjeta}
-                      ddragon={ddragon}
-                      ahora={ahora}
-                      mejor={bloque.mejor}
-                      onAbrirDetalle={abrirDetalle}
-                    />
+                    <PartidaDestacada t={tarjeta} ddragon={ddragon} ahora={ahora} mejor={bloque.mejor} />
                   </>
                 ) : (
                   <div className="flex flex-1 flex-col justify-center">

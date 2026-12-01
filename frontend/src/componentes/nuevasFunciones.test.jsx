@@ -470,7 +470,7 @@ describe("SeccionDestacadosAnual", () => {
     ).toHaveLength(1);
   });
 
-  it("al presionar el campeón en Mejor KDA del año abre ModalDetallePartida desde la tarjeta y apilado sobre Top 20", async () => {
+  it("en la tarjeta principal solo abre Top 20 y dentro del Top 20 abre ModalDetallePartida apilado", async () => {
     const user = userEvent.setup();
     const partidaCompleta = {
       id: "m0",
@@ -546,30 +546,22 @@ describe("SeccionDestacadosAnual", () => {
 
     render(<SeccionDestacadosAnual destacados={destacados} amigos={amigos} ddragon={ddragon} ahora={AHORA} />);
 
-    // 1. Clic directo al botón del campeón en la tarjeta (no abre el modal Top 20)
-    const btnCampeonTarjeta = screen.getByRole("button", { name: "Ver detalles de la partida con Ahri" });
-    await user.click(btnCampeonTarjeta);
-    expect(screen.getAllByRole("dialog")).toHaveLength(1);
-    expect(within(screen.getByRole("dialog")).getByText("Rival")).toBeInTheDocument();
-    expect(screen.queryByText(/Top 1 · Mejor KDA de 2026/)).not.toBeInTheDocument();
-    expect(document.documentElement).toHaveClass("overflow-hidden");
+    // En la tarjeta principal no hay botón separado de detalle: toda la tarjeta abre Top 20
+    expect(
+      screen.queryByRole("button", { name: "Ver detalles de la partida con Ahri" }),
+    ).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Cerrar" }));
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(btnCampeonTarjeta).toHaveFocus();
-    expect(document.documentElement).not.toHaveClass("overflow-hidden");
-
-    // 2. Clic en Top 20 -> clic en el campeón dentro del modal -> Escape cierra solo el detalle
+    // Clic en la tarjeta abre Top 20 -> clic en la fila abre ModalDetallePartida encima -> Escape cierra solo detalle
     await user.click(screen.getByRole("button", { name: "Ver top anual: Mejor KDA del año" }));
     const modalTop = screen.getByRole("dialog");
     expect(within(modalTop).getByRole("heading", { level: 2 })).toHaveTextContent(
       /Top 1 · Mejor KDA de 2026/,
     );
 
-    const btnCampeonEnTop = within(modalTop).getByRole("button", {
+    const btnFilaEnTop = within(modalTop).getByRole("button", {
       name: "Ver detalles de la partida con Ahri",
     });
-    await user.click(btnCampeonEnTop);
+    await user.click(btnFilaEnTop);
     const dialogos = screen.getAllByRole("dialog");
     expect(dialogos).toHaveLength(2);
     expect(within(dialogos[1]).getByText("Rival")).toBeInTheDocument();
