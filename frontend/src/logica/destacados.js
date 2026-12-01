@@ -387,10 +387,12 @@ function validarLadronKills(entrada, slugs) {
   if (!ok) return null;
   const amigos = amigosConocidos(entrada.amigos, slugs);
   if (amigos.length === 0) return null;
+  const menosKs = validarCampeonKs(entrada.campeon_menos_ks);
   return {
     ...entrada,
     amigos,
     campeones_ks: validarListaAnual(entrada.campeones_ks, validarCampeonKs, slugs, 5),
+    campeon_menos_ks: menosKs && conteo(menosKs.puesto) && menosKs.puesto > 5 ? menosKs : null,
   };
 }
 

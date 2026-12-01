@@ -291,6 +291,15 @@ describe("SeccionDestacadosAnual", () => {
                     danio_promedio: 4500,
                   },
                 ],
+                campeon_menos_ks: {
+                  puesto: 11,
+                  campeon_id: 102,
+                  campeon: "Shyvana",
+                  partidas: 5,
+                  asesinatos: 41,
+                  danio_por_kill: 3124,
+                  danio_promedio: 25619,
+                },
               },
               {
                 amigos: ["sapito-las"],
@@ -380,6 +389,9 @@ describe("SeccionDestacadosAnual", () => {
     expect(btnVolverKs).toHaveFocus();
     expect(within(modalKs).getByText("Shaco")).toBeInTheDocument();
     expect(within(modalKs).getByText("1.200 daño/kill")).toBeInTheDocument();
+    expect(within(modalKs).getByText("#11")).toBeInTheDocument();
+    expect(within(modalKs).getByText("Shyvana")).toBeInTheDocument();
+    expect(within(modalKs).getByText("3.124 daño/kill")).toBeInTheDocument();
     await user.click(btnVolverKs);
     expect(within(modalKs).getByText(/Ladrón de kills de 2026/)).toBeInTheDocument();
     expect(within(modalKs).getByRole("button", { name: /Rana/i })).toHaveFocus();
