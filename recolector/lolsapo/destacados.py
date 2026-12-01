@@ -383,7 +383,7 @@ def _calcular_modo_pve(actuaciones: dict[str, list[dict]]) -> list[dict]:
 
 
 def _campeones_ks_jugador(con_danio: list[dict]) -> list[dict]:
-    """Top 5 campeones con los que el jugador promedia menor daño por kill (mín. 3 partidas)."""
+    """Top 5 campeones con los que el jugador promedia menor daño por kill (mín. 5 partidas)."""
     por_campeon: dict[int, dict] = {}
     for p in con_danio:
         cid = p.get("campeon_id")
@@ -403,7 +403,11 @@ def _campeones_ks_jugador(con_danio: list[dict]) -> list[dict]:
         item["asesinatos"] += int(p.get("asesinatos") or 0)
         item["danio_total"] += _danio(p) or 0
 
-    candidatos = [s for s in por_campeon.values() if s["partidas"] >= 3 and s["asesinatos"] >= 3]
+    candidatos = [s for s in por_campeon.values() if s["partidas"] >= 5 and s["asesinatos"] >= 5]
+    if not candidatos:
+        candidatos = [
+            s for s in por_campeon.values() if s["partidas"] >= 3 and s["asesinatos"] >= 3
+        ]
     if not candidatos:
         candidatos = [
             s for s in por_campeon.values() if s["partidas"] >= 2 and s["asesinatos"] >= 2

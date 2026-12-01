@@ -443,7 +443,7 @@ export function ModalPremioAnual({ tipo, anio, lista = [], porSlug, ddragon, onC
               partidas
             </p>
             <p className="mt-1 text-[11px] text-texto-suave/80">
-              Campeones con los que promedia menos daño por kill (mínimo 3 partidas).
+              Campeones con los que promedia menos daño por kill (mínimo 5 partidas, o 3 de respaldo).
             </p>
           </div>
         </div>

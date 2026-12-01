@@ -888,3 +888,44 @@ def test_anual_campeon_maldito_usa_respaldo_de_3_partidas_si_ninguno_llega_a_5(m
     # Con <5 partidas por jugador no hay ganador de PvE ni KS
     assert b2026["modo_pve_anio"] is None
     assert b2026["ladron_kills_anio"] is None
+
+
+def test_campeones_ks_prioriza_minimo_5_partidas_y_respaldo_3(mapa):
+    ahora_2026 = ms(2026, 11, 29, 17, 0)
+    juntos = ("ana", "beto")
+
+    def p(id_p, cid, champ, kills, danio):
+        return {
+            **hoy_en_grupo(id_p, 1, kills, 2, 4, "victoria", con=juntos),
+            "fecha": ms(2026, 10, 10, 15, 0),
+            "campeon_id": cid,
+            "campeon": champ,
+            "danio": danio,
+        }
+
+    # Ana tiene 5 partidas de Shaco (3.000 daño/kill) y 3 de Lux (1.000 daño/kill):
+    # al existir un campeón con >= 5 partidas, no debe mezclarse con el de 3.
+    # Beto solo tiene un campeón con 3 partidas (y 2 de otro): usa respaldo >= 3.
+    datos = {
+        "ana": [
+            *[p(f"s{i}", 35, "Shaco", 2, 6_000) for i in range(5)],
+            *[p(f"l{i}", 99, "Lux", 4, 4_000) for i in range(3)],
+        ],
+        "beto": [
+            *[p(f"bl{i}", 99, "Lux", 4, 8_000) for i in range(3)],
+            *[p(f"bs{i}", 35, "Shaco", 5, 5_000) for i in range(2)],
+        ],
+    }
+
+    ranking = calcular_destacados(datos, mapa, ahora_2026)["anual"]["anios"]["2026"][
+        "ranking_ladron_kills"
+    ]
+    por_slug = {r["amigos"][0]: r["campeones_ks"] for r in ranking}
+
+    assert [c["campeon"] for c in por_slug["ana"]] == ["Shaco"]
+    assert por_slug["ana"][0]["partidas"] == 5
+    assert por_slug["ana"][0]["danio_por_kill"] == 3000
+
+    assert [c["campeon"] for c in por_slug["beto"]] == ["Lux"]
+    assert por_slug["beto"][0]["partidas"] == 3
+    assert por_slug["beto"][0]["danio_por_kill"] == 2000
