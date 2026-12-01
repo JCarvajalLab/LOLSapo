@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-01T03:01:11Z",
+  "actualizado": "2026-12-01T03:06:14Z",
   "amigos": [
     {
       "actividad": {
@@ -48155,26 +48155,26 @@
             "amigo_principal": "johnadis-las",
             "amigos": [
               {
-                "partidas": 32,
+                "partidas": 31,
                 "slug": "johnadis-las"
               }
             ],
             "campeon": "Viktor",
             "campeon_id": 112,
-            "cs": 7401,
+            "cs": 7091,
             "cs_minuto": 7.3,
-            "cs_promedio": 231.3,
-            "danio_promedio": 38775,
+            "cs_promedio": 228.7,
+            "danio_promedio": 38168,
             "derrotas": 14,
-            "kda": 2.61,
-            "partidas": 32,
+            "kda": 2.53,
+            "partidas": 31,
             "promedio_kda": {
-              "asesinatos": 8.0,
-              "asistencias": 7.9,
-              "muertes": 6.1
+              "asesinatos": 7.8,
+              "asistencias": 7.8,
+              "muertes": 6.2
             },
-            "victorias": 18,
-            "winrate": 56.2
+            "victorias": 17,
+            "winrate": 54.8
           },
           {
             "amigo_principal": "iskrat-las",
@@ -48209,7 +48209,7 @@
             "amigo_principal": "iskrat-las",
             "amigos": [
               {
-                "partidas": 24,
+                "partidas": 23,
                 "slug": "iskrat-las"
               },
               {
@@ -48223,20 +48223,20 @@
             ],
             "campeon": "Gragas",
             "campeon_id": 79,
-            "cs": 4662,
+            "cs": 4417,
             "cs_minuto": 5.7,
-            "cs_promedio": 172.7,
-            "danio_promedio": 21993,
+            "cs_promedio": 169.9,
+            "danio_promedio": 21308,
             "derrotas": 12,
-            "kda": 2.38,
-            "partidas": 27,
+            "kda": 2.36,
+            "partidas": 26,
             "promedio_kda": {
-              "asesinatos": 4.8,
-              "asistencias": 7.7,
-              "muertes": 5.3
+              "asesinatos": 4.3,
+              "asistencias": 7.8,
+              "muertes": 5.1
             },
-            "victorias": 15,
-            "winrate": 55.6
+            "victorias": 14,
+            "winrate": 53.8
           },
           {
             "amigo_principal": "johnadis-las",
@@ -49694,35 +49694,6 @@
             "winrate": 0.0
           },
           {
-            "amigo_principal": "nic-las",
-            "amigos": [
-              {
-                "partidas": 1,
-                "slug": "nic-las"
-              },
-              {
-                "partidas": 1,
-                "slug": "big-gato-las"
-              }
-            ],
-            "campeon": "MonkeyKing",
-            "campeon_id": 62,
-            "cs": 451,
-            "cs_minuto": 7.4,
-            "cs_promedio": 225.5,
-            "danio_promedio": 14196,
-            "derrotas": 0,
-            "kda": 3.67,
-            "partidas": 2,
-            "promedio_kda": {
-              "asesinatos": 7.0,
-              "asistencias": 4.0,
-              "muertes": 3.0
-            },
-            "victorias": 2,
-            "winrate": 100.0
-          },
-          {
             "amigo_principal": "iskrat-las",
             "amigos": [
               {
@@ -50741,6 +50712,31 @@
             "winrate": 100.0
           },
           {
+            "amigo_principal": "big-gato-las",
+            "amigos": [
+              {
+                "partidas": 1,
+                "slug": "big-gato-las"
+              }
+            ],
+            "campeon": "MonkeyKing",
+            "campeon_id": 62,
+            "cs": 124,
+            "cs_minuto": 7.0,
+            "cs_promedio": 124.0,
+            "danio_promedio": 8719,
+            "derrotas": 0,
+            "kda": 8.0,
+            "partidas": 1,
+            "promedio_kda": {
+              "asesinatos": 4.0,
+              "asistencias": 4.0,
+              "muertes": 1.0
+            },
+            "victorias": 1,
+            "winrate": 100.0
+          },
+          {
             "amigo_principal": "nic-las",
             "amigos": [
               {
@@ -51394,31 +51390,6 @@
               "winrate": 64.7
             },
             {
-              "amigo_principal": "johnadis-las",
-              "amigos": [
-                {
-                  "partidas": 10,
-                  "slug": "johnadis-las"
-                }
-              ],
-              "campeon": "Viktor",
-              "campeon_id": 112,
-              "cs": 2483,
-              "cs_minuto": 7.5,
-              "cs_promedio": 248.3,
-              "danio_promedio": 40565,
-              "derrotas": 4,
-              "kda": 2.36,
-              "partidas": 10,
-              "promedio_kda": {
-                "asesinatos": 8.0,
-                "asistencias": 8.5,
-                "muertes": 7.0
-              },
-              "victorias": 6,
-              "winrate": 60.0
-            },
-            {
               "amigo_principal": "iskrat-las",
               "amigos": [
                 {
@@ -51454,6 +51425,31 @@
               },
               "victorias": 4,
               "winrate": 40.0
+            },
+            {
+              "amigo_principal": "johnadis-las",
+              "amigos": [
+                {
+                  "partidas": 9,
+                  "slug": "johnadis-las"
+                }
+              ],
+              "campeon": "Viktor",
+              "campeon_id": 112,
+              "cs": 2173,
+              "cs_minuto": 7.5,
+              "cs_promedio": 241.4,
+              "danio_promedio": 38672,
+              "derrotas": 4,
+              "kda": 2.12,
+              "partidas": 9,
+              "promedio_kda": {
+                "asesinatos": 7.3,
+                "asistencias": 8.0,
+                "muertes": 7.2
+              },
+              "victorias": 5,
+              "winrate": 55.6
             },
             {
               "amigo_principal": "iskrat-las",
@@ -52381,35 +52377,6 @@
               "winrate": 33.3
             },
             {
-              "amigo_principal": "nic-las",
-              "amigos": [
-                {
-                  "partidas": 1,
-                  "slug": "nic-las"
-                },
-                {
-                  "partidas": 1,
-                  "slug": "big-gato-las"
-                }
-              ],
-              "campeon": "MonkeyKing",
-              "campeon_id": 62,
-              "cs": 451,
-              "cs_minuto": 7.4,
-              "cs_promedio": 225.5,
-              "danio_promedio": 14196,
-              "derrotas": 0,
-              "kda": 3.67,
-              "partidas": 2,
-              "promedio_kda": {
-                "asesinatos": 7.0,
-                "asistencias": 4.0,
-                "muertes": 3.0
-              },
-              "victorias": 2,
-              "winrate": 100.0
-            },
-            {
               "amigo_principal": "johnadis-las",
               "amigos": [
                 {
@@ -52559,6 +52526,31 @@
                 "asesinatos": 12.0,
                 "asistencias": 19.0,
                 "muertes": 9.0
+              },
+              "victorias": 1,
+              "winrate": 100.0
+            },
+            {
+              "amigo_principal": "big-gato-las",
+              "amigos": [
+                {
+                  "partidas": 1,
+                  "slug": "big-gato-las"
+                }
+              ],
+              "campeon": "MonkeyKing",
+              "campeon_id": 62,
+              "cs": 124,
+              "cs_minuto": 7.0,
+              "cs_promedio": 124.0,
+              "danio_promedio": 8719,
+              "derrotas": 0,
+              "kda": 8.0,
+              "partidas": 1,
+              "promedio_kda": {
+                "asesinatos": 4.0,
+                "asistencias": 4.0,
+                "muertes": 1.0
               },
               "victorias": 1,
               "winrate": 100.0
@@ -53491,7 +53483,7 @@
               "amigo_principal": "iskrat-las",
               "amigos": [
                 {
-                  "partidas": 22,
+                  "partidas": 21,
                   "slug": "iskrat-las"
                 },
                 {
@@ -53501,20 +53493,20 @@
               ],
               "campeon": "Gragas",
               "campeon_id": 79,
-              "cs": 4161,
+              "cs": 3916,
               "cs_minuto": 5.8,
-              "cs_promedio": 173.4,
-              "danio_promedio": 21408,
+              "cs_promedio": 170.3,
+              "danio_promedio": 20607,
               "derrotas": 11,
-              "kda": 2.36,
-              "partidas": 24,
+              "kda": 2.33,
+              "partidas": 23,
               "promedio_kda": {
-                "asesinatos": 4.8,
-                "asistencias": 7.0,
-                "muertes": 5.0
+                "asesinatos": 4.3,
+                "asistencias": 7.1,
+                "muertes": 4.9
               },
-              "victorias": 13,
-              "winrate": 54.2
+              "victorias": 12,
+              "winrate": 52.2
             },
             {
               "amigo_principal": "iskrat-las",
@@ -55263,49 +55255,49 @@
         "resumen_lineas": {
           "BOTTOM": {
             "derrotas": 48,
-            "partidas": 99,
+            "partidas": 98,
             "porcentaje": 20.9,
             "posicion": "BOTTOM",
-            "victorias": 51,
-            "winrate": 51.5
+            "victorias": 50,
+            "winrate": 51.0
           },
           "JUNGLE": {
             "derrotas": 47,
-            "partidas": 91,
-            "porcentaje": 19.2,
+            "partidas": 90,
+            "porcentaje": 19.1,
             "posicion": "JUNGLE",
-            "victorias": 44,
-            "winrate": 48.4
+            "victorias": 43,
+            "winrate": 47.8
           },
           "MIDDLE": {
             "derrotas": 55,
             "partidas": 110,
-            "porcentaje": 23.3,
+            "porcentaje": 23.4,
             "posicion": "MIDDLE",
             "victorias": 55,
             "winrate": 50.0
           },
           "TOP": {
             "derrotas": 48,
-            "partidas": 103,
-            "porcentaje": 21.8,
+            "partidas": 102,
+            "porcentaje": 21.7,
             "posicion": "TOP",
-            "victorias": 55,
-            "winrate": 53.4
+            "victorias": 54,
+            "winrate": 52.9
           },
           "UTILITY": {
             "derrotas": 33,
             "partidas": 70,
-            "porcentaje": 14.8,
+            "porcentaje": 14.9,
             "posicion": "UTILITY",
             "victorias": 37,
             "winrate": 52.9
           }
         },
         "total_derrotas": 231,
-        "total_partidas": 473,
-        "total_victorias": 242,
-        "winrate": 51.2
+        "total_partidas": 470,
+        "total_victorias": 239,
+        "winrate": 50.9
       },
       "todo": {
         "campeones": [
@@ -88332,26 +88324,26 @@
               "amigo_principal": "iskrat-las",
               "amigos": [
                 {
-                  "partidas": 24,
+                  "partidas": 23,
                   "slug": "iskrat-las"
                 }
               ],
               "campeon": "Gragas",
               "campeon_id": 79,
-              "cs": 4151,
+              "cs": 3906,
               "cs_minuto": 5.6,
-              "cs_promedio": 173.0,
-              "danio_promedio": 22625,
+              "cs_promedio": 169.8,
+              "danio_promedio": 21877,
               "derrotas": 10,
-              "kda": 2.36,
-              "partidas": 24,
+              "kda": 2.34,
+              "partidas": 23,
               "promedio_kda": {
-                "asesinatos": 4.8,
-                "asistencias": 8.0,
-                "muertes": 5.4
+                "asesinatos": 4.2,
+                "asistencias": 8.1,
+                "muertes": 5.3
               },
-              "victorias": 14,
-              "winrate": 58.3
+              "victorias": 13,
+              "winrate": 56.5
             },
             {
               "amigo_principal": "iskrat-las",
@@ -89491,26 +89483,26 @@
                 "amigo_principal": "iskrat-las",
                 "amigos": [
                   {
-                    "partidas": 22,
+                    "partidas": 21,
                     "slug": "iskrat-las"
                   }
                 ],
                 "campeon": "Gragas",
                 "campeon_id": 79,
-                "cs": 3826,
+                "cs": 3581,
                 "cs_minuto": 5.8,
-                "cs_promedio": 173.9,
-                "danio_promedio": 21838,
+                "cs_promedio": 170.5,
+                "danio_promedio": 20982,
                 "derrotas": 9,
-                "kda": 2.35,
-                "partidas": 22,
+                "kda": 2.33,
+                "partidas": 21,
                 "promedio_kda": {
-                  "asesinatos": 4.8,
+                  "asesinatos": 4.2,
                   "asistencias": 7.3,
-                  "muertes": 5.1
+                  "muertes": 5.0
                 },
-                "victorias": 13,
-                "winrate": 59.1
+                "victorias": 12,
+                "winrate": 57.1
               },
               {
                 "amigo_principal": "iskrat-las",
@@ -89945,7 +89937,7 @@
             "BOTTOM": {
               "derrotas": 22,
               "partidas": 46,
-              "porcentaje": 37.1,
+              "porcentaje": 37.4,
               "posicion": "BOTTOM",
               "victorias": 24,
               "winrate": 52.2
@@ -89961,18 +89953,18 @@
             "MIDDLE": {
               "derrotas": 7,
               "partidas": 12,
-              "porcentaje": 9.7,
+              "porcentaje": 9.8,
               "posicion": "MIDDLE",
               "victorias": 5,
               "winrate": 41.7
             },
             "TOP": {
               "derrotas": 22,
-              "partidas": 47,
-              "porcentaje": 37.9,
+              "partidas": 46,
+              "porcentaje": 37.4,
               "posicion": "TOP",
-              "victorias": 25,
-              "winrate": 53.2
+              "victorias": 24,
+              "winrate": 52.2
             },
             "UTILITY": {
               "derrotas": 4,
@@ -89984,9 +89976,9 @@
             }
           },
           "total_derrotas": 61,
-          "total_partidas": 124,
-          "total_victorias": 63,
-          "winrate": 50.8
+          "total_partidas": 123,
+          "total_victorias": 62,
+          "winrate": 50.4
         },
         "todo": {
           "campeones": [
@@ -97432,26 +97424,26 @@
               "amigo_principal": "johnadis-las",
               "amigos": [
                 {
-                  "partidas": 32,
+                  "partidas": 31,
                   "slug": "johnadis-las"
                 }
               ],
               "campeon": "Viktor",
               "campeon_id": 112,
-              "cs": 7401,
+              "cs": 7091,
               "cs_minuto": 7.3,
-              "cs_promedio": 231.3,
-              "danio_promedio": 38775,
+              "cs_promedio": 228.7,
+              "danio_promedio": 38168,
               "derrotas": 14,
-              "kda": 2.61,
-              "partidas": 32,
+              "kda": 2.53,
+              "partidas": 31,
               "promedio_kda": {
-                "asesinatos": 8.0,
-                "asistencias": 7.9,
-                "muertes": 6.1
+                "asesinatos": 7.8,
+                "asistencias": 7.8,
+                "muertes": 6.2
               },
-              "victorias": 18,
-              "winrate": 56.2
+              "victorias": 17,
+              "winrate": 54.8
             },
             {
               "amigo_principal": "johnadis-las",
@@ -98160,26 +98152,26 @@
                 "amigo_principal": "johnadis-las",
                 "amigos": [
                   {
-                    "partidas": 10,
+                    "partidas": 9,
                     "slug": "johnadis-las"
                   }
                 ],
                 "campeon": "Viktor",
                 "campeon_id": 112,
-                "cs": 2483,
+                "cs": 2173,
                 "cs_minuto": 7.5,
-                "cs_promedio": 248.3,
-                "danio_promedio": 40565,
+                "cs_promedio": 241.4,
+                "danio_promedio": 38672,
                 "derrotas": 4,
-                "kda": 2.36,
-                "partidas": 10,
+                "kda": 2.12,
+                "partidas": 9,
                 "promedio_kda": {
-                  "asesinatos": 8.0,
-                  "asistencias": 8.5,
-                  "muertes": 7.0
+                  "asesinatos": 7.3,
+                  "asistencias": 8.0,
+                  "muertes": 7.2
                 },
-                "victorias": 6,
-                "winrate": 60.0
+                "victorias": 5,
+                "winrate": 55.6
               },
               {
                 "amigo_principal": "johnadis-las",
@@ -98944,16 +98936,16 @@
           "resumen_lineas": {
             "BOTTOM": {
               "derrotas": 10,
-              "partidas": 20,
-              "porcentaje": 16.3,
+              "partidas": 19,
+              "porcentaje": 15.6,
               "posicion": "BOTTOM",
-              "victorias": 10,
-              "winrate": 50.0
+              "victorias": 9,
+              "winrate": 47.4
             },
             "JUNGLE": {
               "derrotas": 4,
               "partidas": 9,
-              "porcentaje": 7.3,
+              "porcentaje": 7.4,
               "posicion": "JUNGLE",
               "victorias": 5,
               "winrate": 55.6
@@ -98961,7 +98953,7 @@
             "MIDDLE": {
               "derrotas": 33,
               "partidas": 73,
-              "porcentaje": 59.3,
+              "porcentaje": 59.8,
               "posicion": "MIDDLE",
               "victorias": 40,
               "winrate": 54.8
@@ -98969,7 +98961,7 @@
             "TOP": {
               "derrotas": 5,
               "partidas": 8,
-              "porcentaje": 6.5,
+              "porcentaje": 6.6,
               "posicion": "TOP",
               "victorias": 3,
               "winrate": 37.5
@@ -98977,16 +98969,16 @@
             "UTILITY": {
               "derrotas": 8,
               "partidas": 13,
-              "porcentaje": 10.6,
+              "porcentaje": 10.7,
               "posicion": "UTILITY",
               "victorias": 5,
               "winrate": 38.5
             }
           },
           "total_derrotas": 60,
-          "total_partidas": 123,
-          "total_victorias": 63,
-          "winrate": 51.2
+          "total_partidas": 122,
+          "total_victorias": 62,
+          "winrate": 50.8
         },
         "todo": {
           "campeones": [
@@ -107936,31 +107928,6 @@
                   "slug": "nic-las"
                 }
               ],
-              "campeon": "MonkeyKing",
-              "campeon_id": 62,
-              "cs": 327,
-              "cs_minuto": 7.6,
-              "cs_promedio": 327.0,
-              "danio_promedio": 19673,
-              "derrotas": 0,
-              "kda": 2.8,
-              "partidas": 1,
-              "promedio_kda": {
-                "asesinatos": 10.0,
-                "asistencias": 4.0,
-                "muertes": 5.0
-              },
-              "victorias": 1,
-              "winrate": 100.0
-            },
-            {
-              "amigo_principal": "nic-las",
-              "amigos": [
-                {
-                  "partidas": 1,
-                  "slug": "nic-las"
-                }
-              ],
               "campeon": "Morgana",
               "campeon_id": 25,
               "cs": 64,
@@ -109116,31 +109083,6 @@
                     "slug": "nic-las"
                   }
                 ],
-                "campeon": "MonkeyKing",
-                "campeon_id": 62,
-                "cs": 327,
-                "cs_minuto": 7.6,
-                "cs_promedio": 327.0,
-                "danio_promedio": 19673,
-                "derrotas": 0,
-                "kda": 2.8,
-                "partidas": 1,
-                "promedio_kda": {
-                  "asesinatos": 10.0,
-                  "asistencias": 4.0,
-                  "muertes": 5.0
-                },
-                "victorias": 1,
-                "winrate": 100.0
-              },
-              {
-                "amigo_principal": "nic-las",
-                "amigos": [
-                  {
-                    "partidas": 1,
-                    "slug": "nic-las"
-                  }
-                ],
                 "campeon": "Zac",
                 "campeon_id": 154,
                 "cs": 150,
@@ -110070,18 +110012,18 @@
             "BOTTOM": {
               "derrotas": 5,
               "partidas": 14,
-              "porcentaje": 13.3,
+              "porcentaje": 13.5,
               "posicion": "BOTTOM",
               "victorias": 9,
               "winrate": 64.3
             },
             "JUNGLE": {
               "derrotas": 26,
-              "partidas": 48,
-              "porcentaje": 45.7,
+              "partidas": 47,
+              "porcentaje": 45.2,
               "posicion": "JUNGLE",
-              "victorias": 22,
-              "winrate": 45.8
+              "victorias": 21,
+              "winrate": 44.7
             },
             "MIDDLE": {
               "derrotas": 4,
@@ -110094,7 +110036,7 @@
             "TOP": {
               "derrotas": 8,
               "partidas": 13,
-              "porcentaje": 12.4,
+              "porcentaje": 12.5,
               "posicion": "TOP",
               "victorias": 5,
               "winrate": 38.5
@@ -110102,16 +110044,16 @@
             "UTILITY": {
               "derrotas": 10,
               "partidas": 23,
-              "porcentaje": 21.9,
+              "porcentaje": 22.1,
               "posicion": "UTILITY",
               "victorias": 13,
               "winrate": 56.5
             }
           },
           "total_derrotas": 53,
-          "total_partidas": 105,
-          "total_victorias": 52,
-          "winrate": 49.5
+          "total_partidas": 104,
+          "total_victorias": 51,
+          "winrate": 49.0
         },
         "todo": {
           "campeones": [
@@ -126493,16 +126435,16 @@
         {
           "amigo": "johnadis-las",
           "derrotas": 60,
-          "partidas": 123,
-          "victorias": 63,
-          "winrate": 51.2
+          "partidas": 122,
+          "victorias": 62,
+          "winrate": 50.8
         },
         {
           "amigo": "nic-las",
           "derrotas": 53,
-          "partidas": 105,
-          "victorias": 52,
-          "winrate": 49.5
+          "partidas": 104,
+          "victorias": 51,
+          "winrate": 49.0
         },
         {
           "amigo": "big-gato-las",
@@ -126523,16 +126465,16 @@
         {
           "amigo": "iskrat-las",
           "derrotas": 60,
-          "partidas": 123,
-          "victorias": 63,
-          "winrate": 51.2
+          "partidas": 122,
+          "victorias": 62,
+          "winrate": 50.8
         },
         {
           "amigo": "nic-las",
           "derrotas": 52,
-          "partidas": 104,
-          "victorias": 52,
-          "winrate": 50.0
+          "partidas": 103,
+          "victorias": 51,
+          "winrate": 49.5
         },
         {
           "amigo": "big-gato-las",
@@ -126553,16 +126495,16 @@
         {
           "amigo": "iskrat-las",
           "derrotas": 53,
-          "partidas": 105,
-          "victorias": 52,
-          "winrate": 49.5
+          "partidas": 104,
+          "victorias": 51,
+          "winrate": 49.0
         },
         {
           "amigo": "johnadis-las",
           "derrotas": 52,
-          "partidas": 104,
-          "victorias": 52,
-          "winrate": 50.0
+          "partidas": 103,
+          "victorias": 51,
+          "winrate": 49.5
         },
         {
           "amigo": "big-gato-las",
