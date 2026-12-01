@@ -4,6 +4,8 @@ import { createPortal } from "react-dom";
 const ENFOCABLES =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+let dialogosAbiertos = 0;
+
 /**
  * Ventana modal accesible, sin librerías. Se monta solo mientras está abierta.
  * - role="dialog", aria-modal y título enlazado con `idTitulo`.
@@ -19,8 +21,14 @@ export function Dialogo({ idTitulo, titulo, onCerrar, children, anchoMax = "max-
   useEffect(() => {
     ref.current?.focus();
     const raiz = document.documentElement;
+    dialogosAbiertos += 1;
     raiz.classList.add("overflow-hidden");
-    return () => raiz.classList.remove("overflow-hidden");
+    return () => {
+      dialogosAbiertos = Math.max(0, dialogosAbiertos - 1);
+      if (dialogosAbiertos === 0) {
+        raiz.classList.remove("overflow-hidden");
+      }
+    };
   }, []);
 
   function alTeclear(e) {
