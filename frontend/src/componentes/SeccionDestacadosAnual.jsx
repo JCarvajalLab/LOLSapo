@@ -109,7 +109,7 @@ function CuerpoPremioAnual({ bloque, dato, porSlug, ddragon }) {
         <CabeceraAmigoAnual amigo={amigo} nombre={nombre} ddragon={ddragon} />
         <div>
           <p className="flex items-baseline gap-2">
-            <span className="marcador cifras text-3xl leading-none text-sapo">
+            <span className="marcador cifras text-3xl leading-none text-derrota">
               {fmtDecimal(dato.kp_promedio, 1)}%
             </span>
             <span className="text-xs text-texto-suave">en peleas (KP)</span>
@@ -128,7 +128,7 @@ function CuerpoPremioAnual({ bloque, dato, porSlug, ddragon }) {
       <CabeceraAmigoAnual amigo={amigo} nombre={nombre} ddragon={ddragon} />
       <div>
         <p className="flex items-baseline gap-2">
-          <span className="marcador cifras text-3xl leading-none text-sapo">
+          <span className="marcador cifras text-3xl leading-none text-derrota">
             {fmtEntero.format(dato.danio_por_kill)}
           </span>
           <span className="text-xs text-texto-suave">daño por kill</span>
@@ -183,7 +183,7 @@ function TarjetaPremioAnual({
   const clicable = ranking.length > 0;
   const etiquetaAccion =
     bloque.tipo === "campeon_maldito" ? `Top ${ranking.length} ›` : "Ranking ›";
-  const filo = bloque.tipo === "campeon_maldito" ? "filo-derrota" : "";
+  const filo = "filo-derrota";
 
   return (
     <article

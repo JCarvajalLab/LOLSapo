@@ -504,7 +504,7 @@ export function ModalPremioAnual({ tipo, anio, lista = [], porSlug, ddragon, onC
               {nombre} · Top {detalleActivo.campeones_ks?.length ?? 0} campeones KS ({anio})
             </h2>
             <p className="cifras mt-0.5 text-xs text-texto-suave">
-              <span className="font-semibold text-sapo">
+              <span className="font-semibold text-derrota">
                 {fmtEntero.format(detalleActivo.danio_por_kill)} daño/kill
               </span>{" "}
               · {fmtEntero.format(detalleActivo.asesinatos)} kills · {detalleActivo.partidas}{" "}
