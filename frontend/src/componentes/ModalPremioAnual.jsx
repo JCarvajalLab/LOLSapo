@@ -161,12 +161,20 @@ function FilaCampeonKs({ c, puesto, primero, ultimo, maxDanioPorKill, ddragon })
     <li
       data-primero={primero ? "" : undefined}
       className={`flex gap-2 rounded-md border p-2.5 sm:gap-3 ${
-        primero ? "border-sapo/60 bg-sapo-fondo" : "border-borde bg-fondo"
+        primero
+          ? "border-sapo/60 bg-sapo-fondo"
+          : ultimo
+            ? "border-victoria/35 bg-victoria-fondo/25"
+            : "border-borde bg-fondo"
       }`}
     >
       <span
         className={`marcador min-w-8 shrink-0 leading-none ${
-          primero ? "text-3xl text-sapo" : "pt-0.5 text-xl text-texto-suave"
+          primero
+            ? "text-3xl text-sapo"
+            : ultimo
+              ? "pt-0.5 text-xl text-victoria"
+              : "pt-0.5 text-xl text-texto-suave"
         }`}
       >
         #{puesto}
@@ -235,7 +243,14 @@ function VistaCampeonesKs({ jugadorItem, porSlug, ddragon }) {
         ))}
         {menosKs && (
           <>
-            <li aria-hidden="true" className="my-1 border-t border-dashed border-borde/80" />
+            <li aria-hidden="true" className="flex items-center gap-2 px-2.5 py-0.5 sm:gap-3">
+              <span className="flex min-w-8 shrink-0 flex-col items-center gap-1 py-0.5">
+                <span className="size-1 rounded-full bg-texto-suave/40" />
+                <span className="size-1 rounded-full bg-texto-suave/65" />
+                <span className="size-1 rounded-full bg-victoria/70" />
+              </span>
+              <span className="h-px flex-1 bg-gradient-to-r from-borde/90 via-victoria/30 to-transparent" />
+            </li>
             <FilaCampeonKs
               key={`ks-ultimo-${menosKs.campeon_id}`}
               c={menosKs}
