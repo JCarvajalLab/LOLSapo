@@ -33,7 +33,15 @@ function Kda({ a, m, asi }) {
  * (el texto «Victoria»/«Derrota» de abajo lo dice sin depender del color); sin dato no se muestra.
  * `compacta` achica la imagen y el texto para las filas del top 5.
  */
-export function PartidaDestacada({ t, ddragon, ahora, mejor, compacta = false, onAbrirDetalle = null }) {
+export function PartidaDestacada({
+  t,
+  ddragon,
+  ahora,
+  mejor,
+  compacta = false,
+  onAbrirDetalle = null,
+  enFilaClicable = false,
+}) {
   const refBoton = useRef(null);
   const campeon = nombreCampeon(ddragon, t.campeon_id, t.campeon);
   const danio = formatearDanio(t.danio);
@@ -58,11 +66,27 @@ export function PartidaDestacada({ t, ddragon, ahora, mejor, compacta = false, o
             <ImagenDD src={urlCampeon(ddragon, t.campeon_id, t.campeon)} alt={campeon} tamaño={compacta ? 36 : 44} />
           </button>
         ) : (
-          <ImagenDD src={urlCampeon(ddragon, t.campeon_id, t.campeon)} alt={campeon} tamaño={compacta ? 36 : 44} />
+          <span
+            className={
+              enFilaClicable
+                ? "shrink-0 rounded-md p-0.5 transition-transform group-hover/fila:scale-105 group-hover/fila:ring-2 group-hover/fila:ring-sapo/80 motion-reduce:group-hover/fila:scale-100"
+                : "shrink-0"
+            }
+          >
+            <ImagenDD src={urlCampeon(ddragon, t.campeon_id, t.campeon)} alt={campeon} tamaño={compacta ? 36 : 44} />
+          </span>
         )}
         <div className="min-w-0">
           <p className={`marcador leading-tight ${compacta ? "text-lg" : "text-xl"}`}>
-            <span className={puedeAbrir ? "transition-colors group-hover/champ:text-sapo" : undefined}>
+            <span
+              className={
+                puedeAbrir
+                  ? "transition-colors group-hover/champ:text-sapo"
+                  : enFilaClicable
+                    ? "transition-colors group-hover/fila:text-sapo"
+                    : undefined
+              }
+            >
               {campeon}
             </span>{" "}
             <span className="text-texto-suave">·</span> <Kda a={t.asesinatos} m={t.muertes} asi={t.asistencias} />
