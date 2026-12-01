@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { urlIconoPerfil } from "../logica/ddragon.js";
+import { nombreCampeon, urlIconoPerfil } from "../logica/ddragon.js";
 import { esTopDePartida, plural } from "../logica/destacados.js";
 import { anchoPartidas, esWinratePositivo, formatearTasa } from "../logica/sinergia.js";
 import { Barra } from "./Barra.jsx";
@@ -82,47 +82,44 @@ export function ModalTopDestacado({
         </div>
       )}
       <ol className="cascada space-y-2">
-        {lista.map((entrada, i) => (
-          <FilaTop
-            key={global ? `${i}-${entrada.partida_id ?? ""}` : entrada.amigos[0]}
-            posicion={i + 1}
-            amigo={porSlug.get(entrada.amigos[0])}
-            slug={entrada.amigos[0]}
-            ddragon={ddragon}
-          >
-            {esTopDePartida(clave) ? (
-              <PartidaDestacada
-                t={entrada}
-                ddragon={ddragon}
-                ahora={ahora}
-                mejor={esMejor(clave)}
-                compacta
-                onAbrirDetalle={onAbrirDetalle}
-              />
-            ) : (
-              <Record t={entrada} porPartidas={clave === "mas_partidas"} maximo={maximo} />
-            )}
-          </FilaTop>
-        ))}
+        {lista.map((entrada, i) => {
+          const esPartida = esTopDePartida(clave);
+          const campeon = esPartida ? nombreCampeon(ddragon, entrada.campeon_id, entrada.campeon) : null;
+          const clicable = Boolean(esPartida && onAbrirDetalle && entrada.partida_id);
+          return (
+            <FilaTop
+              key={global ? `${i}-${entrada.partida_id ?? ""}` : entrada.amigos[0]}
+              posicion={i + 1}
+              amigo={porSlug.get(entrada.amigos[0])}
+              slug={entrada.amigos[0]}
+              ddragon={ddragon}
+              onClic={clicable ? (el) => onAbrirDetalle(entrada, el) : null}
+              etiquetaClic={clicable ? `Ver detalles de la partida con ${campeon}` : undefined}
+            >
+              {esPartida ? (
+                <PartidaDestacada t={entrada} ddragon={ddragon} ahora={ahora} mejor={esMejor(clave)} compacta />
+              ) : (
+                <Record t={entrada} porPartidas={clave === "mas_partidas"} maximo={maximo} />
+              )}
+            </FilaTop>
+          );
+        })}
       </ol>
     </Dialogo>
   );
 }
 
 /** Una fila numerada: «#1», ícono y nombre del amigo y debajo su partida o su récord. */
-function FilaTop({ posicion, amigo, slug, ddragon, children }) {
+function FilaTop({ posicion, amigo, slug, ddragon, onClic = null, etiquetaClic, children }) {
   const primero = posicion === 1;
   const riotId = amigo?.riot_id ?? slug;
   const nombre = amigo?.nombre || riotId;
-  return (
-    <li
-      data-primero={primero ? "" : undefined}
-      className={`flex gap-2 rounded-md border p-2 sm:gap-3 ${
-        primero ? "border-sapo/60 bg-sapo-fondo" : "border-borde bg-fondo"
-      }`}
-    >
+  const baseEstilo = "flex w-full items-center gap-2 rounded-md p-2 sm:gap-3";
+
+  const contenido = (
+    <>
       <span
-        className={`marcador w-8 shrink-0 leading-none ${primero ? "text-3xl text-sapo" : "pt-1 text-xl text-texto-suave"}`}
+        className={`marcador w-8 shrink-0 self-start leading-none ${primero ? "text-3xl text-sapo" : "pt-1 text-xl text-texto-suave"}`}
       >
         #{posicion}
       </span>
@@ -135,10 +132,47 @@ function FilaTop({ posicion, amigo, slug, ddragon, children }) {
             tamaño={24}
             redonda
           />
-          <span className="min-w-0 font-semibold break-words">{nombre}</span>
+          <span className="min-w-0 font-semibold break-words transition-colors group-hover/fila:text-sapo">
+            {nombre}
+          </span>
         </p>
         {children}
       </div>
+      {onClic && (
+        <span
+          aria-hidden="true"
+          className="flex size-7 shrink-0 items-center justify-center rounded-full border border-borde/80 bg-superficie-alta/60 text-sm font-semibold text-texto-suave transition-all group-hover/fila:translate-x-0.5 group-hover/fila:border-sapo/70 group-hover/fila:bg-sapo/15 group-hover/fila:text-sapo"
+        >
+          ›
+        </span>
+      )}
+    </>
+  );
+
+  return (
+    <li
+      data-primero={primero ? "" : undefined}
+      className={`rounded-md border transition-all duration-150 ${
+        primero ? "border-sapo/60 bg-sapo-fondo" : "border-borde bg-fondo"
+      } ${
+        onClic
+          ? "hover:-translate-y-0.5 hover:border-sapo/80 hover:bg-superficie-alta/70 hover:shadow-[0_6px_18px_-8px_rgba(245,184,61,0.35)] active:translate-y-0 motion-reduce:hover:translate-y-0"
+          : ""
+      }`}
+    >
+      {onClic ? (
+        <button
+          type="button"
+          onClick={(e) => onClic(e.currentTarget)}
+          aria-label={etiquetaClic}
+          title="Ver detalles completos de la partida"
+          className={`group/fila ${baseEstilo} cursor-pointer text-left focus-visible:ring-2 focus-visible:ring-sapo focus-visible:outline-none`}
+        >
+          {contenido}
+        </button>
+      ) : (
+        <div className={baseEstilo}>{contenido}</div>
+      )}
     </li>
   );
 }

@@ -109,7 +109,7 @@ export function PartidaDestacada({ t, ddragon, ahora, mejor, compacta = false, o
     <div
       onClick={activar}
       title="Ver detalles completos de la partida"
-      className={`group/champ relative z-10 -m-1.5 flex cursor-pointer items-center justify-between rounded-lg border border-transparent p-1.5 transition-all duration-150 hover:border-sapo/70 hover:bg-superficie-alta/70 hover:shadow-[0_6px_18px_-8px_rgba(245,184,61,0.35)] active:scale-[0.99] motion-reduce:transition-none ${
+      className={`group/champ relative z-10 -mx-1.5 -mb-1.5 flex cursor-pointer items-center justify-between rounded-md px-1.5 py-1.5 transition-colors duration-150 hover:bg-superficie-alta/70 active:scale-[0.99] motion-reduce:transition-none ${
         compacta ? "" : "mt-auto"
       }`}
     >

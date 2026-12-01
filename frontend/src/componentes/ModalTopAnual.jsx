@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { urlIconoPerfil } from "../logica/ddragon.js";
+import { nombreCampeon, urlIconoPerfil } from "../logica/ddragon.js";
 import { Dialogo } from "./Dialogo.jsx";
 import { ImagenDD } from "./ImagenDD.jsx";
 import { PartidaDestacada } from "./PartidaDestacada.jsx";
@@ -120,16 +120,14 @@ export function ModalTopAnual({
             const amigo = porSlug.get(slug);
             const riotId = amigo?.riot_id ?? slug;
             const nombre = amigo?.nombre || riotId;
-            return (
-              <li
-                key={`${slug}-${entrada.partida_id ?? i}`}
-                data-primero={primero ? "" : undefined}
-                className={`flex gap-2 rounded-md border p-2 sm:gap-3 ${
-                  primero ? "border-sapo/60 bg-sapo-fondo" : "border-borde bg-fondo"
-                }`}
-              >
+            const campeon = nombreCampeon(ddragon, entrada.campeon_id, entrada.campeon);
+            const clicable = Boolean(onAbrirDetalle && entrada.partida_id);
+            const baseEstilo = "flex w-full items-center gap-2 rounded-md p-2 sm:gap-3";
+
+            const contenido = (
+              <>
                 <span
-                  className={`marcador w-8 shrink-0 leading-none ${
+                  className={`marcador w-8 shrink-0 self-start leading-none ${
                     primero ? "text-3xl text-sapo" : "pt-1 text-xl text-texto-suave"
                   }`}
                 >
@@ -144,17 +142,48 @@ export function ModalTopAnual({
                       tamaño={24}
                       redonda
                     />
-                    <span className="min-w-0 font-semibold break-words">{nombre}</span>
+                    <span className="min-w-0 font-semibold break-words transition-colors group-hover/fila:text-sapo">
+                      {nombre}
+                    </span>
                   </p>
-                  <PartidaDestacada
-                    t={entrada}
-                    ddragon={ddragon}
-                    ahora={ahora}
-                    mejor={mejor}
-                    compacta
-                    onAbrirDetalle={onAbrirDetalle}
-                  />
+                  <PartidaDestacada t={entrada} ddragon={ddragon} ahora={ahora} mejor={mejor} compacta />
                 </div>
+                {clicable && (
+                  <span
+                    aria-hidden="true"
+                    className="flex size-7 shrink-0 items-center justify-center rounded-full border border-borde/80 bg-superficie-alta/60 text-sm font-semibold text-texto-suave transition-all group-hover/fila:translate-x-0.5 group-hover/fila:border-sapo/70 group-hover/fila:bg-sapo/15 group-hover/fila:text-sapo"
+                  >
+                    ›
+                  </span>
+                )}
+              </>
+            );
+
+            return (
+              <li
+                key={`${slug}-${entrada.partida_id ?? i}`}
+                data-primero={primero ? "" : undefined}
+                className={`rounded-md border transition-all duration-150 ${
+                  primero ? "border-sapo/60 bg-sapo-fondo" : "border-borde bg-fondo"
+                } ${
+                  clicable
+                    ? "hover:-translate-y-0.5 hover:border-sapo/80 hover:bg-superficie-alta/70 hover:shadow-[0_6px_18px_-8px_rgba(245,184,61,0.35)] active:translate-y-0 motion-reduce:hover:translate-y-0"
+                    : ""
+                }`}
+              >
+                {clicable ? (
+                  <button
+                    type="button"
+                    onClick={(e) => onAbrirDetalle(entrada, e.currentTarget)}
+                    aria-label={`Ver detalles de la partida con ${campeon}`}
+                    title="Ver detalles completos de la partida"
+                    className={`group/fila ${baseEstilo} cursor-pointer text-left focus-visible:ring-2 focus-visible:ring-sapo focus-visible:outline-none`}
+                  >
+                    {contenido}
+                  </button>
+                ) : (
+                  <div className={baseEstilo}>{contenido}</div>
+                )}
               </li>
             );
           })}
