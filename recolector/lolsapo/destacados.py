@@ -382,8 +382,8 @@ def _calcular_modo_pve(actuaciones: dict[str, list[dict]]) -> list[dict]:
     return salida
 
 
-def _campeones_ks_jugador(con_danio: list[dict]) -> list[dict]:
-    """Top 5 campeones con los que el jugador promedia menor daño por kill (mín. 5 partidas)."""
+def _resumen_campeones_ks(con_danio: list[dict]) -> tuple[list[dict], dict | None]:
+    """Top 5 campeones más KS del jugador y, si tiene >5, el último (mayor daño/kill)."""
     por_campeon: dict[int, dict] = {}
     for p in con_danio:
         cid = p.get("campeon_id")
@@ -425,7 +425,13 @@ def _campeones_ks_jugador(con_danio: list[dict]) -> list[dict]:
         for s in candidatos
     ]
     salida.sort(key=lambda c: (c["danio_por_kill"], -c["partidas"], -c["asesinatos"], c["campeon"]))
-    return salida[:5]
+    menos_ks = {**salida[-1], "puesto": len(salida)} if len(salida) > 5 else None
+    return salida[:5], menos_ks
+
+
+def _campeones_ks_jugador(con_danio: list[dict]) -> list[dict]:
+    """Top 5 campeones con los que el jugador promedia menor daño por kill (mín. 5 partidas)."""
+    return _resumen_campeones_ks(con_danio)[0]
 
 
 def _calcular_ladron_kills(actuaciones: dict[str, list[dict]]) -> list[dict]:
@@ -443,6 +449,8 @@ def _calcular_ladron_kills(actuaciones: dict[str, list[dict]]) -> list[dict]:
         danio_por_kill = round(total_danio / total_kills)
         danio_promedio = round(total_danio / n)
 
+        top5_ks, menos_ks = _resumen_campeones_ks(con_danio)
+
         salida.append(
             {
                 "amigos": [slug],
@@ -451,7 +459,8 @@ def _calcular_ladron_kills(actuaciones: dict[str, list[dict]]) -> list[dict]:
                 "danio_total": total_danio,
                 "danio_por_kill": danio_por_kill,
                 "danio_promedio": danio_promedio,
-                "campeones_ks": _campeones_ks_jugador(con_danio),
+                "campeones_ks": top5_ks,
+                "campeon_menos_ks": menos_ks,
             }
         )
 

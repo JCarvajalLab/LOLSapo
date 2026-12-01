@@ -929,3 +929,44 @@ def test_campeones_ks_prioriza_minimo_5_partidas_y_respaldo_3(mapa):
     assert [c["campeon"] for c in por_slug["beto"]] == ["Lux"]
     assert por_slug["beto"][0]["partidas"] == 3
     assert por_slug["beto"][0]["danio_por_kill"] == 2000
+
+
+def test_campeon_menos_ks_se_incluye_cuando_supera_top_5(mapa):
+    ahora_2026 = ms(2026, 11, 29, 17, 0)
+    juntos = ("ana", "beto")
+
+    def p(id_p, cid, champ, kills, danio):
+        return {
+            **hoy_en_grupo(id_p, 1, kills, 2, 4, "victoria", con=juntos),
+            "fecha": ms(2026, 10, 10, 15, 0),
+            "campeon_id": cid,
+            "campeon": champ,
+            "danio": danio,
+        }
+
+    # Ana juega 6 campeones con >=5 partidas y distinto daño/kill (1000..6000)
+    champs = [
+        (1, "ChampA", 1_000),
+        (2, "ChampB", 2_000),
+        (3, "ChampC", 3_000),
+        (4, "ChampD", 4_000),
+        (5, "ChampE", 5_000),
+        (6, "ChampF", 6_000),
+    ]
+    datos = {
+        "ana": [
+            p(f"a-{cid}-{i}", cid, nombre, 1, dpk) for cid, nombre, dpk in champs for i in range(5)
+        ],
+        "beto": [p(f"b-{i}", 1, "ChampA", 2, 4_000) for i in range(5)],
+    }
+
+    ranking = calcular_destacados(datos, mapa, ahora_2026)["anual"]["anios"]["2026"][
+        "ranking_ladron_kills"
+    ]
+    por_slug = {r["amigos"][0]: r for r in ranking}
+
+    assert len(por_slug["ana"]["campeones_ks"]) == 5
+    assert por_slug["ana"]["campeon_menos_ks"]["campeon"] == "ChampF"
+    assert por_slug["ana"]["campeon_menos_ks"]["puesto"] == 6
+    assert por_slug["ana"]["campeon_menos_ks"]["danio_por_kill"] == 6000
+    assert por_slug["beto"]["campeon_menos_ks"] is None
