@@ -24,6 +24,7 @@ export function ModalTopAnual({
   porSlug,
   ddragon,
   ahora,
+  onAbrirDetalle = null,
   onCerrar,
 }) {
   const mejor = clave.startsWith("mejor_");
@@ -145,7 +146,14 @@ export function ModalTopAnual({
                     />
                     <span className="min-w-0 font-semibold break-words">{nombre}</span>
                   </p>
-                  <PartidaDestacada t={entrada} ddragon={ddragon} ahora={ahora} mejor={mejor} compacta />
+                  <PartidaDestacada
+                    t={entrada}
+                    ddragon={ddragon}
+                    ahora={ahora}
+                    mejor={mejor}
+                    compacta
+                    onAbrirDetalle={onAbrirDetalle}
+                  />
                 </div>
               </li>
             );

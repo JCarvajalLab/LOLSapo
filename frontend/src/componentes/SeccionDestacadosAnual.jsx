@@ -1,9 +1,10 @@
 import { useRef, useState } from "react";
+import { useDetalleDestacado } from "../datos/useDetalleDestacado.js";
 import { nombreCampeon, urlCampeon, urlIconoPerfil } from "../logica/ddragon.js";
 import { ImagenDD } from "./ImagenDD.jsx";
 import { ModalPremioAnual } from "./ModalPremioAnual.jsx";
 import { ModalTopAnual } from "./ModalTopAnual.jsx";
-import { PartidaDestacada } from "./PartidaDestacada.jsx";
+import { PartidaDestacada, VentanaDetalleDestacado } from "./PartidaDestacada.jsx";
 import { TituloSeccion } from "./TituloSeccion.jsx";
 
 // 6 bloques en grilla 3x2:
@@ -233,6 +234,7 @@ export function SeccionDestacadosAnual({ destacados, amigos, ddragon, ahora }) {
   const [abierta, setAbierta] = useState(null);
   const [premioAbierto, setPremioAbierto] = useState(null);
   const botones = useRef({});
+  const { detalle, sinDetalle, abrirDetalle, cerrarDetalle } = useDetalleDestacado(amigos);
 
   if (!anual || aniosDisponibles.length === 0) return null;
 
@@ -371,7 +373,13 @@ export function SeccionDestacadosAnual({ destacados, amigos, ddragon, ahora }) {
                         {amigo.nombre || amigo.riot_id || slug}
                       </span>
                     </div>
-                    <PartidaDestacada t={tarjeta} ddragon={ddragon} ahora={ahora} mejor={bloque.mejor} />
+                    <PartidaDestacada
+                      t={tarjeta}
+                      ddragon={ddragon}
+                      ahora={ahora}
+                      mejor={bloque.mejor}
+                      onAbrirDetalle={abrirDetalle}
+                    />
                   </>
                 ) : (
                   <div className="flex flex-1 flex-col justify-center">
@@ -407,9 +415,18 @@ export function SeccionDestacadosAnual({ destacados, amigos, ddragon, ahora }) {
           porSlug={porSlug}
           ddragon={ddragon}
           ahora={ahora}
+          onAbrirDetalle={abrirDetalle}
           onCerrar={cerrarModal}
         />
       )}
+
+      <VentanaDetalleDestacado
+        detalle={detalle}
+        sinDetalle={sinDetalle}
+        ddragon={ddragon}
+        ahora={ahora}
+        onCerrar={cerrarDetalle}
+      />
 
       {premioAbierto && (
         <ModalPremioAnual

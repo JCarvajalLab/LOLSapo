@@ -1,5 +1,6 @@
 // Piezas comunes de los destacados de LoL: sección, lista y tarjeta.
 import { useRef, useState } from "react";
+import { useDetalleDestacado } from "../datos/useDetalleDestacado.js";
 import { urlIconoPerfil } from "../logica/ddragon.js";
 import {
   CLAVES_HOY,
@@ -14,7 +15,7 @@ import {
 import { fechaCompleta } from "../logica/formato.js";
 import { ImagenDD } from "./ImagenDD.jsx";
 import { ModalTopDestacado } from "./ModalTopDestacado.jsx";
-import { PartidaDestacada } from "./PartidaDestacada.jsx";
+import { PartidaDestacada, VentanaDetalleDestacado } from "./PartidaDestacada.jsx";
 import { TituloSeccion } from "./TituloSeccion.jsx";
 
 const TITULOS = {
@@ -99,6 +100,7 @@ export function BloqueDestacados({ id, titulo, nota, children }) {
 export function ListaDestacados({ claves, destacados, amigos, ddragon, ahora, nota, claseLista, claseItem = () => "" }) {
   const [abierta, setAbierta] = useState(null);
   const botones = useRef({});
+  const { detalle, sinDetalle, abrirDetalle, cerrarDetalle } = useDetalleDestacado(amigos);
   const porSlug = new Map((amigos ?? []).map((a) => [a.slug, a]));
   // Si con datos nuevos el top abierto desaparece, la ventana se cierra sola.
   const topAbierto = abierta ? topDe(destacados, abierta) : null;
@@ -123,6 +125,7 @@ export function ListaDestacados({ claves, destacados, amigos, ddragon, ahora, no
               ddragon={ddragon}
               ahora={ahora}
               onVerTop={topDe(destacados, clave) ? () => setAbierta(clave) : null}
+              onAbrirDetalle={abrirDetalle}
               refBoton={(el) => {
                 botones.current[clave] = el;
               }}
@@ -140,9 +143,17 @@ export function ListaDestacados({ claves, destacados, amigos, ddragon, ahora, no
           porSlug={porSlug}
           ddragon={ddragon}
           ahora={ahora}
+          onAbrirDetalle={abrirDetalle}
           onCerrar={cerrar}
         />
       )}
+      <VentanaDetalleDestacado
+        detalle={detalle}
+        sinDetalle={sinDetalle}
+        ddragon={ddragon}
+        ahora={ahora}
+        onCerrar={cerrarDetalle}
+      />
     </>
   );
 }
@@ -151,7 +162,16 @@ export function ListaDestacados({ claves, destacados, amigos, ddragon, ahora, no
  * Una tarjeta de destacados. Con `onVerTop` es clicable entera: un botón transparente la
  * cubre (nombre «Ver top 5: <título>») y arriba a la derecha se lee «Top 5 ›».
  */
-export function TarjetaDestacado({ clave, tarjeta, porSlug, ddragon, ahora, onVerTop = null, refBoton }) {
+export function TarjetaDestacado({
+  clave,
+  tarjeta,
+  porSlug,
+  ddragon,
+  ahora,
+  onVerTop = null,
+  onAbrirDetalle = null,
+  refBoton,
+}) {
   const idTitulo = `destacado-${clave}`;
   const clicable = Boolean(tarjeta && onVerTop);
   // Con datos: superficie y filo de color. Vacía: borde punteado sobre el fondo, para que se retire.
@@ -198,7 +218,7 @@ export function TarjetaDestacado({ clave, tarjeta, porSlug, ddragon, ahora, onVe
           ) : (
             <Amigos slugs={tarjeta.amigos} porSlug={porSlug} ddragon={ddragon} />
           )}
-          <Contenido clave={clave} t={tarjeta} ddragon={ddragon} ahora={ahora} />
+          <Contenido clave={clave} t={tarjeta} ddragon={ddragon} ahora={ahora} onAbrirDetalle={onAbrirDetalle} />
         </>
       ) : (
         <Vacio {...vacioDe(clave)} />
@@ -286,7 +306,7 @@ function Amigos({ slugs, porSlug, ddragon }) {
 
 const VALOR = "marcador text-4xl leading-none";
 
-function Contenido({ clave, t, ddragon, ahora }) {
+function Contenido({ clave, t, ddragon, ahora, onAbrirDetalle }) {
   switch (clave) {
     case "mas_partidas":
       return (
@@ -312,7 +332,7 @@ function Contenido({ clave, t, ddragon, ahora }) {
     case "mejor_jugador_hoy":
     case "mejor_jugador_semana":
     case "mejor_jugador_mes":
-      return <PartidaDestacada t={t} ddragon={ddragon} ahora={ahora} mejor />;
+      return <PartidaDestacada t={t} ddragon={ddragon} ahora={ahora} mejor onAbrirDetalle={onAbrirDetalle} />;
     case "balance_hoy":
     case "balance_mes":
       return <Balance t={t} />;
@@ -323,7 +343,7 @@ function Contenido({ clave, t, ddragon, ahora }) {
     case "peor_jugador_hoy":
     case "peor_jugador_semana":
     case "peor_jugador_mes":
-      return <PartidaDestacada t={t} ddragon={ddragon} ahora={ahora} mejor={false} />;
+      return <PartidaDestacada t={t} ddragon={ddragon} ahora={ahora} mejor={false} onAbrirDetalle={onAbrirDetalle} />;
     default:
       return null;
   }

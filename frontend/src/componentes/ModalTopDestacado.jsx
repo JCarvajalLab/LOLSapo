@@ -29,7 +29,18 @@ function ayudaVista(vista, mejor) {
  * Con `topGlobal` (mejor/peor jugador) aparecen las pestañas «Global» (las mejores/peores
  * partidas aunque se repita un amigo, por defecto) y «Por jugador» (`top`).
  */
-export function ModalTopDestacado({ clave, titulo, nota, top, topGlobal = null, porSlug, ddragon, ahora, onCerrar }) {
+export function ModalTopDestacado({
+  clave,
+  titulo,
+  nota,
+  top,
+  topGlobal = null,
+  porSlug,
+  ddragon,
+  ahora,
+  onAbrirDetalle = null,
+  onCerrar,
+}) {
   const [vista, setVista] = useState("global");
   const idTitulo = `titulo-top-${clave}`;
   const conPestañas = Array.isArray(topGlobal) && topGlobal.length > 0;
@@ -80,7 +91,14 @@ export function ModalTopDestacado({ clave, titulo, nota, top, topGlobal = null, 
             ddragon={ddragon}
           >
             {esTopDePartida(clave) ? (
-              <PartidaDestacada t={entrada} ddragon={ddragon} ahora={ahora} mejor={esMejor(clave)} compacta />
+              <PartidaDestacada
+                t={entrada}
+                ddragon={ddragon}
+                ahora={ahora}
+                mejor={esMejor(clave)}
+                compacta
+                onAbrirDetalle={onAbrirDetalle}
+              />
             ) : (
               <Record t={entrada} porPartidas={clave === "mas_partidas"} maximo={maximo} />
             )}
