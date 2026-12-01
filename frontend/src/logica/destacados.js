@@ -313,7 +313,8 @@ function validarEntradaPartidaAnual(entrada, slugs) {
   if (!validarPartida(entrada)) return null;
   const amigos = amigosConocidos(entrada.amigos, slugs);
   if (amigos.length === 0) return null;
-  return { ...entrada, amigos, danio: validarDanio(entrada.danio) };
+  const duracion = conteo(entrada.duracion) && entrada.duracion > 0 ? entrada.duracion : null;
+  return { ...entrada, amigos, danio: validarDanio(entrada.danio), duracion };
 }
 
 function validarCampeonMaldito(entrada, slugs) {
@@ -357,6 +358,22 @@ function validarModoPve(entrada, slugs) {
   return { ...entrada, amigos };
 }
 
+function validarCampeonKs(entrada) {
+  if (!entrada || typeof entrada !== "object" || Array.isArray(entrada)) return null;
+  const ok =
+    conteo(entrada.campeon_id) &&
+    entrada.campeon_id > 0 &&
+    typeof entrada.campeon === "string" &&
+    entrada.campeon.length > 0 &&
+    conteo(entrada.partidas) &&
+    entrada.partidas > 0 &&
+    conteo(entrada.asesinatos) &&
+    entrada.asesinatos > 0 &&
+    conteo(entrada.danio_por_kill) &&
+    conteo(entrada.danio_promedio);
+  return ok ? { ...entrada } : null;
+}
+
 function validarLadronKills(entrada, slugs) {
   if (!entrada || typeof entrada !== "object" || Array.isArray(entrada)) return null;
   const ok =
@@ -370,7 +387,11 @@ function validarLadronKills(entrada, slugs) {
   if (!ok) return null;
   const amigos = amigosConocidos(entrada.amigos, slugs);
   if (amigos.length === 0) return null;
-  return { ...entrada, amigos };
+  return {
+    ...entrada,
+    amigos,
+    campeones_ks: validarListaAnual(entrada.campeones_ks, validarCampeonKs, slugs, 5),
+  };
 }
 
 function validarListaAnual(crudas, validador, slugs, limite) {

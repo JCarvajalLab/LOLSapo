@@ -281,6 +281,16 @@ describe("SeccionDestacadosAnual", () => {
                 danio_total: 50010,
                 danio_por_kill: 1667,
                 danio_promedio: 5001,
+                campeones_ks: [
+                  {
+                    campeon_id: 35,
+                    campeon: "Shaco",
+                    partidas: 4,
+                    asesinatos: 15,
+                    danio_por_kill: 1200,
+                    danio_promedio: 4500,
+                  },
+                ],
               },
               {
                 amigos: ["sapito-las"],
@@ -289,6 +299,7 @@ describe("SeccionDestacadosAnual", () => {
                 danio_total: 80000,
                 danio_por_kill: 4000,
                 danio_promedio: 6667,
+                campeones_ks: [],
               },
             ],
             tops_global: {
@@ -360,6 +371,12 @@ describe("SeccionDestacadosAnual", () => {
     const modalKs = screen.getByRole("dialog");
     expect(within(modalKs).getByText(/Ladrón de kills de 2026/)).toBeInTheDocument();
     expect(within(modalKs).getAllByRole("listitem")).toHaveLength(2);
+    // Entrar al Top campeones KS de Rana y volver al ranking
+    await user.click(within(modalKs).getByRole("button", { name: /Rana/i }));
+    expect(within(modalKs).getByText("Shaco")).toBeInTheDocument();
+    expect(within(modalKs).getByText("1.200 daño/kill")).toBeInTheDocument();
+    await user.click(within(modalKs).getByRole("button", { name: /Volver al ranking/ }));
+    expect(within(modalKs).getByText(/Ladrón de kills de 2026/)).toBeInTheDocument();
     await user.click(within(modalKs).getByRole("button", { name: "Cerrar" }));
   });
 
