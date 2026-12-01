@@ -14,6 +14,7 @@ from test_recolector import AHORA, GATO, JOHN, P_GATO, P_JOHN, simular_amigo, si
 
 from lolsapo.destacados import (
     calcular_destacados,
+    construir_detalles_destacados,
     inicio_de_la_semana,
     inicio_del_dia,
     kda,
@@ -970,3 +971,62 @@ def test_campeon_menos_ks_se_incluye_cuando_supera_top_5(mapa):
     assert por_slug["ana"]["campeon_menos_ks"]["puesto"] == 6
     assert por_slug["ana"]["campeon_menos_ks"]["danio_por_kill"] == 6000
     assert por_slug["beto"]["campeon_menos_ks"] is None
+
+
+def test_construir_detalles_destacados_incluye_partidas_con_modo(mapa):
+    juntos = ("ana", "beto")
+    base_hoy = hoy_en_grupo("p-hoy", 1, 12, 1, 8, "victoria", con=juntos)
+    partida_hoy = {
+        **base_hoy,
+        "queue_id": 400,
+        "participantes": [
+            {
+                **base_hoy["participantes"][0],
+                "items": [3089, 3157],
+                "hechizos": [4, 14],
+                "runas": {"primarias": [8112], "secundarias": [8210]},
+            },
+            *base_hoy["participantes"][1:],
+        ],
+    }
+    base_anual = hoy_en_grupo("p-antigua", 1, 0, 12, 1, "derrota", con=juntos)
+    partida_anual = {
+        **base_anual,
+        "fecha": ms(2026, 4, 15, 20, 0),
+        "queue_id": 420,
+        "participantes": [
+            {
+                **base_anual["participantes"][0],
+                "campeon_id": 266,
+                "items": [6631],
+                "hechizos": [4, 12],
+                "runas": {"primarias": [8010], "secundarias": []},
+            },
+            *base_anual["participantes"][1:],
+        ],
+    }
+    registros = {
+        "ana": [partida_hoy, partida_anual],
+        "beto": [
+            hoy_en_grupo("p-hoy", 1, 4, 3, 10, "victoria", con=juntos),
+            {
+                **hoy_en_grupo("p-antigua", 1, 5, 4, 5, "derrota", con=juntos),
+                "fecha": ms(2026, 4, 15, 20, 0),
+            },
+        ],
+    }
+
+    destacados = calcular_destacados(registros, mapa, AHORA_MS)
+    indice = construir_detalles_destacados(destacados, registros, mapa)
+
+    assert indice["version"] == 1
+    assert "ana:p-hoy" in indice["partidas"]
+    assert "ana:p-antigua" in indice["partidas"]
+    assert indice["partidas"]["ana:p-antigua"]["modo"] == "Clasificatoria Solo/Dúo"
+    assert indice["partidas"]["ana:p-antigua"]["categoria"] == "ranked"
+    assert len(indice["partidas"]["ana:p-antigua"]["participantes"]) == 3
+
+    usados = _elementos_usados([], [], destacados, None, None, indice)
+    assert 6631 in usados["items"]
+    assert 266 in usados["campeones"]
+    assert 8010 in usados["runas"]

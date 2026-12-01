@@ -103,6 +103,7 @@ jobs:
           path: |
             frontend/public/datos/lol.json
             frontend/public/datos/tft.json
+            frontend/public/datos/detalles_destacados.json
           retention-days: 1
           if-no-files-found: error
 
@@ -125,6 +126,9 @@ jobs:
           cp -r datos/. rama-datos/datos/
           cp frontend/public/datos/lol.json rama-datos/datos/lol.json
           cp frontend/public/datos/tft.json rama-datos/datos/tft.json
+          if [ -f frontend/public/datos/detalles_destacados.json ]; then
+            cp frontend/public/datos/detalles_destacados.json rama-datos/datos/detalles_destacados.json
+          fi
           # Barrera: la rama datos es pública y nunca debe llevar PUUID.
           if grep -rEq '"puuid"|(^|[^A-Za-z0-9_-])[A-Za-z0-9_-]{78}([^A-Za-z0-9_-]|$)' rama-datos/datos; then
             echo "Hay algo con forma de PUUID en rama-datos/datos: no se sube nada."

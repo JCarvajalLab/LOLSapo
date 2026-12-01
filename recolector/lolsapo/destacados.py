@@ -759,3 +759,60 @@ def _partida_destacada(
     """La partida individual con mejor o peor KDA del grupo (gane o pierda)."""
     ordenadas = _partidas_ordenadas(validas, mejor=mejor)
     return _entrada_partida(*ordenadas[0], mapa) if ordenadas else None
+
+
+def _recolectar_pares_destacados(nodo: object, pares: set[tuple[str, str]]) -> None:
+    if isinstance(nodo, dict):
+        pid = nodo.get("partida_id")
+        amigos = nodo.get("amigos")
+        if (
+            isinstance(pid, str)
+            and pid
+            and isinstance(amigos, list)
+            and amigos
+            and isinstance(amigos[0], str)
+            and amigos[0]
+        ):
+            pares.add((amigos[0], pid))
+        for valor in nodo.values():
+            _recolectar_pares_destacados(valor, pares)
+    elif isinstance(nodo, list):
+        for item in nodo:
+            _recolectar_pares_destacados(item, pares)
+
+
+def construir_detalles_destacados(
+    destacados: dict | None,
+    partidas_por_amigo: dict[str, Iterable[dict]],
+    mapa: MapaModos,
+) -> dict:
+    """Índice bajo demanda de partidas completas referenciadas en `destacados`."""
+    if not destacados:
+        return {"version": 1, "partidas": {}}
+
+    pares: set[tuple[str, str]] = set()
+    _recolectar_pares_destacados(destacados, pares)
+    if not pares:
+        return {"version": 1, "partidas": {}}
+
+    indice_registros: dict[str, dict[str, dict]] = {}
+    for slug, partidas in partidas_por_amigo.items():
+        mapa_partidas = {}
+        for p in partidas:
+            if isinstance(p, dict) and isinstance(p.get("id"), str):
+                mapa_partidas[p["id"]] = p
+        indice_registros[slug] = mapa_partidas
+
+    detalles: dict[str, dict] = {}
+    for slug, pid in sorted(pares):
+        partida = indice_registros.get(slug, {}).get(pid)
+        if not partida:
+            continue
+        modo = mapa.obtener(partida.get("queue_id"))
+        detalles[f"{slug}:{pid}"] = {
+            **partida,
+            "modo": modo.nombre,
+            "categoria": modo.categoria,
+        }
+
+    return {"version": 1, "partidas": detalles}
