@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-01T19:41:11Z",
+  "actualizado": "2026-12-01T19:45:30Z",
   "amigos": [
     {
       "actividad": {
@@ -114535,6 +114535,10 @@
       }
     },
     "hechizos": {
+      "1": {
+        "id": "SummonerBoost",
+        "nombre": "Purificación"
+      },
       "11": {
         "id": "SummonerSmite",
         "nombre": "Castigo"
@@ -114724,6 +114728,11 @@
         "nombre": "Cría de Trotabrisas",
         "oro": 450
       },
+      "1103": {
+        "descripcion": "<mainText><stats></stats><br><br><passive>Compañeros de la Jungla</passive><br>Invocas un <font color='#1CA935'>Pisamusgo</font> que te ayuda a pelear contra los monstruos.<br><br>El compañero crece conforme cazas monstruos, lo que potencia tu <spellName>Castigo</spellName>. Cuando el compañero alcanza la madurez, completas tu misión de jungla. Además, obtienes un escudo mientras estás fuera de combate y después de derribar monstruos grandes.</mainText>",
+        "nombre": "Retoño de Pisamusgo",
+        "oro": 450
+      },
       "1120": {
         "descripcion": "<mainText><stats><attention>150</attention> de Vida<br><attention>8</attention> de Armadura<br><attention>8</attention> de Resistencia Mágica</stats><br><br><passive>Una Ayudita</passive><br>Los ataques infligen <physicalDamage>5 de daño físico adicional</physicalDamage> contra súbditos.</mainText>",
         "nombre": "Casco de Doran",
@@ -114732,6 +114741,11 @@
       "2003": {
         "descripcion": "<mainText><stats></stats><br><br><active>Voracidad</active><br>Restaura <healing>120 de Vida</healing> a lo largo de 15 seg.</mainText>",
         "nombre": "Poción de Vida",
+        "oro": 50
+      },
+      "2010": {
+        "descripcion": "<mainText><stats></stats><br><br><active>Activa, Consumir:</active> Cómete la galleta para restaurar <healing>Vida</healing> durante 5 seg, que aumenta según la Vida faltante. Consumir o vender una galleta otorga <healing>30 de Vida Máxima de forma permanente</healing>. </mainText>",
+        "nombre": "Galleta Definitiva de la Voluntad Eterna",
         "oro": 50
       },
       "2019": {
@@ -114772,6 +114786,11 @@
         "nombre": "Poción Reutilizable",
         "oro": 150
       },
+      "2055": {
+        "descripcion": "<mainText><stats></stats><br><br><active>Consumible</active><br>Coloca un Centinela de Control que otorga visión y revela los Centinelas Invisibles, las trampas y los enemigos <keywordStealth>camuflados</keywordStealth>.</mainText>",
+        "nombre": "Centinela de Control",
+        "oro": 75
+      },
       "2065": {
         "descripcion": "<mainText><stats><attention>50</attention> de Poder de Habilidad<br><attention>15</attention> de Aceleración de Habilidad<br><attention>4%</attention> de Velocidad de Movimiento<br><attention>125%</attention> de Regen. de Maná Básica</stats><br><br><active>Discurso Inspirador</active><br>Otorga a los aliados cercanos un <speed>30% de Velocidad de Movimiento</speed> durante 4 seg.</mainText>",
         "nombre": "Canto de Guerra de Shurelya",
@@ -114780,6 +114799,11 @@
           3113,
           4642
         ]
+      },
+      "2152": {
+        "descripcion": "<mainText><stats></stats><br><br><active>Consumible</active><br>Otorga 25 de fuerza adaptable durante 60 seg. </mainText>",
+        "nombre": "Elixir de Fuerza",
+        "oro": 50
       },
       "2420": {
         "descripcion": "<mainText><stats><attention>40</attention> de Poder de Habilidad<br><attention>25</attention> de Armadura</stats><br><br><active>Detener el Tiempo</active> (Un solo uso):<br>Entra en <keyword>Estasis</keyword> durante 2.5 seg.</mainText>",
@@ -114805,6 +114829,25 @@
         "descripcion": "<mainText><stats><attention>25</attention> de Velocidad de Movimiento</stats><br><br>Otorga <speed>10 de Velocidad de Movimiento</speed> adicional. Las botas hechas a partir del Calzado Ligeramente Mágico retienen esta velocidad de movimiento adicional.</mainText>",
         "nombre": "Calzado Ligeramente Mágico",
         "oro": 300
+      },
+      "2501": {
+        "descripcion": "<mainText><stats><attention>40</attention> de Daño de Ataque<br><attention>550</attention> de Vida</stats><br><br><passive>Tiranía</passive><br>Obtienes un 2.5% de tu <healing>Vida adicional</healing> como <scaleAD>Daño de Ataque</scaleAD>. <br><br><passive>Reprensión</passive><br>Obtienes hasta un 10% de <scaleAD>Daño de Ataque</scaleAD> aumentado según el porcentaje de tu vida faltante. </mainText>",
+        "nombre": "Cota Sangrienta del Soberano",
+        "oro": 3300,
+        "receta": [
+          2021,
+          2021
+        ]
+      },
+      "2502": {
+        "descripcion": "<mainText><stats><attention>400</attention> de Vida<br><attention>50</attention> de Armadura<br><attention>15</attention> de Aceleración de Habilidad</stats><br><br><passive>Angustia</passive><br>Cada 4 seg en combate contra campeones, infliges <magicDamage>daño mágico</magicDamage> a campeones enemigos cercanos y <healing>te curas por un 250%</healing> del daño infligido.</mainText>",
+        "nombre": "Desesperación Eterna",
+        "oro": 2800,
+        "receta": [
+          1031,
+          3067,
+          1028
+        ]
       },
       "2503": {
         "descripcion": "<mainText><stats><attention>80</attention> de Poder de Habilidad<br><attention>600</attention> de Maná<br><attention>20</attention> de Aceleración de Habilidad</stats><br><br><passive>Llamarada Maligna</passive><br>Las habilidades de daño infligen <magicDamage>daño mágico adicional</magicDamage> durante 3 seg.<br><br><passive>Fuegoscuro</passive><br>Por cada campeón enemigo, monstruo grande o épico afectado por tu <passive>Llamarada Maligna</passive>, obtienes un <scaleAP>4% de Poder de Habilidad</scaleAP>. </mainText>",
@@ -114843,6 +114886,15 @@
           1042
         ]
       },
+      "2512": {
+        "descripcion": "<mainText><stats><attention>45%</attention> de Velocidad de Ataque<br><attention>25%</attention> de Probabilidad de Golpe Crítico<br><attention>4%</attention> de Velocidad de Movimiento</stats><br><br><passive>Vigilancia Nocturna</passive><br>Obtienes 30 de Aceleración de Habilidad para la definitiva.<br><br><passive>Ráfaga Inicial</passive><br>Tras lanzar la definitiva, tus siguientes 3 ataques básicos obtienen un <attackSpeed>50% de Velocidad de Ataque</attackSpeed> e infligen golpes críticos equivalente a un 80% de tu daño de golpe crítico durante 8 seg. Un ataque que sería un golpe crítico, inflige un <trueDamage>15% de daño verdadero adicional</trueDamage> en lugar de un golpe crítico.</mainText>",
+        "nombre": "Proyectiles Cazademonios",
+        "oro": 2650,
+        "receta": [
+          3086,
+          3144
+        ]
+      },
       "2517": {
         "descripcion": "<mainText><stats><attention>65</attention> de Daño de Ataque<br><attention>5%</attention> de Omnivampirismo<br><attention>20%</attention> de Tenacidad</stats><br><br><passive>Sed</passive><br>Obtienes aceleración de habilidad según la cantidad de daño de ataque adicional que tengas.<br><br><passive>Festín</passive><br>Cuando un campeón muere al poco tiempo de haberle infligido daño, obtienes omnivampirismo durante cierto tiempo. </mainText>",
         "nombre": "Hambre Infinita",
@@ -114860,6 +114912,15 @@
         "receta": [
           2020,
           3134
+        ]
+      },
+      "2522": {
+        "descripcion": "<mainText><stats><attention>90</attention> de Poder de Habilidad<br><attention>300</attention> de Maná<br><attention>10</attention> de Aceleración de Habilidad</stats><br><br><active>Maná de Verdad</active> (0 seg)<br>Durante 8 seg, tu maná se potencia. Mientras esté potenciado, tus hechizos cuestan un 100% más de Maná, obtienes un aumento de 0 de daño de habilidad, de Escudo y de Curación, y el enfriamiento de tus habilidades básicas se completa un 30% más rápido.</mainText>",
+        "nombre": "Actualizador",
+        "oro": 2800,
+        "receta": [
+          3802,
+          1026
         ]
       },
       "2523": {
@@ -114882,10 +114943,48 @@
           1033
         ]
       },
+      "2525": {
+        "descripcion": "<mainText><stats><attention>600</attention> de Vida<br><attention>20</attention> de Aceleración de Habilidad</stats><br><br><passive>Salvavidas</passive> (0 seg)<br>Al recibir daño que reduciría tu Vida por debajo de un 30%, obtienes <health>0 de Vida Máxima</health> durante 5 seg y te curas <health>0 de Vida</health> a lo largo del efecto. Mientras recuperas vida, aumentas de tamaño en un 15%, y obtienes un 10% de Velocidad de Movimiento y un 25% de Tenacidad. </mainText>",
+        "nombre": "Arnés de Protoplasma",
+        "oro": 2600,
+        "receta": [
+          3067,
+          1011
+        ]
+      },
       "2530": {
         "descripcion": "<mainText><stats><attention>200</attention> de Vida<br><attention>8%</attention> de poder de curaciones y escudos<br><attention>1000</attention> de Maná<br><attention>100%</attention> de Regen. de Maná Básica</stats><br><br><passive>Armonía</passive><br>Obtienes un 0% de poder de curaciones y escudos.<br><br><passive>Consonancia</passive><br>Mientras tú o cualquier aliado al que le hayas otorgado una curación o un escudo en los últimos 3 seg están en combate contra campeones, curas al campeón aliado cercano con menor cantidad de vida.</mainText>",
         "nombre": "Diadema Musical",
         "oro": 2250
+      },
+      "3002": {
+        "descripcion": "<mainText><stats><attention>250</attention> de Vida<br><attention>40</attention> de Armadura<br><attention>4%</attention> de Velocidad de Movimiento</stats><br><br><passive>Lidera el Camino</passive><br>Al desplazarte, acumulas hasta <speed>20 de Velocidad de Movimiento adicional</speed>. <br>Al tener la velocidad máxima:<li>Creas un rastro que otorga a los campeones aliados <speed>Velocidad de Movimiento igual a un 15%</speed> de la tuya. <li>Si eres un campeón cuerpo a cuerpo, tu próximo ataque <keyword>ralentiza</keyword> al objetivo en un 50% durante 1 seg.<br><br></mainText>",
+        "nombre": "Abrecaminos",
+        "oro": 2400,
+        "receta": [
+          3066,
+          1031
+        ]
+      },
+      "3003": {
+        "descripcion": "<mainText><stats><attention>70</attention> de Poder de Habilidad<br><attention>600</attention> de Maná<br><attention>25</attention> de Aceleración de Habilidad</stats><br><br><passive>Asombro</passive>.<br>Obtienes Poder de Habilidad igual a un <scaleMana>1% del Maná adicional</scaleMana>.<br><br><passive>Flujo de Maná</passive> (8 seg. Hasta 5 cargas)<br>Asestar impactos con habilidades otorga <scaleMana>5 de Maná Máximo</scaleMana> (se duplica contra campeones).<br>Se transforma en <rarityLegendary>Abrazo del Serafín</rarityLegendary> al tener <scaleMana>360 de Maná Máximo</scaleMana>.</mainText>",
+        "nombre": "Báculo del Arcángel",
+        "oro": 2900,
+        "receta": [
+          3070,
+          3802,
+          3108
+        ]
+      },
+      "3004": {
+        "descripcion": "<mainText><stats><attention>35</attention> de Daño de Ataque<br><attention>500</attention> de Maná<br><attention>15</attention> de Aceleración de Habilidad</stats><br><br><passive>Asombro</passive>.<br>Obtienes <scaleAD>0 de Daño de ataque adicional</scaleAD>.<br><br><passive>Flujo de Maná</passive> (8 seg. Hasta 4 cargas)<br>Asestar impactos con habilidades y ataques otorga <scaleMana>3 de Maná Máximo</scaleMana> (se duplica contra campeones).<br>Se transforma en <rarityLegendary>Muramaná</rarityLegendary> al tener <scaleMana>360 de Maná Máximo</scaleMana>.</mainText>",
+        "nombre": "Manamune",
+        "oro": 2900,
+        "receta": [
+          3070,
+          3133,
+          1036
+        ]
       },
       "3006": {
         "descripcion": "<mainText><stats><attention>30%</attention> de Velocidad de Ataque<br><attention>45</attention> de Velocidad de Movimiento</stats><br><br></mainText>",
@@ -114895,6 +114994,14 @@
           1001,
           1042,
           1042
+        ]
+      },
+      "3008": {
+        "descripcion": "<mainText><stats><attention>45</attention> de Velocidad de Movimiento<br><attention>4%</attention> de Omnivampirismo</stats><br><br><passive>Exterminar</passive><br>Al derribar campeones, obtienes un 0.6% de Omnivampirismo. El efecto se acumula hasta 10 veces.</mainText>",
+        "nombre": "Grebas Glotonas",
+        "oro": 1100,
+        "receta": [
+          1001
         ]
       },
       "3009": {
@@ -114980,6 +115087,11 @@
           6670
         ]
       },
+      "3040": {
+        "descripcion": "<mainText><stats><attention>70</attention> de Poder de Habilidad<br><attention>1000</attention> de Maná<br><attention>25</attention> de Aceleración de Habilidad</stats><br><br><passive>Asombro</passive><br>Obtienes <scaleAP>0 de Poder de Habilidad</scaleAP>.<br><br><passive>Salvavidas</passive> (0 seg)<br>Recibir daño que reduciría tu Vida por debajo de un 30% te otorgará <shield>0 de escudo</shield> durante 3 seg.</mainText>",
+        "nombre": "Abrazo del Serafín",
+        "oro": 2900
+      },
       "3041": {
         "descripcion": "<mainText><stats><attention>20</attention> de Poder de Habilidad<br><attention>100</attention> de Vida</stats><br><br><passive>Gloria</passive><br><keyword>Los derribos</keyword> otorgan <passive>Gloria</passive> (hasta 25). Pierdes 10 de <passive>Gloria</passive> al morir.<br>Obtienes <scaleAP>5 de Poder de Habilidad</scaleAP> por cada acumulación de <passive>Gloria</passive> y un <speed>10% de Velocidad de Movimiento</speed> al tener 10 o más acumulaciones de <passive>Gloria</passive>.</mainText>",
         "nombre": "Robaalmas de Mejai",
@@ -115039,6 +115151,16 @@
           1036,
           1042,
           1036
+        ]
+      },
+      "3053": {
+        "descripcion": "<mainText><stats><attention>400</attention> de Vida<br><attention>20%</attention> de Tenacidad</stats><br><br><passive>Garras que Atrapan</passive><br>Obtienes <scaleAD>daño de ataque adicional</scaleAD>.<br><br><passive>Salvavidas</passive><br>Al recibir daño que reduciría tu Vida por debajo de un 30%, obtienes un <shield>escudo que decae</shield> durante 4.5 seg.</mainText>",
+        "nombre": "Guantelete de Sterak",
+        "oro": 3200,
+        "receta": [
+          1037,
+          2021,
+          1028
         ]
       },
       "3057": {
@@ -115110,6 +115232,16 @@
           1053
         ]
       },
+      "3073": {
+        "descripcion": "<mainText><stats><attention>40</attention> de Daño de Ataque<br><attention>20%</attention> de Velocidad de Ataque<br><attention>450</attention> de Vida</stats><br><br><passive>Carga Hex</passive><br>Obtienes 30 de Aceleración de Habilidad para la definitiva.<br><br><passive>Sobremarcha</passive><br>Tras lanzar tu definitiva, obtienes un <attackSpeed>0% de Velocidad de Ataque</attackSpeed> y un <speed>0% de Velocidad de Movimiento</speed> durante 8 seg. </mainText>",
+        "nombre": "Placa Hexperimental",
+        "oro": 3000,
+        "receta": [
+          2021,
+          1042,
+          3044
+        ]
+      },
       "3074": {
         "descripcion": "<mainText><stats><attention>65</attention> de Daño de Ataque<br><attention>15</attention> de Aceleración de Habilidad<br><attention>12%</attention> de Robo de Vida</stats><br><br><passive>Hender</passive><br>Los ataques infligen <physicalDamage>daño físico</physicalDamage> a los enemigos cercanos.<active>Creciente Voraz</active><br>Inflige <physicalDamage>daño físico</physicalDamage> a los enemigos a tu alrededor. <br>Tu robo de vida se aplica a este daño.</mainText>",
         "nombre": "Hidra Voraz",
@@ -115167,6 +115299,16 @@
           1029
         ]
       },
+      "3083": {
+        "descripcion": "<mainText><stats><attention>1000</attention> de Vida<br><attention>100%</attention> de Regen. de Vida Básica</stats><br><br><passive>Corazón de Warmog</passive> <br>Si tienes 2000 de Vida adicional y no has recibido daño en un lapso de 8 seg, restaura <healing>0</healing> de Vida por seg.<br><br><passive>Vitalidad de Warmog</passive><br>Obtienes Vida adicional equivalente a un 12% de la Vida que te otorgan tus objetos (<healing>0</healing>).</mainText>",
+        "nombre": "Armadura de Warmog",
+        "oro": 3100,
+        "receta": [
+          1011,
+          1011,
+          3801
+        ]
+      },
       "3084": {
         "descripcion": "<mainText><stats><attention>900</attention> de Vida<br><attention>100%</attention> de Regen. de Vida Básica</stats><br><br><passive>Consumo Colosal</passive> (0 seg) por objetivo<br>Si un campeón enemigo está cerca de ti durante unos seg, tu siguiente ataque contra él le inflige <physicalDamage>70 más un 6%</physicalDamage> de tu Vida Máxima como <physicalDamage>daño físico adicional</physicalDamage> y te otorga un <scaleHealth>10%</scaleHealth> del daño como <scaleHealth>Vida Máxima.</scaleHealth><br><br><passive>Goliat</passive><br>Por cada <scaleHealth>1000 de Vida Máxima</scaleHealth>, obtienes un 3% de tamaño adicional, hasta un máximo de un 30%. </mainText>",
         "nombre": "Corazón de Acero",
@@ -115175,6 +115317,15 @@
           1011,
           3801,
           1011
+        ]
+      },
+      "3085": {
+        "descripcion": "<mainText><stats><attention>40%</attention> de Velocidad de Ataque<br><attention>25%</attention> de Probabilidad de Golpe Crítico<br><attention>5%</attention> de Velocidad de Movimiento</stats><br><br><passive>Furia del Viento</passive><br>Los ataques disparan proyectiles a 2 enemigos adicionales cerca del objetivo.<br>Cada proyectil inflige <physicalDamage>daño físico</physicalDamage> y aplica efectos <OnHit>al impacto</OnHit>.</mainText>",
+        "nombre": "Huracán de Runaan",
+        "oro": 2650,
+        "receta": [
+          3086,
+          3144
         ]
       },
       "3086": {
@@ -115253,6 +115404,15 @@
           4632
         ]
       },
+      "3107": {
+        "descripcion": "<mainText><stats><attention>30</attention> de Poder de Habilidad<br><attention>15</attention> de Aceleración de Habilidad<br><attention>100%</attention> de Regen. de Maná Básica<br><attention>10%</attention> de poder de curaciones y escudos</stats><br><br><active>Intervención</active><br>Restaura de <healing>150 a 350 de Vida</healing> a unidades aliadas e inflige un <trueDamage>10% de la Vida Máxima como daño verdadero</trueDamage> a campeones enemigos tras 2.5 seg.</mainText>",
+        "nombre": "Redención",
+        "oro": 2300,
+        "receta": [
+          3108,
+          3114
+        ]
+      },
       "3108": {
         "descripcion": "<mainText><stats><attention>25</attention> de Poder de Habilidad<br><attention>10</attention> de Aceleración de Habilidad</stats><br><br></mainText>",
         "nombre": "Códice Diabólico",
@@ -115306,6 +115466,16 @@
           1004
         ]
       },
+      "3115": {
+        "descripcion": "<mainText><stats><attention>80</attention> de Poder de Habilidad<br><attention>50%</attention> de Velocidad de Ataque<br><attention>15</attention> de Aceleración de Habilidad</stats><br><br><passive>Mordida de Icathia</passive><br>Los ataques infligen <magicDamage>daño mágico adicional</magicDamage> <OnHit>al impacto</OnHit>.</mainText>",
+        "nombre": "Diente de Nashor",
+        "oro": 2900,
+        "receta": [
+          1043,
+          1026,
+          3108
+        ]
+      },
       "3116": {
         "descripcion": "<mainText><stats><attention>65</attention> de Poder de Habilidad<br><attention>400</attention> de Vida</stats><br><br><passive>Hielo Escarchado</passive><br>Las habilidades de daño <keyword>ralentizan</keyword> a los enemigos un 30% durante 1 seg.</mainText>",
         "nombre": "Cetro de Cristal de Rylai",
@@ -115323,6 +115493,16 @@
         "receta": [
           3802,
           1026
+        ]
+      },
+      "3119": {
+        "descripcion": "<mainText><stats><attention>550</attention> de Vida<br><attention>500</attention> de Maná<br><attention>15</attention> de Aceleración de Habilidad</stats><br><br><passive>Asombro</passive><br>Otorga <scaleHealth>0 de Vida</scaleHealth>.<br><br><passive>Flujo de Maná</passive> (8 seg. Hasta 4 cargas)<br>Asestar ataques y habilidades otorga <scaleMana>3 de Maná Máximo</scaleMana> (se duplica contra campeones).<br>Se transforma en <rarityLegendary>Invierno Nórdico</rarityLegendary> al tener <scaleMana>360 de Maná Máximo</scaleMana>.</mainText>",
+        "nombre": "Umbral del Invierno",
+        "oro": 2400,
+        "receta": [
+          3070,
+          1011,
+          3067
         ]
       },
       "3121": {
@@ -115374,6 +115554,34 @@
         "receta": [
           4630,
           1026
+        ]
+      },
+      "3137": {
+        "descripcion": "<mainText><stats><attention>75</attention> de Poder de Habilidad<br><attention>30%</attention> Penetración de Magia<br><attention>20</attention> de Aceleración de Habilidad</stats><br><br><passive>Vida en la Muerte</passive><br>Cuando un campeón muere en un lapso de 3 seg tras haberle infligido daño, una nova que <healing>cura</healing> se expande desde su cuerpo.</mainText>",
+        "nombre": "Criptorretoño",
+        "oro": 3000,
+        "receta": [
+          4630,
+          3108,
+          3108
+        ]
+      },
+      "3139": {
+        "descripcion": "<mainText><stats><attention>50</attention> de Daño de Ataque<br><attention>35</attention> de Resistencia Mágica<br><attention>10%</attention> de Robo de Vida</stats><br><br><br><br><active>ACTIVA</active><br><active>Capa Mercurial</active><br>Elimina todas las debilitaciones de control de masas (excluyendo <keyword>levantamientos por el aire</keyword>) y otorga velocidad de movimiento.</mainText>",
+        "nombre": "Cimitarra Mercurial",
+        "oro": 3200,
+        "receta": [
+          3140,
+          1037,
+          1053
+        ]
+      },
+      "3140": {
+        "descripcion": "<mainText><stats><attention>30</attention> de Resistencia Mágica</stats><br><br><active>Capa Mercurial</active><br>Elimina todas las debilitaciones de control de masas (excepto <keyword>lanzamientos por el aire</keyword>).</mainText>",
+        "nombre": "Fajín de Mercurio",
+        "oro": 1300,
+        "receta": [
+          1033
         ]
       },
       "3142": {
@@ -115429,6 +115637,16 @@
         "oro": 1300,
         "receta": [
           1052,
+          1028
+        ]
+      },
+      "3152": {
+        "descripcion": "<mainText><stats><attention>60</attention> de Poder de Habilidad<br><attention>350</attention> de Vida<br><attention>10</attention> de Aceleración de Habilidad</stats><br><br><active>Supersónico</active><br>Te desplazas en la dirección objetivo y liberas misiles que infligen <magicDamage>daño mágico</magicDamage>.</mainText>",
+        "nombre": "Cinturón Cohete Hextech",
+        "oro": 2650,
+        "receta": [
+          3145,
+          3067,
           1028
         ]
       },
@@ -115489,6 +115707,32 @@
           1028
         ]
       },
+      "3165": {
+        "descripcion": "<mainText><stats><attention>75</attention> de Poder de Habilidad<br><attention>350</attention> de Vida<br><attention>15</attention> de Aceleración de Habilidad</stats><br><br><passive>Heridas Graves</passive><br>Infligir <magicDamage>daño mágico</magicDamage> a campeones les aplica un <keyword>40% de Heridas Graves</keyword> durante 3 seg.</mainText>",
+        "nombre": "Morellonomicón",
+        "oro": 2850,
+        "receta": [
+          3916,
+          1026,
+          3067
+        ]
+      },
+      "3168": {
+        "descripcion": "<mainText><stats><attention>45</attention> de Velocidad de Movimiento<br><attention>4%</attention> de Omnivampirismo</stats><br><br><passive>Exterminar</passive><br>Al derribar campeones, obtienes un 0.6% de Omnivampirismo. El efecto se acumula hasta 10 veces.<br><br><passive>Ahora y Siempre</passive><br>Cuando tienes más de la mitad de vida, infliges un 4% más de daño.<br><br>Cuando tienes menos de la mitad de vida, obtienes un 12% más de curaciones, escudos y regeneración.</mainText>",
+        "nombre": "Camino Inmortal",
+        "oro": 1100,
+        "receta": [
+          3008
+        ]
+      },
+      "3170": {
+        "descripcion": "<mainText><stats><attention>65</attention> de Velocidad de Movimiento</stats><br><br><passive>Pies ligeros</passive><br>Reduce la eficacia de los efectos de <keyword>ralentización</keyword> en un 25%.<br><br><passive>Fervor Noxiano</passive><br>Obtienes un 5% de tu <speed>Velocidad de Movimiento</speed> como fuerza adaptable.</mainText>",
+        "nombre": "Botas de Marcha Rápida",
+        "oro": 1000,
+        "receta": [
+          3009
+        ]
+      },
       "3171": {
         "descripcion": "<mainText><stats><attention>20</attention> de Aceleración de Habilidad<br><attention>45</attention> de Velocidad de Movimiento</stats><br><br><passive>Percepción Jonia</passive><br>Obtienes 20 de Aceleración de Hechizos de invocador.<br><br><passive>Aceleración Noxiana</passive><br>Potenciar o proteger aliados con habilidades, infligir daño a campeones enemigos con habilidades, o lanzar un hechizo de invocador otorga <speed>0 de Velocidad de Movimiento</speed> durante 4 seg.<br><br><rules>Aceleración Noxiana solo puede activarse una vez por cada lanzamiento de habilidad.</rules></mainText>",
         "nombre": "Botas de Lucidez Carmesí",
@@ -115497,12 +115741,28 @@
           3158
         ]
       },
+      "3172": {
+        "descripcion": "<mainText><stats><attention>45%</attention> de Velocidad de Ataque<br><attention>45</attention> de Velocidad de Movimiento<br><attention>5%</attention> de Robo de Vida</stats><br><br></mainText>",
+        "nombre": "Grebas de Armacero",
+        "oro": 1100,
+        "receta": [
+          3006
+        ]
+      },
       "3173": {
         "descripcion": "<mainText><stats><attention>25</attention> de Resistencia Mágica<br><attention>45</attention> de Velocidad de Movimiento<br><attention>30%</attention> de Tenacidad</stats><br><br><passive>Persistencia Noxiana</passive> (0 seg)<br>Tras recibir daño mágico de un campeón, obtienes un <shield>escudo</shield> que protege contra <shield>0</shield> de <magicDamage>daño mágico</magicDamage> durante 5 seg.</mainText>",
         "nombre": "Trituradoras Aceradas",
         "oro": 1250,
         "receta": [
           3111
+        ]
+      },
+      "3174": {
+        "descripcion": "<mainText><stats><attention>35</attention> de Armadura<br><attention>45</attention> de Velocidad de Movimiento</stats><br><br><passive>Revestimiento</passive><br>Reduce el daño recibido de los ataques en un 10%.<br><br><passive>Resistencia Noxiana</passive> (0 seg)<br>Tras recibir daño físico de un campeón, obtienes un <shield>escudo</shield> que protege contra <shield>0</shield> <physicalDamage>de daño físico</physicalDamage> durante 5 seg.</mainText>",
+        "nombre": "Blindadas de Avance",
+        "oro": 1200,
+        "receta": [
+          3047
         ]
       },
       "3175": {
@@ -115520,6 +115780,16 @@
         "receta": [
           3134,
           3133
+        ]
+      },
+      "3181": {
+        "descripcion": "<mainText><stats><attention>40</attention> de Daño de Ataque<br><attention>500</attention> de Vida<br><attention>4%</attention> de Velocidad de Movimiento</stats><br><br><passive>Capitán</passive><br>Cada quinto ataque contra campeones y monstruos épicos inflige <physicalDamage>daño físico adicional</physicalDamage> (aumenta contra estructuras).<br><br><passive>Tripulación de Abordaje</passive><br>Los supersúbditos y los súbditos de asedio aliados cercanos obtienen <scaleArmor>armadura</scaleArmor> y <scaleMR>resistencia mágica</scaleMR>.</mainText>",
+        "nombre": "Rompecascos",
+        "oro": 3000,
+        "receta": [
+          2021,
+          3066,
+          1037
         ]
       },
       "3190": {
@@ -115540,6 +115810,15 @@
           1028,
           1033,
           1006
+        ]
+      },
+      "3222": {
+        "descripcion": "<mainText><stats><attention>250</attention> de Vida<br><attention>100%</attention> de Regen. de Maná Básica<br><attention>12%</attention> de poder de curaciones y escudos<br><attention>15</attention> de Aceleración de Habilidad</stats><br><br><active>Purificar</active><br>Elimina todas las debilitaciones de control de masas (excepto <keyword>lanzamientos por el aire</keyword> y <keyword>supresiones</keyword>) de un campeón aliado y restaura de <healing>100 a 250 de Vida</healing>.</mainText>",
+        "nombre": "Bendición de Mikael",
+        "oro": 2300,
+        "receta": [
+          3067,
+          3114
         ]
       },
       "3302": {
@@ -115585,6 +115864,10 @@
           3133,
           1018
         ]
+      },
+      "3513": {
+        "descripcion": "<mainText><stats></stats><br><br><br><br><active>Activa, Consumir:</active> Aplasta el Ojo del Heraldo, lo que inicia el ritual para invocar al Heraldo de la Grieta. Puedes hacer clic sobre el Heraldo de la Grieta después de que haya sido invocado para controlar su embestida. Este efecto de control puede activarse una vez cuando se invoca, y una vez cada vez que una estructura enemiga cercana es destruida.</mainText>",
+        "nombre": "Ojo del Heraldo"
       },
       "3742": {
         "descripcion": "<mainText><stats><attention>350</attention> de Vida<br><attention>55</attention> de Armadura<br><attention>4%</attention> de Velocidad de Movimiento</stats><br><br><passive>Hundebarcos</passive><br>Al desplazarte, acumulas hasta <speed>20 de Velocidad de Movimiento adicional</speed>. Tu próximo ataque descarga la velocidad de movimiento acumulada e inflige <physicalDamage>daño físico adicional</physicalDamage>.<br><br><passive>Inhundible</passive><br>Reduce la eficacia de las <keyword>ralentizaciones</keyword> en un 15%.</mainText>",
@@ -115635,8 +115918,22 @@
           1027
         ]
       },
+      "3814": {
+        "descripcion": "<mainText><stats><attention>50</attention> de Daño de Ataque<br><attention>15</attention> de Letalidad<br><attention>250</attention> de Vida</stats><br><br><passive>Anulación</passive><br>Otorga un escudo antihechizos que bloquea la siguiente habilidad de un enemigo.</mainText>",
+        "nombre": "Filo de la Noche",
+        "oro": 3000,
+        "receta": [
+          3134,
+          2021
+        ]
+      },
       "3865": {
         "nombre": "Mapamundi",
+        "oro": 400
+      },
+      "3866": {
+        "descripcion": "<mainText><stats><attention>60</attention> de Vida<br><attention>75%</attention> de Regen. de Vida Básica<br><attention>50%</attention> de Regen. de Maná Básica<br><attention>5</attention> de oro cada 10 seg</stats><br><br><passive>Misión de Soporte</passive><br>Obtienes <keywordMajor>0</keywordMajor> de oro de este objeto para transformarlo en <rarityGeneric>Recompensa Mundial</rarityGeneric>. <br><br><passive>Riquezas Compartidas</passive> (0 seg, máx. 0 cargas)<br>Al estar cerca de un campeón aliado, infligir daño a campeones enemigos o matar súbditos te otorga oro.<active>Activa</active> (3 cargas)<br>Coloca un Centinela <keyword>Invisible</keyword> que otorga visión.</mainText>",
+        "nombre": "Brújula Rúnica",
         "oro": 400
       },
       "3867": {
@@ -115710,6 +116007,16 @@
           1057,
           1028,
           3066
+        ]
+      },
+      "4628": {
+        "descripcion": "<mainText><stats><attention>75</attention> de Poder de Habilidad<br><attention>25</attention> de Aceleración de Habilidad</stats><br><br><passive>Hiperdisparo</passive><br>Al infligir daño con habilidades a campeones que se encuentren a 600 o más de distancia, los <keywordStealth>revela</keywordStealth> durante 6 seg. <br><br><passive>Enfoque</passive><br>Cuando se activa <passive>Hiperdisparo</passive>, <keywordStealth>se revelan</keywordStealth> los demás campeones enemigos en un radio de 1400 de alcance durante 3 seg.</mainText>",
+        "nombre": "Enfoque al Horizonte",
+        "oro": 2700,
+        "receta": [
+          3108,
+          3108,
+          1052
         ]
       },
       "4629": {
@@ -115787,6 +116094,16 @@
           3133
         ]
       },
+      "6609": {
+        "descripcion": "<mainText><stats><attention>45</attention> de Daño de Ataque<br><attention>450</attention> de Vida<br><attention>15</attention> de Aceleración de Habilidad</stats><br><br><passive>Corte Mutilador</passive><br>Infligir daño físico aplica un <keyword>40% de Heridas</keyword> a los campeones enemigos durante 3 seg.</mainText>",
+        "nombre": "Sierraespada Quimpunk",
+        "oro": 3000,
+        "receta": [
+          3123,
+          1011,
+          3133
+        ]
+      },
       "6610": {
         "descripcion": "<mainText><stats><attention>40</attention> de Daño de Ataque<br><attention>400</attention> de Vida<br><attention>10</attention> de Aceleración de Habilidad</stats><br><br><passive>Golpe de Escudo de Luz</passive><br>Tu primer ataque contra un campeón asesta un <attention>golpe crítico</attention> y <healing>restaura vida</healing>.</mainText>",
         "nombre": "Cielo Desgarrado",
@@ -115794,6 +116111,15 @@
         "receta": [
           2021,
           3133
+        ]
+      },
+      "6616": {
+        "descripcion": "<mainText><stats><attention>35</attention> de Poder de Habilidad<br><attention>10%</attention> de poder de curaciones y escudos<br><attention>125%</attention> de Regen. de Maná Básica<br><attention>10</attention> de Aceleración de Habilidad</stats><br><br><passive>Rápidos</passive><br>Al curar u otorgar escudo a un aliado, ambos obtienen <magicDamage>40 de Poder de Habilidad</magicDamage> y <attention>15 de Aceleración de Habilidad</attention> durante 6 seg.</mainText>",
+        "nombre": "Báculo de Agua Fluyente",
+        "oro": 2250,
+        "receta": [
+          3108,
+          3114
         ]
       },
       "6617": {
@@ -115812,6 +116138,16 @@
         "receta": [
           3067,
           4642
+        ]
+      },
+      "6621": {
+        "descripcion": "<mainText><stats><attention>45</attention> de Poder de Habilidad<br><attention>16%</attention> de poder de curaciones y escudos<br><attention>100%</attention> de Regen. de Maná Básica</stats><br><br><passive>Primera Luz</passive><br>Obtienes un <healing>2% de Curación y Poder de Escudo</healing> y <scaleAP>15 de Poder de Habilidad</scaleAP> por cada 100% de Regeneración de Maná Básica.</mainText>",
+        "nombre": "Esfera del Amanecer",
+        "oro": 2500,
+        "receta": [
+          1026,
+          3114,
+          3114
         ]
       },
       "6631": {
@@ -115858,6 +116194,16 @@
         "receta": [
           1028,
           2022
+        ]
+      },
+      "6662": {
+        "descripcion": "<mainText><stats><attention>300</attention> de Vida<br><attention>50</attention> de Armadura<br><attention>15</attention> de Aceleración de Habilidad</stats><br><br><passive>Espada Encantada</passive><br>Después de usar una habilidad, tu siguiente ataque inflige <physicalDamage>daño físico adicional</physicalDamage> <OnHit>al impacto</OnHit> y crea un campo congelado que <status>ralentiza</status> durante 2 seg.</mainText>",
+        "nombre": "Guantelete del Hijo del Hielo",
+        "oro": 2900,
+        "receta": [
+          3057,
+          1028,
+          1031
         ]
       },
       "6664": {
@@ -115997,6 +116343,16 @@
         "receta": [
           2020,
           1036,
+          1036
+        ]
+      },
+      "6701": {
+        "descripcion": "<mainText><stats><attention>55</attention> de Daño de Ataque<br><attention>18</attention> de Letalidad</stats><br><br><passive>Preparación</passive><br>Tras estar fuera de combate contra campeones durante 8 seg, obtienes <scaleLethality>Letalidad</scaleLethality>. Esta Letalidad dura 3 seg tras infligir daño a campeones.<br><br><passive>Extracción</passive><br>Si un campeón muere dentro de 3 seg después de haberle infligido daño, obtienes <speed>200 de Velocidad de Movimiento que decae</speed> durante 1.5 seg.<br></mainText>",
+        "nombre": "Oportunidades",
+        "oro": 2700,
+        "receta": [
+          1037,
+          3134,
           1036
         ]
       },
@@ -116235,6 +116591,11 @@
         "descripcion": "Al inmovilizar a un campeón enemigo, saldrán 3 rayos glaciales que ralentizarán a los enemigos cercanos y reducirán el daño a tus aliados.",
         "icono": "perk-images/Styles/Inspiration/GlacialAugment/GlacialAugment.png",
         "nombre": "Aumento Glacial"
+      },
+      "8352": {
+        "descripcion": "Las pociones otorgan un porcentaje de restauración al instante.",
+        "icono": "perk-images/Styles/Inspiration/TimeWarpTonic/TimeWarpTonic.png",
+        "nombre": "Tónico de Distorsión Temporal"
       },
       "8360": {
         "descripcion": "Intercambia hechizos de invocador fuera de combate. Cambiar entre hechizos de invocador únicos aumenta la velocidad con la que podrás hacer los siguientes cambios.",
