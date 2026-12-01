@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-01T17:06:13Z",
+  "actualizado": "2026-12-01T17:11:10Z",
   "amigos": [
     {
       "actividad": {
@@ -116354,9 +116354,162 @@
       "anios": {
         "2026": {
           "anio": 2026,
+          "campeon_maldito_anio": {
+            "amigos": [
+              "johnadis-las",
+              "nic-las",
+              "iskrat-las"
+            ],
+            "campeon": "Camille",
+            "campeon_id": 164,
+            "derrotas": 5,
+            "kda": 1.03,
+            "partidas": 5,
+            "partidas_detalle": [
+              {
+                "amigos": [
+                  "iskrat-las"
+                ],
+                "asesinatos": 0,
+                "asistencias": 2,
+                "campeon": "Camille",
+                "campeon_id": 164,
+                "danio": 4683,
+                "duracion": 934,
+                "fecha": 1787542068421,
+                "kda": 0.4,
+                "modo": "Normal (Reclutamiento)",
+                "muertes": 5,
+                "partida_id": "LA2_1619251039",
+                "resultado": "derrota"
+              },
+              {
+                "amigos": [
+                  "johnadis-las"
+                ],
+                "asesinatos": 3,
+                "asistencias": 3,
+                "campeon": "Camille",
+                "campeon_id": 164,
+                "danio": 15135,
+                "duracion": 1614,
+                "fecha": 1792292802940,
+                "kda": 0.86,
+                "modo": "Normal (Reclutamiento)",
+                "muertes": 7,
+                "partida_id": "LA2_1631355994",
+                "resultado": "derrota"
+              },
+              {
+                "amigos": [
+                  "nic-las"
+                ],
+                "asesinatos": 2,
+                "asistencias": 7,
+                "campeon": "Camille",
+                "campeon_id": 164,
+                "danio": 12389,
+                "duracion": 1965,
+                "fecha": 1787886595190,
+                "kda": 0.9,
+                "modo": "Normal (Reclutamiento)",
+                "muertes": 10,
+                "partida_id": "LA2_1620132482",
+                "resultado": "derrota"
+              },
+              {
+                "amigos": [
+                  "nic-las"
+                ],
+                "asesinatos": 4,
+                "asistencias": 7,
+                "campeon": "Camille",
+                "campeon_id": 164,
+                "danio": 27225,
+                "duracion": 2659,
+                "fecha": 1788836298899,
+                "kda": 1.38,
+                "modo": "Normal (Reclutamiento)",
+                "muertes": 8,
+                "partida_id": "LA2_1622688208",
+                "resultado": "derrota"
+              },
+              {
+                "amigos": [
+                  "johnadis-las"
+                ],
+                "asesinatos": 3,
+                "asistencias": 5,
+                "campeon": "Camille",
+                "campeon_id": 164,
+                "danio": 18541,
+                "duracion": 2015,
+                "fecha": 1793513129396,
+                "kda": 1.6,
+                "modo": "Normal (Reclutamiento)",
+                "muertes": 5,
+                "partida_id": "LA2_1634580410",
+                "resultado": "derrota"
+              }
+            ],
+            "victorias": 0,
+            "winrate": 0.0
+          },
           "cerrado": false,
           "desde": 1767240000000,
           "hasta": 1798776000000,
+          "ladron_kills_anio": {
+            "amigos": [
+              "nic-las"
+            ],
+            "asesinatos": 1412,
+            "campeones_ks": [
+              {
+                "asesinatos": 41,
+                "campeon": "Hecarim",
+                "campeon_id": 120,
+                "danio_por_kill": 1408,
+                "danio_promedio": 8245,
+                "partidas": 7
+              },
+              {
+                "asesinatos": 62,
+                "campeon": "Warwick",
+                "campeon_id": 19,
+                "danio_por_kill": 2120,
+                "danio_promedio": 21908,
+                "partidas": 6
+              },
+              {
+                "asesinatos": 54,
+                "campeon": "Tristana",
+                "campeon_id": 18,
+                "danio_por_kill": 2315,
+                "danio_promedio": 25007,
+                "partidas": 5
+              },
+              {
+                "asesinatos": 134,
+                "campeon": "MasterYi",
+                "campeon_id": 11,
+                "danio_por_kill": 2343,
+                "danio_promedio": 24146,
+                "partidas": 13
+              },
+              {
+                "asesinatos": 159,
+                "campeon": "Shaco",
+                "campeon_id": 35,
+                "danio_por_kill": 2452,
+                "danio_promedio": 20518,
+                "partidas": 19
+              }
+            ],
+            "danio_por_kill": 2953,
+            "danio_promedio": 19037,
+            "danio_total": 4169143,
+            "partidas": 219
+          },
           "mejor_jugador_anio": {
             "amigos": [
               "iskrat-las"
@@ -116372,6 +116525,14 @@
             "muertes": 1,
             "partida_id": "LA2_1612588759",
             "resultado": "victoria"
+          },
+          "modo_pve_anio": {
+            "amigos": [
+              "iskrat-las"
+            ],
+            "cs_min": 6.2,
+            "kp_promedio": 40.4,
+            "partidas": 342
           },
           "peor_jugador_anio": {
             "amigos": [
@@ -116389,6 +116550,1433 @@
             "partida_id": "LA2_1631790342",
             "resultado": "derrota"
           },
+          "ranking_campeones_malditos": [
+            {
+              "amigos": [
+                "johnadis-las",
+                "nic-las",
+                "iskrat-las"
+              ],
+              "campeon": "Camille",
+              "campeon_id": 164,
+              "derrotas": 5,
+              "kda": 1.03,
+              "partidas": 5,
+              "partidas_detalle": [
+                {
+                  "amigos": [
+                    "iskrat-las"
+                  ],
+                  "asesinatos": 0,
+                  "asistencias": 2,
+                  "campeon": "Camille",
+                  "campeon_id": 164,
+                  "danio": 4683,
+                  "duracion": 934,
+                  "fecha": 1787542068421,
+                  "kda": 0.4,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 5,
+                  "partida_id": "LA2_1619251039",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "johnadis-las"
+                  ],
+                  "asesinatos": 3,
+                  "asistencias": 3,
+                  "campeon": "Camille",
+                  "campeon_id": 164,
+                  "danio": 15135,
+                  "duracion": 1614,
+                  "fecha": 1792292802940,
+                  "kda": 0.86,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 7,
+                  "partida_id": "LA2_1631355994",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "nic-las"
+                  ],
+                  "asesinatos": 2,
+                  "asistencias": 7,
+                  "campeon": "Camille",
+                  "campeon_id": 164,
+                  "danio": 12389,
+                  "duracion": 1965,
+                  "fecha": 1787886595190,
+                  "kda": 0.9,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 10,
+                  "partida_id": "LA2_1620132482",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "nic-las"
+                  ],
+                  "asesinatos": 4,
+                  "asistencias": 7,
+                  "campeon": "Camille",
+                  "campeon_id": 164,
+                  "danio": 27225,
+                  "duracion": 2659,
+                  "fecha": 1788836298899,
+                  "kda": 1.38,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 8,
+                  "partida_id": "LA2_1622688208",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "johnadis-las"
+                  ],
+                  "asesinatos": 3,
+                  "asistencias": 5,
+                  "campeon": "Camille",
+                  "campeon_id": 164,
+                  "danio": 18541,
+                  "duracion": 2015,
+                  "fecha": 1793513129396,
+                  "kda": 1.6,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 5,
+                  "partida_id": "LA2_1634580410",
+                  "resultado": "derrota"
+                }
+              ],
+              "victorias": 0,
+              "winrate": 0.0
+            },
+            {
+              "amigos": [
+                "big-gato-las",
+                "johnadis-las",
+                "iskrat-las"
+              ],
+              "campeon": "Lissandra",
+              "campeon_id": 127,
+              "derrotas": 5,
+              "kda": 2.03,
+              "partidas": 5,
+              "partidas_detalle": [
+                {
+                  "amigos": [
+                    "johnadis-las"
+                  ],
+                  "asesinatos": 1,
+                  "asistencias": 2,
+                  "campeon": "Lissandra",
+                  "campeon_id": 127,
+                  "danio": 8628,
+                  "duracion": 933,
+                  "fecha": 1788140541972,
+                  "kda": 1.0,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 3,
+                  "partida_id": "LA2_1620867631",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "iskrat-las"
+                  ],
+                  "asesinatos": 4,
+                  "asistencias": 3,
+                  "campeon": "Lissandra",
+                  "campeon_id": 127,
+                  "danio": 12324,
+                  "duracion": 1250,
+                  "fecha": 1774578252318,
+                  "kda": 1.4,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 5,
+                  "partida_id": "LA2_1582508688",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "johnadis-las"
+                  ],
+                  "asesinatos": 5,
+                  "asistencias": 6,
+                  "campeon": "Lissandra",
+                  "campeon_id": 127,
+                  "danio": 21517,
+                  "duracion": 1992,
+                  "fecha": 1774493242456,
+                  "kda": 1.57,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 7,
+                  "partida_id": "LA2_1582269538",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 9,
+                  "asistencias": 9,
+                  "campeon": "Lissandra",
+                  "campeon_id": 127,
+                  "danio": 33246,
+                  "duracion": 1720,
+                  "fecha": 1787459646394,
+                  "kda": 2.57,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 7,
+                  "partida_id": "LA2_1618988673",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 12,
+                  "asistencias": 10,
+                  "campeon": "Lissandra",
+                  "campeon_id": 127,
+                  "danio": 39773,
+                  "duracion": 1965,
+                  "fecha": 1787886595190,
+                  "kda": 2.75,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 8,
+                  "partida_id": "LA2_1620132482",
+                  "resultado": "derrota"
+                }
+              ],
+              "victorias": 0,
+              "winrate": 0.0
+            },
+            {
+              "amigos": [
+                "nic-las",
+                "big-gato-las"
+              ],
+              "campeon": "Leblanc",
+              "campeon_id": 7,
+              "derrotas": 5,
+              "kda": 1.59,
+              "partidas": 6,
+              "partidas_detalle": [
+                {
+                  "amigos": [
+                    "nic-las"
+                  ],
+                  "asesinatos": 4,
+                  "asistencias": 0,
+                  "campeon": "Leblanc",
+                  "campeon_id": 7,
+                  "danio": 14885,
+                  "duracion": 1614,
+                  "fecha": 1792292802940,
+                  "kda": 0.57,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 7,
+                  "partida_id": "LA2_1631355994",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 8,
+                  "asistencias": 3,
+                  "campeon": "Leblanc",
+                  "campeon_id": 7,
+                  "danio": 24630,
+                  "duracion": 1852,
+                  "fecha": 1787628746074,
+                  "kda": 1.38,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 8,
+                  "partida_id": "LA2_1619458189",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "nic-las"
+                  ],
+                  "asesinatos": 4,
+                  "asistencias": 6,
+                  "campeon": "Leblanc",
+                  "campeon_id": 7,
+                  "danio": 19959,
+                  "duracion": 1713,
+                  "fecha": 1791090348511,
+                  "kda": 1.43,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 7,
+                  "partida_id": "LA2_1628323017",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "nic-las"
+                  ],
+                  "asesinatos": 6,
+                  "asistencias": 9,
+                  "campeon": "Leblanc",
+                  "campeon_id": 7,
+                  "danio": 23703,
+                  "duracion": 2015,
+                  "fecha": 1793513129396,
+                  "kda": 1.67,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 9,
+                  "partida_id": "LA2_1634580410",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 4,
+                  "asistencias": 1,
+                  "campeon": "Leblanc",
+                  "campeon_id": 7,
+                  "danio": 11449,
+                  "duracion": 956,
+                  "fecha": 1787884103889,
+                  "kda": 1.67,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 3,
+                  "partida_id": "LA2_1620120929",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "nic-las"
+                  ],
+                  "asesinatos": 12,
+                  "asistencias": 2,
+                  "campeon": "Leblanc",
+                  "campeon_id": 7,
+                  "danio": 24764,
+                  "duracion": 1674,
+                  "fecha": 1791688768557,
+                  "kda": 4.67,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 3,
+                  "partida_id": "LA2_1629761589",
+                  "resultado": "victoria"
+                }
+              ],
+              "victorias": 1,
+              "winrate": 16.7
+            },
+            {
+              "amigos": [
+                "johnadis-las",
+                "big-gato-las"
+              ],
+              "campeon": "Varus",
+              "campeon_id": 110,
+              "derrotas": 5,
+              "kda": 1.94,
+              "partidas": 6,
+              "partidas_detalle": [
+                {
+                  "amigos": [
+                    "johnadis-las"
+                  ],
+                  "asesinatos": 7,
+                  "asistencias": 5,
+                  "campeon": "Varus",
+                  "campeon_id": 110,
+                  "danio": 25408,
+                  "duracion": 2160,
+                  "fecha": 1771039423350,
+                  "kda": 0.92,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 13,
+                  "partida_id": "LA2_1570917796",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "johnadis-las"
+                  ],
+                  "asesinatos": 6,
+                  "asistencias": 5,
+                  "campeon": "Varus",
+                  "campeon_id": 110,
+                  "danio": 26848,
+                  "duracion": 2005,
+                  "fecha": 1771190855960,
+                  "kda": 1.1,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 10,
+                  "partida_id": "LA2_1571374721",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "johnadis-las"
+                  ],
+                  "asesinatos": 6,
+                  "asistencias": 8,
+                  "campeon": "Varus",
+                  "campeon_id": 110,
+                  "danio": 36179,
+                  "duracion": 2530,
+                  "fecha": 1790818125314,
+                  "kda": 2.0,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 7,
+                  "partida_id": "LA2_1627630859",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 6,
+                  "asistencias": 7,
+                  "campeon": "Varus",
+                  "campeon_id": 110,
+                  "danio": 16214,
+                  "duracion": 1779,
+                  "fecha": 1788230701886,
+                  "kda": 2.17,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 6,
+                  "partida_id": "LA2_1621108761",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "johnadis-las"
+                  ],
+                  "asesinatos": 9,
+                  "asistencias": 12,
+                  "campeon": "Varus",
+                  "campeon_id": 110,
+                  "danio": 23007,
+                  "duracion": 1743,
+                  "fecha": 1776315087793,
+                  "kda": 2.33,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 9,
+                  "partida_id": "LA2_1587780207",
+                  "resultado": "victoria"
+                },
+                {
+                  "amigos": [
+                    "johnadis-las"
+                  ],
+                  "asesinatos": 7,
+                  "asistencias": 13,
+                  "campeon": "Varus",
+                  "campeon_id": 110,
+                  "danio": 22705,
+                  "duracion": 1755,
+                  "fecha": 1793426160370,
+                  "kda": 10.0,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 2,
+                  "partida_id": "LA2_1634352842",
+                  "resultado": "derrota"
+                }
+              ],
+              "victorias": 1,
+              "winrate": 16.7
+            },
+            {
+              "amigos": [
+                "johnadis-las",
+                "big-gato-las",
+                "gralmogeko-las"
+              ],
+              "campeon": "Bard",
+              "campeon_id": 432,
+              "derrotas": 5,
+              "kda": 2.34,
+              "partidas": 6,
+              "partidas_detalle": [
+                {
+                  "amigos": [
+                    "gralmogeko-las"
+                  ],
+                  "asesinatos": 1,
+                  "asistencias": 10,
+                  "campeon": "Bard",
+                  "campeon_id": 432,
+                  "danio": 12422,
+                  "duracion": 1650,
+                  "fecha": 1792638286950,
+                  "kda": 1.83,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 6,
+                  "partida_id": "LA2_1632253791",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "johnadis-las"
+                  ],
+                  "asesinatos": 6,
+                  "asistencias": 18,
+                  "campeon": "Bard",
+                  "campeon_id": 432,
+                  "danio": 43711,
+                  "duracion": 2608,
+                  "fecha": 1773557361884,
+                  "kda": 1.85,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 13,
+                  "partida_id": "LA2_1579315741",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 4,
+                  "asistencias": 12,
+                  "campeon": "Bard",
+                  "campeon_id": 432,
+                  "danio": 17122,
+                  "duracion": 2148,
+                  "fecha": 1790907159415,
+                  "kda": 2.29,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 7,
+                  "partida_id": "LA2_1627849078",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "johnadis-las"
+                  ],
+                  "asesinatos": 4,
+                  "asistencias": 3,
+                  "campeon": "Bard",
+                  "campeon_id": 432,
+                  "danio": 4574,
+                  "duracion": 680,
+                  "fecha": 1770863703203,
+                  "kda": 2.33,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 3,
+                  "partida_id": "LA2_1570360020",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "johnadis-las"
+                  ],
+                  "asesinatos": 8,
+                  "asistencias": 16,
+                  "campeon": "Bard",
+                  "campeon_id": 432,
+                  "danio": 26696,
+                  "duracion": 2414,
+                  "fecha": 1772399254286,
+                  "kda": 2.4,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 10,
+                  "partida_id": "LA2_1575502884",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "johnadis-las"
+                  ],
+                  "asesinatos": 0,
+                  "asistencias": 14,
+                  "campeon": "Bard",
+                  "campeon_id": 432,
+                  "danio": 24388,
+                  "duracion": 2197,
+                  "fecha": 1773720314420,
+                  "kda": 7.0,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 2,
+                  "partida_id": "LA2_1579842201",
+                  "resultado": "victoria"
+                }
+              ],
+              "victorias": 1,
+              "winrate": 16.7
+            },
+            {
+              "amigos": [
+                "big-gato-las"
+              ],
+              "campeon": "Xerath",
+              "campeon_id": 101,
+              "derrotas": 5,
+              "kda": 2.35,
+              "partidas": 6,
+              "partidas_detalle": [
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 0,
+                  "asistencias": 0,
+                  "campeon": "Xerath",
+                  "campeon_id": 101,
+                  "danio": 4059,
+                  "duracion": 916,
+                  "fecha": 1791252457056,
+                  "kda": 0.0,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 3,
+                  "partida_id": "LA2_1628703554",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 6,
+                  "asistencias": 5,
+                  "campeon": "Xerath",
+                  "campeon_id": 101,
+                  "danio": 32662,
+                  "duracion": 2411,
+                  "fecha": 1787283716033,
+                  "kda": 1.83,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 6,
+                  "partida_id": "LA2_1618491919",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 9,
+                  "asistencias": 5,
+                  "campeon": "Xerath",
+                  "campeon_id": 101,
+                  "danio": 42865,
+                  "duracion": 2116,
+                  "fecha": 1791082638676,
+                  "kda": 2.0,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 7,
+                  "partida_id": "LA2_1628280210",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 11,
+                  "asistencias": 11,
+                  "campeon": "Xerath",
+                  "campeon_id": 101,
+                  "danio": 44561,
+                  "duracion": 2152,
+                  "fecha": 1788145371697,
+                  "kda": 2.44,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 9,
+                  "partida_id": "LA2_1620890760",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 14,
+                  "asistencias": 8,
+                  "campeon": "Xerath",
+                  "campeon_id": 101,
+                  "danio": 56890,
+                  "duracion": 2405,
+                  "fecha": 1773889573320,
+                  "kda": 2.75,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 8,
+                  "partida_id": "LA2_1580341843",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 13,
+                  "asistencias": 5,
+                  "campeon": "Xerath",
+                  "campeon_id": 101,
+                  "danio": 35313,
+                  "duracion": 1628,
+                  "fecha": 1787890391843,
+                  "kda": 4.5,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 4,
+                  "partida_id": "LA2_1620158095",
+                  "resultado": "victoria"
+                }
+              ],
+              "victorias": 1,
+              "winrate": 16.7
+            },
+            {
+              "amigos": [
+                "iskrat-las"
+              ],
+              "campeon": "Sejuani",
+              "campeon_id": 113,
+              "derrotas": 5,
+              "kda": 2.59,
+              "partidas": 6,
+              "partidas_detalle": [
+                {
+                  "amigos": [
+                    "iskrat-las"
+                  ],
+                  "asesinatos": 1,
+                  "asistencias": 2,
+                  "campeon": "Sejuani",
+                  "campeon_id": 113,
+                  "danio": 7314,
+                  "duracion": 1186,
+                  "fecha": 1792639946970,
+                  "kda": 0.6,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 5,
+                  "partida_id": "LA2_1632265815",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "iskrat-las"
+                  ],
+                  "asesinatos": 1,
+                  "asistencias": 3,
+                  "campeon": "Sejuani",
+                  "campeon_id": 113,
+                  "danio": 4050,
+                  "duracion": 895,
+                  "fecha": 1791423779438,
+                  "kda": 2.0,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 2,
+                  "partida_id": "LA2_1629084242",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "iskrat-las"
+                  ],
+                  "asesinatos": 4,
+                  "asistencias": 13,
+                  "campeon": "Sejuani",
+                  "campeon_id": 113,
+                  "danio": 16117,
+                  "duracion": 1352,
+                  "fecha": 1793327527187,
+                  "kda": 2.12,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 8,
+                  "partida_id": "LA2_1634082908",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "iskrat-las"
+                  ],
+                  "asesinatos": 5,
+                  "asistencias": 4,
+                  "campeon": "Sejuani",
+                  "campeon_id": 113,
+                  "danio": 13230,
+                  "duracion": 1899,
+                  "fecha": 1774760354697,
+                  "kda": 2.25,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 4,
+                  "partida_id": "LA2_1583104428",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "iskrat-las"
+                  ],
+                  "asesinatos": 8,
+                  "asistencias": 13,
+                  "campeon": "Sejuani",
+                  "campeon_id": 113,
+                  "danio": 43990,
+                  "duracion": 2485,
+                  "fecha": 1792464838810,
+                  "kda": 3.5,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 6,
+                  "partida_id": "LA2_1631812108",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "iskrat-las"
+                  ],
+                  "asesinatos": 6,
+                  "asistencias": 15,
+                  "campeon": "Sejuani",
+                  "campeon_id": 113,
+                  "danio": 15120,
+                  "duracion": 1748,
+                  "fecha": 1791088213621,
+                  "kda": 5.25,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 4,
+                  "partida_id": "LA2_1628307931",
+                  "resultado": "victoria"
+                }
+              ],
+              "victorias": 1,
+              "winrate": 16.7
+            },
+            {
+              "amigos": [
+                "big-gato-las",
+                "gralmogeko-las"
+              ],
+              "campeon": "Zaahen",
+              "campeon_id": 904,
+              "derrotas": 4,
+              "kda": 1.27,
+              "partidas": 5,
+              "partidas_detalle": [
+                {
+                  "amigos": [
+                    "gralmogeko-las"
+                  ],
+                  "asesinatos": 6,
+                  "asistencias": 1,
+                  "campeon": "Zaahen",
+                  "campeon_id": 904,
+                  "danio": 19393,
+                  "duracion": 1560,
+                  "fecha": 1793510225671,
+                  "kda": 0.5,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 14,
+                  "partida_id": "LA2_1634571682",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 6,
+                  "asistencias": 1,
+                  "campeon": "Zaahen",
+                  "campeon_id": 904,
+                  "danio": 20710,
+                  "duracion": 1799,
+                  "fecha": 1791606610856,
+                  "kda": 0.88,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 8,
+                  "partida_id": "LA2_1629553279",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 8,
+                  "asistencias": 3,
+                  "campeon": "Zaahen",
+                  "campeon_id": 904,
+                  "danio": 15291,
+                  "duracion": 2324,
+                  "fecha": 1773717753182,
+                  "kda": 1.38,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 8,
+                  "partida_id": "LA2_1579824757",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 8,
+                  "asistencias": 14,
+                  "campeon": "Zaahen",
+                  "campeon_id": 904,
+                  "danio": 38686,
+                  "duracion": 2155,
+                  "fecha": 1774071423688,
+                  "kda": 2.44,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 9,
+                  "partida_id": "LA2_1580918113",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "gralmogeko-las"
+                  ],
+                  "asesinatos": 3,
+                  "asistencias": 1,
+                  "campeon": "Zaahen",
+                  "campeon_id": 904,
+                  "danio": 9407,
+                  "duracion": 1009,
+                  "fecha": 1793420289207,
+                  "kda": 4.0,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 1,
+                  "partida_id": "LA2_1634329856",
+                  "resultado": "victoria"
+                }
+              ],
+              "victorias": 1,
+              "winrate": 20.0
+            },
+            {
+              "amigos": [
+                "johnadis-las",
+                "big-gato-las"
+              ],
+              "campeon": "Vi",
+              "campeon_id": 254,
+              "derrotas": 4,
+              "kda": 2.1,
+              "partidas": 5,
+              "partidas_detalle": [
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 3,
+                  "asistencias": 0,
+                  "campeon": "Vi",
+                  "campeon_id": 254,
+                  "danio": 6540,
+                  "duracion": 934,
+                  "fecha": 1787542068421,
+                  "kda": 0.75,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 4,
+                  "partida_id": "LA2_1619251039",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "johnadis-las"
+                  ],
+                  "asesinatos": 8,
+                  "asistencias": 8,
+                  "campeon": "Vi",
+                  "campeon_id": 254,
+                  "danio": 20305,
+                  "duracion": 1930,
+                  "fecha": 1774670980872,
+                  "kda": 1.78,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 9,
+                  "partida_id": "LA2_1582791683",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 5,
+                  "asistencias": 10,
+                  "campeon": "Vi",
+                  "campeon_id": 254,
+                  "danio": 24372,
+                  "duracion": 1780,
+                  "fecha": 1774828721536,
+                  "kda": 2.14,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 7,
+                  "partida_id": "LA2_1583309627",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "johnadis-las"
+                  ],
+                  "asesinatos": 9,
+                  "asistencias": 7,
+                  "campeon": "Vi",
+                  "campeon_id": 254,
+                  "danio": 28224,
+                  "duracion": 2353,
+                  "fecha": 1774235961347,
+                  "kda": 2.67,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 6,
+                  "partida_id": "LA2_1581484807",
+                  "resultado": "victoria"
+                },
+                {
+                  "amigos": [
+                    "johnadis-las"
+                  ],
+                  "asesinatos": 6,
+                  "asistencias": 9,
+                  "campeon": "Vi",
+                  "campeon_id": 254,
+                  "danio": 21617,
+                  "duracion": 1713,
+                  "fecha": 1791090348511,
+                  "kda": 3.0,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 5,
+                  "partida_id": "LA2_1628323017",
+                  "resultado": "derrota"
+                }
+              ],
+              "victorias": 1,
+              "winrate": 20.0
+            },
+            {
+              "amigos": [
+                "iskrat-las",
+                "big-gato-las",
+                "nic-las"
+              ],
+              "campeon": "Gnar",
+              "campeon_id": 150,
+              "derrotas": 5,
+              "kda": 2.33,
+              "partidas": 7,
+              "partidas_detalle": [
+                {
+                  "amigos": [
+                    "nic-las"
+                  ],
+                  "asesinatos": 0,
+                  "asistencias": 0,
+                  "campeon": "Gnar",
+                  "campeon_id": 150,
+                  "danio": 4958,
+                  "duracion": 956,
+                  "fecha": 1787884103889,
+                  "kda": 0.0,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 1,
+                  "partida_id": "LA2_1620120929",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "iskrat-las"
+                  ],
+                  "asesinatos": 2,
+                  "asistencias": 6,
+                  "campeon": "Gnar",
+                  "campeon_id": 150,
+                  "danio": 26034,
+                  "duracion": 1792,
+                  "fecha": 1787106252700,
+                  "kda": 1.6,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 5,
+                  "partida_id": "LA2_1618034418",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "iskrat-las"
+                  ],
+                  "asesinatos": 4,
+                  "asistencias": 17,
+                  "campeon": "Gnar",
+                  "campeon_id": 150,
+                  "danio": 39017,
+                  "duracion": 2152,
+                  "fecha": 1788145371697,
+                  "kda": 2.1,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 10,
+                  "partida_id": "LA2_1620890760",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "big-gato-las"
+                  ],
+                  "asesinatos": 5,
+                  "asistencias": 0,
+                  "campeon": "Gnar",
+                  "campeon_id": 150,
+                  "danio": 12514,
+                  "duracion": 911,
+                  "fecha": 1791511898390,
+                  "kda": 2.5,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 2,
+                  "partida_id": "LA2_1629304934",
+                  "resultado": "victoria"
+                },
+                {
+                  "amigos": [
+                    "iskrat-las"
+                  ],
+                  "asesinatos": 5,
+                  "asistencias": 9,
+                  "campeon": "Gnar",
+                  "campeon_id": 150,
+                  "danio": 24639,
+                  "duracion": 2087,
+                  "fecha": 1789521212979,
+                  "kda": 2.8,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 5,
+                  "partida_id": "LA2_1624413269",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "iskrat-las"
+                  ],
+                  "asesinatos": 5,
+                  "asistencias": 12,
+                  "campeon": "Gnar",
+                  "campeon_id": 150,
+                  "danio": 19932,
+                  "duracion": 1837,
+                  "fecha": 1788320680532,
+                  "kda": 2.83,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 6,
+                  "partida_id": "LA2_1621349996",
+                  "resultado": "derrota"
+                },
+                {
+                  "amigos": [
+                    "iskrat-las"
+                  ],
+                  "asesinatos": 6,
+                  "asistencias": 6,
+                  "campeon": "Gnar",
+                  "campeon_id": 150,
+                  "danio": 16473,
+                  "duracion": 1602,
+                  "fecha": 1792294781490,
+                  "kda": 3.0,
+                  "modo": "Normal (Reclutamiento)",
+                  "muertes": 4,
+                  "partida_id": "LA2_1631367846",
+                  "resultado": "victoria"
+                }
+              ],
+              "victorias": 2,
+              "winrate": 28.6
+            }
+          ],
+          "ranking_ladron_kills": [
+            {
+              "amigos": [
+                "nic-las"
+              ],
+              "asesinatos": 1412,
+              "campeones_ks": [
+                {
+                  "asesinatos": 41,
+                  "campeon": "Hecarim",
+                  "campeon_id": 120,
+                  "danio_por_kill": 1408,
+                  "danio_promedio": 8245,
+                  "partidas": 7
+                },
+                {
+                  "asesinatos": 62,
+                  "campeon": "Warwick",
+                  "campeon_id": 19,
+                  "danio_por_kill": 2120,
+                  "danio_promedio": 21908,
+                  "partidas": 6
+                },
+                {
+                  "asesinatos": 54,
+                  "campeon": "Tristana",
+                  "campeon_id": 18,
+                  "danio_por_kill": 2315,
+                  "danio_promedio": 25007,
+                  "partidas": 5
+                },
+                {
+                  "asesinatos": 134,
+                  "campeon": "MasterYi",
+                  "campeon_id": 11,
+                  "danio_por_kill": 2343,
+                  "danio_promedio": 24146,
+                  "partidas": 13
+                },
+                {
+                  "asesinatos": 159,
+                  "campeon": "Shaco",
+                  "campeon_id": 35,
+                  "danio_por_kill": 2452,
+                  "danio_promedio": 20518,
+                  "partidas": 19
+                }
+              ],
+              "danio_por_kill": 2953,
+              "danio_promedio": 19037,
+              "danio_total": 4169143,
+              "partidas": 219
+            },
+            {
+              "amigos": [
+                "big-gato-las"
+              ],
+              "asesinatos": 1461,
+              "campeones_ks": [
+                {
+                  "asesinatos": 64,
+                  "campeon": "Khazix",
+                  "campeon_id": 121,
+                  "danio_por_kill": 2496,
+                  "danio_promedio": 26621,
+                  "partidas": 6
+                },
+                {
+                  "asesinatos": 72,
+                  "campeon": "Twitch",
+                  "campeon_id": 29,
+                  "danio_por_kill": 2669,
+                  "danio_promedio": 27451,
+                  "partidas": 7
+                },
+                {
+                  "asesinatos": 56,
+                  "campeon": "Chogath",
+                  "campeon_id": 31,
+                  "danio_por_kill": 3209,
+                  "danio_promedio": 29950,
+                  "partidas": 6
+                },
+                {
+                  "asesinatos": 53,
+                  "campeon": "Ashe",
+                  "campeon_id": 22,
+                  "danio_por_kill": 3670,
+                  "danio_promedio": 38902,
+                  "partidas": 5
+                },
+                {
+                  "asesinatos": 53,
+                  "campeon": "Xerath",
+                  "campeon_id": 101,
+                  "danio_por_kill": 4082,
+                  "danio_promedio": 36058,
+                  "partidas": 6
+                }
+              ],
+              "danio_por_kill": 3537,
+              "danio_promedio": 28085,
+              "danio_total": 5167550,
+              "partidas": 184
+            },
+            {
+              "amigos": [
+                "gralmogeko-las"
+              ],
+              "asesinatos": 2048,
+              "campeones_ks": [
+                {
+                  "asesinatos": 92,
+                  "campeon": "Locke",
+                  "campeon_id": 805,
+                  "danio_por_kill": 2305,
+                  "danio_promedio": 35343,
+                  "partidas": 6
+                },
+                {
+                  "asesinatos": 67,
+                  "campeon": "Rengar",
+                  "campeon_id": 107,
+                  "danio_por_kill": 2870,
+                  "danio_promedio": 38456,
+                  "partidas": 5
+                },
+                {
+                  "asesinatos": 406,
+                  "campeon": "Fizz",
+                  "campeon_id": 105,
+                  "danio_por_kill": 2990,
+                  "danio_promedio": 36791,
+                  "partidas": 33
+                },
+                {
+                  "asesinatos": 91,
+                  "campeon": "Trundle",
+                  "campeon_id": 48,
+                  "danio_por_kill": 3622,
+                  "danio_promedio": 32957,
+                  "partidas": 10
+                },
+                {
+                  "asesinatos": 57,
+                  "campeon": "Gragas",
+                  "campeon_id": 79,
+                  "danio_por_kill": 3958,
+                  "danio_promedio": 37599,
+                  "partidas": 6
+                }
+              ],
+              "danio_por_kill": 3847,
+              "danio_promedio": 35974,
+              "danio_total": 7878355,
+              "partidas": 219
+            },
+            {
+              "amigos": [
+                "johnadis-las"
+              ],
+              "asesinatos": 2419,
+              "campeones_ks": [
+                {
+                  "asesinatos": 176,
+                  "campeon": "Locke",
+                  "campeon_id": 805,
+                  "danio_por_kill": 2194,
+                  "danio_promedio": 25746,
+                  "partidas": 15
+                },
+                {
+                  "asesinatos": 157,
+                  "campeon": "Akshan",
+                  "campeon_id": 166,
+                  "danio_por_kill": 2381,
+                  "danio_promedio": 23361,
+                  "partidas": 16
+                },
+                {
+                  "asesinatos": 118,
+                  "campeon": "Vex",
+                  "campeon_id": 711,
+                  "danio_por_kill": 2851,
+                  "danio_promedio": 33637,
+                  "partidas": 10
+                },
+                {
+                  "asesinatos": 20,
+                  "campeon": "Shyvana",
+                  "campeon_id": 102,
+                  "danio_por_kill": 3018,
+                  "danio_promedio": 10060,
+                  "partidas": 6
+                },
+                {
+                  "asesinatos": 61,
+                  "campeon": "Syndra",
+                  "campeon_id": 134,
+                  "danio_por_kill": 3099,
+                  "danio_promedio": 31502,
+                  "partidas": 6
+                }
+              ],
+              "danio_por_kill": 4226,
+              "danio_promedio": 26076,
+              "danio_total": 10221638,
+              "partidas": 392
+            },
+            {
+              "amigos": [
+                "iskrat-las"
+              ],
+              "asesinatos": 1850,
+              "campeones_ks": [
+                {
+                  "asesinatos": 97,
+                  "campeon": "MissFortune",
+                  "campeon_id": 21,
+                  "danio_por_kill": 2700,
+                  "danio_promedio": 26194,
+                  "partidas": 10
+                },
+                {
+                  "asesinatos": 33,
+                  "campeon": "Akali",
+                  "campeon_id": 84,
+                  "danio_por_kill": 3260,
+                  "danio_promedio": 17932,
+                  "partidas": 6
+                },
+                {
+                  "asesinatos": 43,
+                  "campeon": "Pantheon",
+                  "campeon_id": 80,
+                  "danio_por_kill": 3350,
+                  "danio_promedio": 20579,
+                  "partidas": 7
+                },
+                {
+                  "asesinatos": 43,
+                  "campeon": "Tristana",
+                  "campeon_id": 18,
+                  "danio_por_kill": 3680,
+                  "danio_promedio": 31646,
+                  "partidas": 5
+                },
+                {
+                  "asesinatos": 25,
+                  "campeon": "Sejuani",
+                  "campeon_id": 113,
+                  "danio_por_kill": 3993,
+                  "danio_promedio": 16637,
+                  "partidas": 6
+                }
+              ],
+              "danio_por_kill": 4449,
+              "danio_promedio": 24068,
+              "danio_total": 8231223,
+              "partidas": 342
+            }
+          ],
+          "ranking_modo_pve": [
+            {
+              "amigos": [
+                "iskrat-las"
+              ],
+              "cs_min": 6.2,
+              "kp_promedio": 40.4,
+              "partidas": 342
+            },
+            {
+              "amigos": [
+                "nic-las"
+              ],
+              "cs_min": 5.6,
+              "kp_promedio": 42.3,
+              "partidas": 219
+            },
+            {
+              "amigos": [
+                "johnadis-las"
+              ],
+              "cs_min": 5.2,
+              "kp_promedio": 46.2,
+              "partidas": 391
+            },
+            {
+              "amigos": [
+                "gralmogeko-las"
+              ],
+              "cs_min": 6.7,
+              "kp_promedio": 47.6,
+              "partidas": 219
+            },
+            {
+              "amigos": [
+                "big-gato-las"
+              ],
+              "cs_min": 6.4,
+              "kp_promedio": 48.4,
+              "partidas": 184
+            }
+          ],
           "tops_global": {
             "mejor_jugador_anio": [
               {
