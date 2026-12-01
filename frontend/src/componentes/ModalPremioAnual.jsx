@@ -148,80 +148,105 @@ function VistaPartidasCampeon({ campeonItem, porSlug, ddragon }) {
   );
 }
 
+function FilaCampeonKs({ c, puesto, primero, ultimo, maxDanioPorKill, ddragon }) {
+  const campeon = nombreCampeon(ddragon, c.campeon_id, c.campeon);
+  const colorValor = primero ? "text-derrota" : ultimo ? "text-victoria" : "text-sapo";
+  const colorBarra = primero ? "bg-derrota/80" : ultimo ? "bg-victoria/75" : "bg-sapo/75";
+  const ancho =
+    maxDanioPorKill > 0
+      ? Math.max(8, Math.min(100, Math.round((c.danio_por_kill / maxDanioPorKill) * 100)))
+      : 100;
+
+  return (
+    <li
+      data-primero={primero ? "" : undefined}
+      className={`flex gap-2 rounded-md border p-2.5 sm:gap-3 ${
+        primero ? "border-sapo/60 bg-sapo-fondo" : "border-borde bg-fondo"
+      }`}
+    >
+      <span
+        className={`marcador min-w-8 shrink-0 leading-none ${
+          primero ? "text-3xl text-sapo" : "pt-0.5 text-xl text-texto-suave"
+        }`}
+      >
+        #{puesto}
+      </span>
+
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <ImagenDD
+              src={urlCampeon(ddragon, c.campeon_id, c.campeon)}
+              alt={campeon}
+              respaldo={campeon}
+              tamaño={28}
+              className="shrink-0 rounded border border-borde/70"
+            />
+            <span className="truncate font-semibold text-texto">{campeon}</span>
+          </div>
+          <span className={`marcador cifras shrink-0 text-xl leading-none ${colorValor}`}>
+            {fmtEntero.format(c.danio_por_kill)} daño/kill
+          </span>
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="h-1.5 overflow-hidden rounded-full border border-borde/40 bg-superficie-alta"
+        >
+          <div className={`h-full rounded-full ${colorBarra}`} style={{ width: `${ancho}%` }} />
+        </div>
+
+        <p className="cifras text-xs text-texto-suave">
+          {c.partidas} partidas · {fmtEntero.format(c.asesinatos)} kills ·{" "}
+          {fmtEntero.format(c.danio_promedio)} daño prom.
+        </p>
+      </div>
+    </li>
+  );
+}
+
 function VistaCampeonesKs({ jugadorItem, porSlug, ddragon }) {
   const slug = jugadorItem.amigos?.[0] ?? "";
   const nombre = nombreAmigo(porSlug, slug);
   const lista = jugadorItem.campeones_ks ?? [];
-  const maxDanioPorKill = lista[lista.length - 1]?.danio_por_kill ?? 0;
+  const menosKs = jugadorItem.campeon_menos_ks ?? null;
+  const maxDanioPorKill =
+    menosKs?.danio_por_kill ?? lista[lista.length - 1]?.danio_por_kill ?? 0;
 
   return (
     <>
-      {lista.length > 1 && (
+      {(lista.length > 1 || menosKs) && (
         <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-medium text-texto-suave">
           <span className="text-derrota/90">↑ Más KS (menos daño/kill)</span>
           <span className="text-victoria/90">Más daño por kill ↓</span>
         </div>
       )}
       <ol aria-label={`Campeones KS de ${nombre}`} className="cascada space-y-2">
-        {lista.map((c, idx) => {
-          const primero = idx === 0;
-          const ultimo = lista.length > 1 && idx === lista.length - 1;
-          const campeon = nombreCampeon(ddragon, c.campeon_id, c.campeon);
-          const colorValor = primero ? "text-derrota" : ultimo ? "text-victoria" : "text-sapo";
-          const colorBarra = primero ? "bg-derrota/80" : ultimo ? "bg-victoria/75" : "bg-sapo/75";
-          const ancho =
-            maxDanioPorKill > 0
-              ? Math.max(8, Math.min(100, Math.round((c.danio_por_kill / maxDanioPorKill) * 100)))
-              : 100;
-
-          return (
-            <li
-              key={`ks-${c.campeon_id}`}
-              data-primero={primero ? "" : undefined}
-              className={`flex gap-2 rounded-md border p-2.5 sm:gap-3 ${
-                primero ? "border-sapo/60 bg-sapo-fondo" : "border-borde bg-fondo"
-              }`}
-            >
-              <span
-                className={`marcador w-8 shrink-0 leading-none ${
-                  primero ? "text-3xl text-sapo" : "pt-0.5 text-xl text-texto-suave"
-                }`}
-              >
-                #{idx + 1}
-              </span>
-
-              <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex min-w-0 items-center gap-2">
-                    <ImagenDD
-                      src={urlCampeon(ddragon, c.campeon_id, c.campeon)}
-                      alt={campeon}
-                      respaldo={campeon}
-                      tamaño={28}
-                      className="shrink-0 rounded border border-borde/70"
-                    />
-                    <span className="truncate font-semibold text-texto">{campeon}</span>
-                  </div>
-                  <span className={`marcador cifras shrink-0 text-xl leading-none ${colorValor}`}>
-                    {fmtEntero.format(c.danio_por_kill)} daño/kill
-                  </span>
-                </div>
-
-                <div
-                  aria-hidden="true"
-                  className="h-1.5 overflow-hidden rounded-full border border-borde/40 bg-superficie-alta"
-                >
-                  <div className={`h-full rounded-full ${colorBarra}`} style={{ width: `${ancho}%` }} />
-                </div>
-
-                <p className="cifras text-xs text-texto-suave">
-                  {c.partidas} partidas · {fmtEntero.format(c.asesinatos)} kills ·{" "}
-                  {fmtEntero.format(c.danio_promedio)} daño prom.
-                </p>
-              </div>
-            </li>
-          );
-        })}
+        {lista.map((c, idx) => (
+          <FilaCampeonKs
+            key={`ks-${c.campeon_id}`}
+            c={c}
+            puesto={idx + 1}
+            primero={idx === 0}
+            ultimo={!menosKs && lista.length > 1 && idx === lista.length - 1}
+            maxDanioPorKill={maxDanioPorKill}
+            ddragon={ddragon}
+          />
+        ))}
+        {menosKs && (
+          <>
+            <li aria-hidden="true" className="my-1 border-t border-dashed border-borde/80" />
+            <FilaCampeonKs
+              key={`ks-ultimo-${menosKs.campeon_id}`}
+              c={menosKs}
+              puesto={menosKs.puesto}
+              primero={false}
+              ultimo={true}
+              maxDanioPorKill={maxDanioPorKill}
+              ddragon={ddragon}
+            />
+          </>
+        )}
       </ol>
     </>
   );
