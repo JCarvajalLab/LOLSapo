@@ -11,7 +11,7 @@ from pathlib import Path
 from . import ddragon as datos_ddragon
 from .campeones import calcular_estadisticas_campeones
 from .config import Amigo
-from .destacados import calcular_destacados
+from .destacados import calcular_destacados, construir_detalles_destacados
 from .modos import MapaModos
 from .ranking import calcular_ranking
 from .records import calcular_records
@@ -808,12 +808,36 @@ def _partidas_registradas(dir_registro: Path, amigo: Amigo, ahora_ms: int) -> li
     return list(registro["partidas"].values())
 
 
+def _registrar_elementos_partida(usados: dict[str, set[int]], partida: dict) -> None:
+    if partida.get("campeon_id") is not None:
+        usados["campeones"].add(partida["campeon_id"])
+    usados["campeones"].update(
+        p["campeon_id"] for p in partida.get("participantes", []) if p.get("campeon_id")
+    )
+    for eq in (partida.get("equipos") or {}).values():
+        usados["campeones"].update(b for b in eq.get("baneos", []) if b)
+    usados["hechizos"].update(h for h in partida.get("hechizos", []) if h)
+    usados["items"].update(i for i in partida.get("items", []) if i)
+    runas = partida.get("runas") or {}
+    usados["runas"].update(r for r in runas.values() if isinstance(r, int))
+    usados["runas"].update(r for r in runas.get("primarias", []) if isinstance(r, int))
+    usados["runas"].update(r for r in runas.get("secundarias", []) if isinstance(r, int))
+    for p in partida.get("participantes", []):
+        usados["hechizos"].update(h for h in p.get("hechizos", []) if h)
+        usados["items"].update(i for i in p.get("items", []) if i)
+        p_runas = p.get("runas") or {}
+        usados["runas"].update(r for r in p_runas.values() if isinstance(r, int))
+        usados["runas"].update(r for r in p_runas.get("primarias", []) if isinstance(r, int))
+        usados["runas"].update(r for r in p_runas.get("secundarias", []) if isinstance(r, int))
+
+
 def _elementos_usados(
     entradas: list[dict],
     en_vivo: list[dict],
     destacados: dict | None = None,
     campeones: dict | None = None,
     records: dict | None = None,
+    detalles_destacados: dict | None = None,
 ) -> dict[str, set[int]]:
     usados: dict[str, set[int]] = {
         "campeones": set(),
@@ -825,29 +849,9 @@ def _elementos_usados(
         if entrada["jugando"] and entrada["jugando"]["campeon_id"] is not None:
             usados["campeones"].add(entrada["jugando"]["campeon_id"])
         for partida in entrada["partidas"]:
-            usados["campeones"].add(partida["campeon_id"])
-            usados["campeones"].update(
-                p["campeon_id"] for p in partida.get("participantes", []) if p.get("campeon_id")
-            )
-            for eq in (partida.get("equipos") or {}).values():
-                usados["campeones"].update(b for b in eq.get("baneos", []) if b)
-            usados["hechizos"].update(h for h in partida.get("hechizos", []) if h)
-            usados["items"].update(i for i in partida.get("items", []) if i)
-            runas = partida.get("runas") or {}
-            usados["runas"].update(r for r in runas.values() if isinstance(r, int))
-            usados["runas"].update(r for r in runas.get("primarias", []) if isinstance(r, int))
-            usados["runas"].update(r for r in runas.get("secundarias", []) if isinstance(r, int))
-            for p in partida.get("participantes", []):
-                usados["hechizos"].update(h for h in p.get("hechizos", []) if h)
-                usados["items"].update(i for i in p.get("items", []) if i)
-                p_runas = p.get("runas") or {}
-                usados["runas"].update(r for r in p_runas.values() if isinstance(r, int))
-                usados["runas"].update(
-                    r for r in p_runas.get("primarias", []) if isinstance(r, int)
-                )
-                usados["runas"].update(
-                    r for r in p_runas.get("secundarias", []) if isinstance(r, int)
-                )
+            _registrar_elementos_partida(usados, partida)
+    for partida in ((detalles_destacados or {}).get("partidas") or {}).values():
+        _registrar_elementos_partida(usados, partida)
     for clave in (
         "mejor_jugador_hoy",
         "peor_jugador_hoy",
@@ -988,12 +992,21 @@ def ejecutar(
     escribir_json_atomico(ruta_cache, cache_en_vivo)
     en_vivo = _partidas_en_vivo(activas, mapa, slug_por_puuid, rangos, maestrias, premades)
 
+    detalles_destacados = construir_detalles_destacados(destacados, registradas, mapa)
+
     salida = {
         "version": VERSION_SALIDA,
         "actualizado": ahora.isoformat(timespec="seconds").replace("+00:00", "Z"),
         "ddragon": datos_ddragon.para_salida(
             ddragon,
-            _elementos_usados(entradas, en_vivo, destacados, estadisticas_campeones, datos_records),
+            _elementos_usados(
+                entradas,
+                en_vivo,
+                destacados,
+                estadisticas_campeones,
+                datos_records,
+                detalles_destacados,
+            ),
         ),
         "en_vivo": en_vivo,
         "destacados": destacados,
@@ -1004,17 +1017,24 @@ def ejecutar(
         "ranking": calcular_ranking(entradas),
     }
 
-    # Última barrera: ninguna key (esta u otra) debe terminar en un archivo que lee la web.
-    texto = json.dumps(salida, ensure_ascii=False)
-    if (api_key and api_key in texto) or "RGAPI-" in texto.upper():
-        raise SecretoEnSalida("La API key apareció en los datos de salida; no se escribió nada.")
-    # Los PUUID solo viven en el registro local: la web identifica a los amigos por su slug.
     puuids = set(slug_por_puuid) | {
         j["puuid"] for activa in activas for j in activa["participantes"] if j["puuid"]
     }
-    if any(puuid in texto for puuid in puuids):
-        raise SecretoEnSalida("Un PUUID apareció en los datos de salida; no se escribió nada.")
+    _asegurar_sin_secretos(salida, api_key, puuids)
+    _asegurar_sin_secretos(detalles_destacados, api_key, puuids)
 
     escribir_json_atomico(ruta_salida, salida)
+    escribir_json_atomico(
+        Path(ruta_salida).with_name("detalles_destacados.json"), detalles_destacados
+    )
     log.info("lol.json generado en %.1f s: %s", time.monotonic() - inicio, ruta_salida)
     return salida
+
+
+def _asegurar_sin_secretos(datos: dict, api_key: str, puuids: set[str]) -> None:
+    """Última barrera: ninguna key ni PUUID debe terminar en un archivo que lee la web."""
+    texto = json.dumps(datos, ensure_ascii=False)
+    if (api_key and api_key in texto) or "RGAPI-" in texto.upper():
+        raise SecretoEnSalida("La API key apareció en los datos de salida; no se escribió nada.")
+    if any(puuid in texto for puuid in puuids):
+        raise SecretoEnSalida("Un PUUID apareció en los datos de salida; no se escribió nada.")
