@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-04T03:56:16Z",
+  "actualizado": "2026-12-04T04:01:17Z",
   "amigos": [
     {
       "actividad": {
@@ -118640,464 +118640,45 @@
       }
     },
     "balance_hoy": null,
-    "balance_mes": {
-      "amigos": [
-        "big-gato-las",
-        "gralmogeko-las",
-        "iskrat-las",
-        "johnadis-las",
-        "nic-las"
-      ],
-      "derrotas": 3,
-      "jugadas": {
-        "big-gato-las": 5,
-        "gralmogeko-las": 5,
-        "iskrat-las": 5,
-        "johnadis-las": 5,
-        "nic-las": 5
-      },
-      "partidas": 5,
-      "victorias": 2,
-      "winrate": 40.0
-    },
+    "balance_mes": null,
     "hoy_desde": 1796310000000,
     "mas_partidas": null,
     "mejor_jugador_hoy": null,
-    "mejor_jugador_mes": {
-      "amigos": [
-        "iskrat-las"
-      ],
-      "asesinatos": 2,
-      "asistencias": 20,
-      "campeon": "JarvanIV",
-      "campeon_id": 59,
-      "danio": 20174,
-      "fecha": 1793757224066,
-      "kda": 7.33,
-      "modo": "Normal (Reclutamiento)",
-      "muertes": 3,
-      "partida_id": "LA2_1635180985",
-      "resultado": "victoria"
-    },
+    "mejor_jugador_mes": null,
     "mejor_jugador_semana": null,
     "mejor_winrate": null,
     "mes": {
       "anio": 2026,
-      "cerrado": true,
-      "desde": 1793505600000,
-      "hasta": 1796097600000,
-      "mes": 11,
-      "nombre": "noviembre"
+      "cerrado": false,
+      "desde": 1796097600000,
+      "hasta": 1798776000000,
+      "mes": 12,
+      "nombre": "diciembre"
     },
     "peor_jugador_hoy": null,
-    "peor_jugador_mes": {
-      "amigos": [
-        "gralmogeko-las"
-      ],
-      "asesinatos": 6,
-      "asistencias": 1,
-      "campeon": "Zaahen",
-      "campeon_id": 904,
-      "danio": 19393,
-      "fecha": 1793510225671,
-      "kda": 0.5,
-      "modo": "Normal (Reclutamiento)",
-      "muertes": 14,
-      "partida_id": "LA2_1634571682",
-      "resultado": "derrota"
-    },
+    "peor_jugador_mes": null,
     "peor_jugador_semana": null,
     "racha_derrotas_grupo": null,
     "racha_victorias_grupo": null,
     "semana_desde": 1796011200000,
     "tops": {
       "balance_hoy": [],
-      "balance_mes": [
-        {
-          "amigos": [
-            "big-gato-las"
-          ],
-          "derrotas": 3,
-          "partidas": 5,
-          "victorias": 2,
-          "winrate": 40.0
-        },
-        {
-          "amigos": [
-            "gralmogeko-las"
-          ],
-          "derrotas": 3,
-          "partidas": 5,
-          "victorias": 2,
-          "winrate": 40.0
-        },
-        {
-          "amigos": [
-            "iskrat-las"
-          ],
-          "derrotas": 3,
-          "partidas": 5,
-          "victorias": 2,
-          "winrate": 40.0
-        },
-        {
-          "amigos": [
-            "johnadis-las"
-          ],
-          "derrotas": 3,
-          "partidas": 5,
-          "victorias": 2,
-          "winrate": 40.0
-        },
-        {
-          "amigos": [
-            "nic-las"
-          ],
-          "derrotas": 3,
-          "partidas": 5,
-          "victorias": 2,
-          "winrate": 40.0
-        }
-      ],
+      "balance_mes": [],
       "mas_partidas": [],
       "mejor_jugador_hoy": [],
-      "mejor_jugador_mes": [
-        {
-          "amigos": [
-            "iskrat-las"
-          ],
-          "asesinatos": 2,
-          "asistencias": 20,
-          "campeon": "JarvanIV",
-          "campeon_id": 59,
-          "danio": 20174,
-          "fecha": 1793757224066,
-          "kda": 7.33,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 3,
-          "partida_id": "LA2_1635180985",
-          "resultado": "victoria"
-        },
-        {
-          "amigos": [
-            "gralmogeko-las"
-          ],
-          "asesinatos": 26,
-          "asistencias": 5,
-          "campeon": "Locke",
-          "campeon_id": 805,
-          "danio": 48197,
-          "fecha": 1793757224066,
-          "kda": 6.2,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 5,
-          "partida_id": "LA2_1635180985",
-          "resultado": "victoria"
-        },
-        {
-          "amigos": [
-            "johnadis-las"
-          ],
-          "asesinatos": 18,
-          "asistencias": 17,
-          "campeon": "Vex",
-          "campeon_id": 711,
-          "danio": 74497,
-          "fecha": 1793761330141,
-          "kda": 5.0,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 7,
-          "partida_id": "LA2_1635197800",
-          "resultado": "victoria"
-        },
-        {
-          "amigos": [
-            "nic-las"
-          ],
-          "asesinatos": 7,
-          "asistencias": 10,
-          "campeon": "Jax",
-          "campeon_id": 24,
-          "danio": 25000,
-          "fecha": 1793757224066,
-          "kda": 4.25,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 4,
-          "partida_id": "LA2_1635180985",
-          "resultado": "victoria"
-        },
-        {
-          "amigos": [
-            "big-gato-las"
-          ],
-          "asesinatos": 0,
-          "asistencias": 16,
-          "campeon": "Nautilus",
-          "campeon_id": 111,
-          "danio": 8946,
-          "fecha": 1793757224066,
-          "kda": 4.0,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 4,
-          "partida_id": "LA2_1635180985",
-          "resultado": "victoria"
-        }
-      ],
+      "mejor_jugador_mes": [],
       "mejor_jugador_semana": [],
       "mejor_winrate": [],
       "peor_jugador_hoy": [],
-      "peor_jugador_mes": [
-        {
-          "amigos": [
-            "gralmogeko-las"
-          ],
-          "asesinatos": 6,
-          "asistencias": 1,
-          "campeon": "Zaahen",
-          "campeon_id": 904,
-          "danio": 19393,
-          "fecha": 1793510225671,
-          "kda": 0.5,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 14,
-          "partida_id": "LA2_1634571682",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "big-gato-las"
-          ],
-          "asesinatos": 0,
-          "asistencias": 4,
-          "campeon": "Sion",
-          "campeon_id": 14,
-          "danio": 13645,
-          "fecha": 1793754744678,
-          "kda": 0.67,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 6,
-          "partida_id": "LA2_1635173585",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "johnadis-las"
-          ],
-          "asesinatos": 2,
-          "asistencias": 8,
-          "campeon": "JarvanIV",
-          "campeon_id": 59,
-          "danio": 12134,
-          "fecha": 1793510225671,
-          "kda": 1.25,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 8,
-          "partida_id": "LA2_1634571682",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "iskrat-las"
-          ],
-          "asesinatos": 6,
-          "asistencias": 10,
-          "campeon": "Pantheon",
-          "campeon_id": 80,
-          "danio": 17456,
-          "fecha": 1793510225671,
-          "kda": 1.45,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 11,
-          "partida_id": "LA2_1634571682",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "nic-las"
-          ],
-          "asesinatos": 6,
-          "asistencias": 6,
-          "campeon": "Lucian",
-          "campeon_id": 236,
-          "danio": 17296,
-          "fecha": 1793510225671,
-          "kda": 1.5,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 8,
-          "partida_id": "LA2_1634571682",
-          "resultado": "derrota"
-        }
-      ],
+      "peor_jugador_mes": [],
       "peor_jugador_semana": []
     },
     "tops_global": {
       "mejor_jugador_hoy": [],
-      "mejor_jugador_mes": [
-        {
-          "amigos": [
-            "iskrat-las"
-          ],
-          "asesinatos": 2,
-          "asistencias": 20,
-          "campeon": "JarvanIV",
-          "campeon_id": 59,
-          "danio": 20174,
-          "fecha": 1793757224066,
-          "kda": 7.33,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 3,
-          "partida_id": "LA2_1635180985",
-          "resultado": "victoria"
-        },
-        {
-          "amigos": [
-            "gralmogeko-las"
-          ],
-          "asesinatos": 26,
-          "asistencias": 5,
-          "campeon": "Locke",
-          "campeon_id": 805,
-          "danio": 48197,
-          "fecha": 1793757224066,
-          "kda": 6.2,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 5,
-          "partida_id": "LA2_1635180985",
-          "resultado": "victoria"
-        },
-        {
-          "amigos": [
-            "johnadis-las"
-          ],
-          "asesinatos": 18,
-          "asistencias": 17,
-          "campeon": "Vex",
-          "campeon_id": 711,
-          "danio": 74497,
-          "fecha": 1793761330141,
-          "kda": 5.0,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 7,
-          "partida_id": "LA2_1635197800",
-          "resultado": "victoria"
-        },
-        {
-          "amigos": [
-            "nic-las"
-          ],
-          "asesinatos": 7,
-          "asistencias": 10,
-          "campeon": "Jax",
-          "campeon_id": 24,
-          "danio": 25000,
-          "fecha": 1793757224066,
-          "kda": 4.25,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 4,
-          "partida_id": "LA2_1635180985",
-          "resultado": "victoria"
-        },
-        {
-          "amigos": [
-            "big-gato-las"
-          ],
-          "asesinatos": 0,
-          "asistencias": 16,
-          "campeon": "Nautilus",
-          "campeon_id": 111,
-          "danio": 8946,
-          "fecha": 1793757224066,
-          "kda": 4.0,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 4,
-          "partida_id": "LA2_1635180985",
-          "resultado": "victoria"
-        }
-      ],
+      "mejor_jugador_mes": [],
       "mejor_jugador_semana": [],
       "peor_jugador_hoy": [],
-      "peor_jugador_mes": [
-        {
-          "amigos": [
-            "gralmogeko-las"
-          ],
-          "asesinatos": 6,
-          "asistencias": 1,
-          "campeon": "Zaahen",
-          "campeon_id": 904,
-          "danio": 19393,
-          "fecha": 1793510225671,
-          "kda": 0.5,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 14,
-          "partida_id": "LA2_1634571682",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "big-gato-las"
-          ],
-          "asesinatos": 0,
-          "asistencias": 4,
-          "campeon": "Sion",
-          "campeon_id": 14,
-          "danio": 13645,
-          "fecha": 1793754744678,
-          "kda": 0.67,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 6,
-          "partida_id": "LA2_1635173585",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "johnadis-las"
-          ],
-          "asesinatos": 2,
-          "asistencias": 8,
-          "campeon": "JarvanIV",
-          "campeon_id": 59,
-          "danio": 12134,
-          "fecha": 1793510225671,
-          "kda": 1.25,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 8,
-          "partida_id": "LA2_1634571682",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "gralmogeko-las"
-          ],
-          "asesinatos": 7,
-          "asistencias": 6,
-          "campeon": "Draven",
-          "campeon_id": 119,
-          "danio": 14886,
-          "fecha": 1793754744678,
-          "kda": 1.44,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 9,
-          "partida_id": "LA2_1635173585",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "iskrat-las"
-          ],
-          "asesinatos": 6,
-          "asistencias": 10,
-          "campeon": "Pantheon",
-          "campeon_id": 80,
-          "danio": 17456,
-          "fecha": 1793510225671,
-          "kda": 1.45,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 11,
-          "partida_id": "LA2_1634571682",
-          "resultado": "derrota"
-        }
-      ],
+      "peor_jugador_mes": [],
       "peor_jugador_semana": []
     }
   },
