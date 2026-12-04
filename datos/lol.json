@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-04T03:01:18Z",
+  "actualizado": "2026-12-04T03:06:11Z",
   "amigos": [
     {
       "actividad": {
@@ -46852,316 +46852,60 @@
         "winrate": 51.9
       },
       "dias_30": {
-        "campeones": [
-          {
-            "amigo_principal": "iskrat-las",
-            "amigos": [
-              {
-                "partidas": 1,
-                "slug": "iskrat-las"
-              }
-            ],
-            "campeon": "Ambessa",
-            "campeon_id": 799,
-            "cs": 304,
-            "cs_minuto": 5.0,
-            "cs_promedio": 304.0,
-            "danio_promedio": 51119,
-            "derrotas": 0,
-            "kda": 2.8,
-            "partidas": 1,
-            "promedio_kda": {
-              "asesinatos": 9.0,
-              "asistencias": 19.0,
-              "muertes": 10.0
-            },
-            "victorias": 1,
-            "winrate": 100.0
-          },
-          {
-            "amigo_principal": "nic-las",
-            "amigos": [
-              {
-                "partidas": 1,
-                "slug": "nic-las"
-              }
-            ],
-            "campeon": "Lux",
-            "campeon_id": 99,
-            "cs": 105,
-            "cs_minuto": 1.7,
-            "cs_promedio": 105.0,
-            "danio_promedio": 33867,
-            "derrotas": 0,
-            "kda": 2.5,
-            "partidas": 1,
-            "promedio_kda": {
-              "asesinatos": 7.0,
-              "asistencias": 23.0,
-              "muertes": 12.0
-            },
-            "victorias": 1,
-            "winrate": 100.0
-          },
-          {
-            "amigo_principal": "gralmogeko-las",
-            "amigos": [
-              {
-                "partidas": 1,
-                "slug": "gralmogeko-las"
-              }
-            ],
-            "campeon": "Rengar",
-            "campeon_id": 107,
-            "cs": 336,
-            "cs_minuto": 5.6,
-            "cs_promedio": 336.0,
-            "danio_promedio": 46257,
-            "derrotas": 0,
-            "kda": 1.67,
-            "partidas": 1,
-            "promedio_kda": {
-              "asesinatos": 13.0,
-              "asistencias": 17.0,
-              "muertes": 18.0
-            },
-            "victorias": 1,
-            "winrate": 100.0
-          },
-          {
-            "amigo_principal": "johnadis-las",
-            "amigos": [
-              {
-                "partidas": 1,
-                "slug": "johnadis-las"
-              }
-            ],
-            "campeon": "Vex",
-            "campeon_id": 711,
-            "cs": 340,
-            "cs_minuto": 5.6,
-            "cs_promedio": 340.0,
-            "danio_promedio": 74497,
-            "derrotas": 0,
-            "kda": 5.0,
-            "partidas": 1,
-            "promedio_kda": {
-              "asesinatos": 18.0,
-              "asistencias": 17.0,
-              "muertes": 7.0
-            },
-            "victorias": 1,
-            "winrate": 100.0
-          },
-          {
-            "amigo_principal": "big-gato-las",
-            "amigos": [
-              {
-                "partidas": 1,
-                "slug": "big-gato-las"
-              }
-            ],
-            "campeon": "Xayah",
-            "campeon_id": 498,
-            "cs": 476,
-            "cs_minuto": 7.9,
-            "cs_promedio": 476.0,
-            "danio_promedio": 52946,
-            "derrotas": 0,
-            "kda": 2.64,
-            "partidas": 1,
-            "promedio_kda": {
-              "asesinatos": 13.0,
-              "asistencias": 16.0,
-              "muertes": 11.0
-            },
-            "victorias": 1,
-            "winrate": 100.0
-          }
-        ],
+        "campeones": [],
         "por_linea": {
-          "BOTTOM": [
-            {
-              "amigo_principal": "big-gato-las",
-              "amigos": [
-                {
-                  "partidas": 1,
-                  "slug": "big-gato-las"
-                }
-              ],
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "cs": 476,
-              "cs_minuto": 7.9,
-              "cs_promedio": 476.0,
-              "danio_promedio": 52946,
-              "derrotas": 0,
-              "kda": 2.64,
-              "partidas": 1,
-              "promedio_kda": {
-                "asesinatos": 13.0,
-                "asistencias": 16.0,
-                "muertes": 11.0
-              },
-              "victorias": 1,
-              "winrate": 100.0
-            }
-          ],
-          "JUNGLE": [
-            {
-              "amigo_principal": "gralmogeko-las",
-              "amigos": [
-                {
-                  "partidas": 1,
-                  "slug": "gralmogeko-las"
-                }
-              ],
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "cs": 336,
-              "cs_minuto": 5.6,
-              "cs_promedio": 336.0,
-              "danio_promedio": 46257,
-              "derrotas": 0,
-              "kda": 1.67,
-              "partidas": 1,
-              "promedio_kda": {
-                "asesinatos": 13.0,
-                "asistencias": 17.0,
-                "muertes": 18.0
-              },
-              "victorias": 1,
-              "winrate": 100.0
-            }
-          ],
-          "MIDDLE": [
-            {
-              "amigo_principal": "johnadis-las",
-              "amigos": [
-                {
-                  "partidas": 1,
-                  "slug": "johnadis-las"
-                }
-              ],
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "cs": 340,
-              "cs_minuto": 5.6,
-              "cs_promedio": 340.0,
-              "danio_promedio": 74497,
-              "derrotas": 0,
-              "kda": 5.0,
-              "partidas": 1,
-              "promedio_kda": {
-                "asesinatos": 18.0,
-                "asistencias": 17.0,
-                "muertes": 7.0
-              },
-              "victorias": 1,
-              "winrate": 100.0
-            }
-          ],
-          "TOP": [
-            {
-              "amigo_principal": "iskrat-las",
-              "amigos": [
-                {
-                  "partidas": 1,
-                  "slug": "iskrat-las"
-                }
-              ],
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "cs": 304,
-              "cs_minuto": 5.0,
-              "cs_promedio": 304.0,
-              "danio_promedio": 51119,
-              "derrotas": 0,
-              "kda": 2.8,
-              "partidas": 1,
-              "promedio_kda": {
-                "asesinatos": 9.0,
-                "asistencias": 19.0,
-                "muertes": 10.0
-              },
-              "victorias": 1,
-              "winrate": 100.0
-            }
-          ],
-          "UTILITY": [
-            {
-              "amigo_principal": "nic-las",
-              "amigos": [
-                {
-                  "partidas": 1,
-                  "slug": "nic-las"
-                }
-              ],
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "cs": 105,
-              "cs_minuto": 1.7,
-              "cs_promedio": 105.0,
-              "danio_promedio": 33867,
-              "derrotas": 0,
-              "kda": 2.5,
-              "partidas": 1,
-              "promedio_kda": {
-                "asesinatos": 7.0,
-                "asistencias": 23.0,
-                "muertes": 12.0
-              },
-              "victorias": 1,
-              "winrate": 100.0
-            }
-          ]
+          "BOTTOM": [],
+          "JUNGLE": [],
+          "MIDDLE": [],
+          "TOP": [],
+          "UTILITY": []
         },
         "resumen_lineas": {
           "BOTTOM": {
             "derrotas": 0,
-            "partidas": 1,
-            "porcentaje": 20.0,
+            "partidas": 0,
+            "porcentaje": 0.0,
             "posicion": "BOTTOM",
-            "victorias": 1,
-            "winrate": 100.0
+            "victorias": 0,
+            "winrate": null
           },
           "JUNGLE": {
             "derrotas": 0,
-            "partidas": 1,
-            "porcentaje": 20.0,
+            "partidas": 0,
+            "porcentaje": 0.0,
             "posicion": "JUNGLE",
-            "victorias": 1,
-            "winrate": 100.0
+            "victorias": 0,
+            "winrate": null
           },
           "MIDDLE": {
             "derrotas": 0,
-            "partidas": 1,
-            "porcentaje": 20.0,
+            "partidas": 0,
+            "porcentaje": 0.0,
             "posicion": "MIDDLE",
-            "victorias": 1,
-            "winrate": 100.0
+            "victorias": 0,
+            "winrate": null
           },
           "TOP": {
             "derrotas": 0,
-            "partidas": 1,
-            "porcentaje": 20.0,
+            "partidas": 0,
+            "porcentaje": 0.0,
             "posicion": "TOP",
-            "victorias": 1,
-            "winrate": 100.0
+            "victorias": 0,
+            "winrate": null
           },
           "UTILITY": {
             "derrotas": 0,
-            "partidas": 1,
-            "porcentaje": 20.0,
+            "partidas": 0,
+            "porcentaje": 0.0,
             "posicion": "UTILITY",
-            "victorias": 1,
-            "winrate": 100.0
+            "victorias": 0,
+            "winrate": null
           }
         },
         "total_derrotas": 0,
-        "total_partidas": 5,
-        "total_victorias": 5,
-        "winrate": 100.0
+        "total_partidas": 0,
+        "total_victorias": 0,
+        "winrate": null
       },
       "dias_90": {
         "campeones": [
@@ -69764,61 +69508,9 @@
           "winrate": 51.1
         },
         "dias_30": {
-          "campeones": [
-            {
-              "amigo_principal": "big-gato-las",
-              "amigos": [
-                {
-                  "partidas": 1,
-                  "slug": "big-gato-las"
-                }
-              ],
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "cs": 476,
-              "cs_minuto": 7.9,
-              "cs_promedio": 476.0,
-              "danio_promedio": 52946,
-              "derrotas": 0,
-              "kda": 2.64,
-              "partidas": 1,
-              "promedio_kda": {
-                "asesinatos": 13.0,
-                "asistencias": 16.0,
-                "muertes": 11.0
-              },
-              "victorias": 1,
-              "winrate": 100.0
-            }
-          ],
+          "campeones": [],
           "por_linea": {
-            "BOTTOM": [
-              {
-                "amigo_principal": "big-gato-las",
-                "amigos": [
-                  {
-                    "partidas": 1,
-                    "slug": "big-gato-las"
-                  }
-                ],
-                "campeon": "Xayah",
-                "campeon_id": 498,
-                "cs": 476,
-                "cs_minuto": 7.9,
-                "cs_promedio": 476.0,
-                "danio_promedio": 52946,
-                "derrotas": 0,
-                "kda": 2.64,
-                "partidas": 1,
-                "promedio_kda": {
-                  "asesinatos": 13.0,
-                  "asistencias": 16.0,
-                  "muertes": 11.0
-                },
-                "victorias": 1,
-                "winrate": 100.0
-              }
-            ],
+            "BOTTOM": [],
             "JUNGLE": [],
             "MIDDLE": [],
             "TOP": [],
@@ -69827,11 +69519,11 @@
           "resumen_lineas": {
             "BOTTOM": {
               "derrotas": 0,
-              "partidas": 1,
-              "porcentaje": 100.0,
+              "partidas": 0,
+              "porcentaje": 0.0,
               "posicion": "BOTTOM",
-              "victorias": 1,
-              "winrate": 100.0
+              "victorias": 0,
+              "winrate": null
             },
             "JUNGLE": {
               "derrotas": 0,
@@ -69867,9 +69559,9 @@
             }
           },
           "total_derrotas": 0,
-          "total_partidas": 1,
-          "total_victorias": 1,
-          "winrate": 100.0
+          "total_partidas": 0,
+          "total_victorias": 0,
+          "winrate": null
         },
         "dias_90": {
           "campeones": [
@@ -79285,62 +78977,10 @@
           "winrate": 55.2
         },
         "dias_30": {
-          "campeones": [
-            {
-              "amigo_principal": "gralmogeko-las",
-              "amigos": [
-                {
-                  "partidas": 1,
-                  "slug": "gralmogeko-las"
-                }
-              ],
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "cs": 336,
-              "cs_minuto": 5.6,
-              "cs_promedio": 336.0,
-              "danio_promedio": 46257,
-              "derrotas": 0,
-              "kda": 1.67,
-              "partidas": 1,
-              "promedio_kda": {
-                "asesinatos": 13.0,
-                "asistencias": 17.0,
-                "muertes": 18.0
-              },
-              "victorias": 1,
-              "winrate": 100.0
-            }
-          ],
+          "campeones": [],
           "por_linea": {
             "BOTTOM": [],
-            "JUNGLE": [
-              {
-                "amigo_principal": "gralmogeko-las",
-                "amigos": [
-                  {
-                    "partidas": 1,
-                    "slug": "gralmogeko-las"
-                  }
-                ],
-                "campeon": "Rengar",
-                "campeon_id": 107,
-                "cs": 336,
-                "cs_minuto": 5.6,
-                "cs_promedio": 336.0,
-                "danio_promedio": 46257,
-                "derrotas": 0,
-                "kda": 1.67,
-                "partidas": 1,
-                "promedio_kda": {
-                  "asesinatos": 13.0,
-                  "asistencias": 17.0,
-                  "muertes": 18.0
-                },
-                "victorias": 1,
-                "winrate": 100.0
-              }
-            ],
+            "JUNGLE": [],
             "MIDDLE": [],
             "TOP": [],
             "UTILITY": []
@@ -79356,11 +78996,11 @@
             },
             "JUNGLE": {
               "derrotas": 0,
-              "partidas": 1,
-              "porcentaje": 100.0,
+              "partidas": 0,
+              "porcentaje": 0.0,
               "posicion": "JUNGLE",
-              "victorias": 1,
-              "winrate": 100.0
+              "victorias": 0,
+              "winrate": null
             },
             "MIDDLE": {
               "derrotas": 0,
@@ -79388,9 +79028,9 @@
             }
           },
           "total_derrotas": 0,
-          "total_partidas": 1,
-          "total_victorias": 1,
-          "winrate": 100.0
+          "total_partidas": 0,
+          "total_victorias": 0,
+          "winrate": null
         },
         "dias_90": {
           "campeones": [
@@ -86281,64 +85921,12 @@
           "winrate": 50.9
         },
         "dias_30": {
-          "campeones": [
-            {
-              "amigo_principal": "iskrat-las",
-              "amigos": [
-                {
-                  "partidas": 1,
-                  "slug": "iskrat-las"
-                }
-              ],
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "cs": 304,
-              "cs_minuto": 5.0,
-              "cs_promedio": 304.0,
-              "danio_promedio": 51119,
-              "derrotas": 0,
-              "kda": 2.8,
-              "partidas": 1,
-              "promedio_kda": {
-                "asesinatos": 9.0,
-                "asistencias": 19.0,
-                "muertes": 10.0
-              },
-              "victorias": 1,
-              "winrate": 100.0
-            }
-          ],
+          "campeones": [],
           "por_linea": {
             "BOTTOM": [],
             "JUNGLE": [],
             "MIDDLE": [],
-            "TOP": [
-              {
-                "amigo_principal": "iskrat-las",
-                "amigos": [
-                  {
-                    "partidas": 1,
-                    "slug": "iskrat-las"
-                  }
-                ],
-                "campeon": "Ambessa",
-                "campeon_id": 799,
-                "cs": 304,
-                "cs_minuto": 5.0,
-                "cs_promedio": 304.0,
-                "danio_promedio": 51119,
-                "derrotas": 0,
-                "kda": 2.8,
-                "partidas": 1,
-                "promedio_kda": {
-                  "asesinatos": 9.0,
-                  "asistencias": 19.0,
-                  "muertes": 10.0
-                },
-                "victorias": 1,
-                "winrate": 100.0
-              }
-            ],
+            "TOP": [],
             "UTILITY": []
           },
           "resumen_lineas": {
@@ -86368,11 +85956,11 @@
             },
             "TOP": {
               "derrotas": 0,
-              "partidas": 1,
-              "porcentaje": 100.0,
+              "partidas": 0,
+              "porcentaje": 0.0,
               "posicion": "TOP",
-              "victorias": 1,
-              "winrate": 100.0
+              "victorias": 0,
+              "winrate": null
             },
             "UTILITY": {
               "derrotas": 0,
@@ -86384,9 +85972,9 @@
             }
           },
           "total_derrotas": 0,
-          "total_partidas": 1,
-          "total_victorias": 1,
-          "winrate": 100.0
+          "total_partidas": 0,
+          "total_victorias": 0,
+          "winrate": null
         },
         "dias_90": {
           "campeones": [
@@ -95177,63 +94765,11 @@
           "winrate": 51.7
         },
         "dias_30": {
-          "campeones": [
-            {
-              "amigo_principal": "johnadis-las",
-              "amigos": [
-                {
-                  "partidas": 1,
-                  "slug": "johnadis-las"
-                }
-              ],
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "cs": 340,
-              "cs_minuto": 5.6,
-              "cs_promedio": 340.0,
-              "danio_promedio": 74497,
-              "derrotas": 0,
-              "kda": 5.0,
-              "partidas": 1,
-              "promedio_kda": {
-                "asesinatos": 18.0,
-                "asistencias": 17.0,
-                "muertes": 7.0
-              },
-              "victorias": 1,
-              "winrate": 100.0
-            }
-          ],
+          "campeones": [],
           "por_linea": {
             "BOTTOM": [],
             "JUNGLE": [],
-            "MIDDLE": [
-              {
-                "amigo_principal": "johnadis-las",
-                "amigos": [
-                  {
-                    "partidas": 1,
-                    "slug": "johnadis-las"
-                  }
-                ],
-                "campeon": "Vex",
-                "campeon_id": 711,
-                "cs": 340,
-                "cs_minuto": 5.6,
-                "cs_promedio": 340.0,
-                "danio_promedio": 74497,
-                "derrotas": 0,
-                "kda": 5.0,
-                "partidas": 1,
-                "promedio_kda": {
-                  "asesinatos": 18.0,
-                  "asistencias": 17.0,
-                  "muertes": 7.0
-                },
-                "victorias": 1,
-                "winrate": 100.0
-              }
-            ],
+            "MIDDLE": [],
             "TOP": [],
             "UTILITY": []
           },
@@ -95256,11 +94792,11 @@
             },
             "MIDDLE": {
               "derrotas": 0,
-              "partidas": 1,
-              "porcentaje": 100.0,
+              "partidas": 0,
+              "porcentaje": 0.0,
               "posicion": "MIDDLE",
-              "victorias": 1,
-              "winrate": 100.0
+              "victorias": 0,
+              "winrate": null
             },
             "TOP": {
               "derrotas": 0,
@@ -95280,9 +94816,9 @@
             }
           },
           "total_derrotas": 0,
-          "total_partidas": 1,
-          "total_victorias": 1,
-          "winrate": 100.0
+          "total_partidas": 0,
+          "total_victorias": 0,
+          "winrate": null
         },
         "dias_90": {
           "campeones": [
@@ -104923,65 +104459,13 @@
           "winrate": 51.3
         },
         "dias_30": {
-          "campeones": [
-            {
-              "amigo_principal": "nic-las",
-              "amigos": [
-                {
-                  "partidas": 1,
-                  "slug": "nic-las"
-                }
-              ],
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "cs": 105,
-              "cs_minuto": 1.7,
-              "cs_promedio": 105.0,
-              "danio_promedio": 33867,
-              "derrotas": 0,
-              "kda": 2.5,
-              "partidas": 1,
-              "promedio_kda": {
-                "asesinatos": 7.0,
-                "asistencias": 23.0,
-                "muertes": 12.0
-              },
-              "victorias": 1,
-              "winrate": 100.0
-            }
-          ],
+          "campeones": [],
           "por_linea": {
             "BOTTOM": [],
             "JUNGLE": [],
             "MIDDLE": [],
             "TOP": [],
-            "UTILITY": [
-              {
-                "amigo_principal": "nic-las",
-                "amigos": [
-                  {
-                    "partidas": 1,
-                    "slug": "nic-las"
-                  }
-                ],
-                "campeon": "Lux",
-                "campeon_id": 99,
-                "cs": 105,
-                "cs_minuto": 1.7,
-                "cs_promedio": 105.0,
-                "danio_promedio": 33867,
-                "derrotas": 0,
-                "kda": 2.5,
-                "partidas": 1,
-                "promedio_kda": {
-                  "asesinatos": 7.0,
-                  "asistencias": 23.0,
-                  "muertes": 12.0
-                },
-                "victorias": 1,
-                "winrate": 100.0
-              }
-            ]
+            "UTILITY": []
           },
           "resumen_lineas": {
             "BOTTOM": {
@@ -105018,17 +104502,17 @@
             },
             "UTILITY": {
               "derrotas": 0,
-              "partidas": 1,
-              "porcentaje": 100.0,
+              "partidas": 0,
+              "porcentaje": 0.0,
               "posicion": "UTILITY",
-              "victorias": 1,
-              "winrate": 100.0
+              "victorias": 0,
+              "winrate": null
             }
           },
           "total_derrotas": 0,
-          "total_partidas": 1,
-          "total_victorias": 1,
-          "winrate": 100.0
+          "total_partidas": 0,
+          "total_victorias": 0,
+          "winrate": null
         },
         "dias_90": {
           "campeones": [
@@ -119964,240 +119448,7 @@
           }
         }
       },
-      "dias_30": {
-        "basicos": {
-          "asesinatos": {
-            "amigo_nombre": "Johnadis",
-            "amigo_slug": "johnadis-las",
-            "campeon": "Vex",
-            "campeon_id": 711,
-            "duracion": 3630,
-            "fecha": 1793761330141,
-            "modo": "Normal (Reclutamiento)",
-            "partida_id": "LA2_1635197800",
-            "resultado": "victoria",
-            "valor": 18,
-            "valor_raw": 18
-          },
-          "asistencias": {
-            "amigo_nombre": "Nicø",
-            "amigo_slug": "nic-las",
-            "campeon": "Lux",
-            "campeon_id": 99,
-            "duracion": 3630,
-            "fecha": 1793761330141,
-            "modo": "Normal (Reclutamiento)",
-            "partida_id": "LA2_1635197800",
-            "resultado": "victoria",
-            "valor": 23,
-            "valor_raw": 23
-          },
-          "cs": {
-            "amigo_nombre": "Big Gato",
-            "amigo_slug": "big-gato-las",
-            "campeon": "Xayah",
-            "campeon_id": 498,
-            "duracion": 3630,
-            "fecha": 1793761330141,
-            "modo": "Normal (Reclutamiento)",
-            "partida_id": "LA2_1635197800",
-            "resultado": "victoria",
-            "valor": 476,
-            "valor_raw": 476
-          },
-          "cs_minuto": {
-            "amigo_nombre": "Big Gato",
-            "amigo_slug": "big-gato-las",
-            "campeon": "Xayah",
-            "campeon_id": 498,
-            "duracion": 3630,
-            "fecha": 1793761330141,
-            "modo": "Normal (Reclutamiento)",
-            "partida_id": "LA2_1635197800",
-            "resultado": "victoria",
-            "valor": "7.9",
-            "valor_raw": 7.9
-          },
-          "kda": {
-            "amigo_nombre": "Johnadis",
-            "amigo_slug": "johnadis-las",
-            "campeon": "Vex",
-            "campeon_id": 711,
-            "duracion": 3630,
-            "fecha": 1793761330141,
-            "modo": "Normal (Reclutamiento)",
-            "partida_id": "LA2_1635197800",
-            "resultado": "victoria",
-            "valor": "5.00",
-            "valor_raw": 5.0
-          },
-          "muertes": {
-            "amigo_nombre": "GralMogeko",
-            "amigo_slug": "gralmogeko-las",
-            "campeon": "Rengar",
-            "campeon_id": 107,
-            "duracion": 3630,
-            "fecha": 1793761330141,
-            "modo": "Normal (Reclutamiento)",
-            "partida_id": "LA2_1635197800",
-            "resultado": "victoria",
-            "valor": 18,
-            "valor_raw": 18
-          },
-          "oro": {
-            "amigo_nombre": "Big Gato",
-            "amigo_slug": "big-gato-las",
-            "campeon": "Xayah",
-            "campeon_id": 498,
-            "duracion": 3630,
-            "fecha": 1793761330141,
-            "modo": "Normal (Reclutamiento)",
-            "partida_id": "LA2_1635197800",
-            "resultado": "victoria",
-            "valor": "30,833",
-            "valor_raw": 30833
-          }
-        },
-        "duracion": {
-          "partida_mas_larga": {
-            "amigo_nombre": "Johnadis",
-            "amigo_slug": "johnadis-las",
-            "campeon": "Vex",
-            "campeon_id": 711,
-            "duracion": 3630,
-            "fecha": 1793761330141,
-            "modo": "Normal (Reclutamiento)",
-            "partida_id": "LA2_1635197800",
-            "resultado": "victoria",
-            "valor": "60:30",
-            "valor_raw": 3630
-          },
-          "tiempo_vivo": {
-            "amigo_nombre": "Big Gato",
-            "amigo_slug": "big-gato-las",
-            "campeon": "Xayah",
-            "campeon_id": 498,
-            "duracion": 3630,
-            "fecha": 1793761330141,
-            "modo": "Normal (Reclutamiento)",
-            "partida_id": "LA2_1635197800",
-            "resultado": "victoria",
-            "valor": "19:00",
-            "valor_raw": 1140
-          },
-          "victoria_mas_rapida": {
-            "amigo_nombre": "Johnadis",
-            "amigo_slug": "johnadis-las",
-            "campeon": "Vex",
-            "campeon_id": 711,
-            "duracion": 3630,
-            "fecha": 1793761330141,
-            "modo": "Normal (Reclutamiento)",
-            "partida_id": "LA2_1635197800",
-            "resultado": "victoria",
-            "valor": "60:30",
-            "valor_raw": 3630
-          }
-        },
-        "impacto": {
-          "danio": {
-            "amigo_nombre": "Johnadis",
-            "amigo_slug": "johnadis-las",
-            "campeon": "Vex",
-            "campeon_id": 711,
-            "duracion": 3630,
-            "fecha": 1793761330141,
-            "modo": "Normal (Reclutamiento)",
-            "partida_id": "LA2_1635197800",
-            "resultado": "victoria",
-            "valor": "74,497",
-            "valor_raw": 74497
-          },
-          "danio_objetivos": {
-            "amigo_nombre": "GralMogeko",
-            "amigo_slug": "gralmogeko-las",
-            "campeon": "Rengar",
-            "campeon_id": 107,
-            "duracion": 3630,
-            "fecha": 1793761330141,
-            "modo": "Normal (Reclutamiento)",
-            "partida_id": "LA2_1635197800",
-            "resultado": "victoria",
-            "valor": "103,714",
-            "valor_raw": 103714
-          },
-          "danio_recibido": {
-            "amigo_nombre": "GralMogeko",
-            "amigo_slug": "gralmogeko-las",
-            "campeon": "Rengar",
-            "campeon_id": 107,
-            "duracion": 3630,
-            "fecha": 1793761330141,
-            "modo": "Normal (Reclutamiento)",
-            "partida_id": "LA2_1635197800",
-            "resultado": "victoria",
-            "valor": "73,352",
-            "valor_raw": 73352
-          },
-          "participacion": {
-            "amigo_nombre": "Johnadis",
-            "amigo_slug": "johnadis-las",
-            "campeon": "Vex",
-            "campeon_id": 711,
-            "duracion": 3630,
-            "fecha": 1793761330141,
-            "modo": "Normal (Reclutamiento)",
-            "partida_id": "LA2_1635197800",
-            "resultado": "victoria",
-            "valor": "58%",
-            "valor_raw": 58
-          },
-          "vision": {
-            "amigo_nombre": "Nicø",
-            "amigo_slug": "nic-las",
-            "campeon": "Lux",
-            "campeon_id": 99,
-            "duracion": 3630,
-            "fecha": 1793761330141,
-            "modo": "Normal (Reclutamiento)",
-            "partida_id": "LA2_1635197800",
-            "resultado": "victoria",
-            "valor": 182,
-            "valor_raw": 182
-          }
-        },
-        "multikills": {
-          "doblekills": {
-            "amigo_nombre": "Johnadis",
-            "amigo_slug": "johnadis-las",
-            "campeon": "Vex",
-            "campeon_id": 711,
-            "duracion": 3630,
-            "fecha": 1793761330141,
-            "modo": "Normal (Reclutamiento)",
-            "partida_id": "LA2_1635197800",
-            "resultado": "victoria",
-            "valor": 1,
-            "valor_raw": 1
-          },
-          "pentakills": null,
-          "quadrakills": null,
-          "racha_asesinatos": {
-            "amigo_nombre": "Johnadis",
-            "amigo_slug": "johnadis-las",
-            "campeon": "Vex",
-            "campeon_id": 711,
-            "duracion": 3630,
-            "fecha": 1793761330141,
-            "modo": "Normal (Reclutamiento)",
-            "partida_id": "LA2_1635197800",
-            "resultado": "victoria",
-            "valor": 5,
-            "valor_raw": 5
-          },
-          "triplekills": null
-        }
-      },
+      "dias_30": {},
       "dias_90": {
         "basicos": {
           "asesinatos": {
@@ -120975,240 +120226,7 @@
             }
           }
         },
-        "dias_30": {
-          "basicos": {
-            "asesinatos": {
-              "amigo_nombre": "Big Gato",
-              "amigo_slug": "big-gato-las",
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 13,
-              "valor_raw": 13
-            },
-            "asistencias": {
-              "amigo_nombre": "Big Gato",
-              "amigo_slug": "big-gato-las",
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 16,
-              "valor_raw": 16
-            },
-            "cs": {
-              "amigo_nombre": "Big Gato",
-              "amigo_slug": "big-gato-las",
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 476,
-              "valor_raw": 476
-            },
-            "cs_minuto": {
-              "amigo_nombre": "Big Gato",
-              "amigo_slug": "big-gato-las",
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "7.9",
-              "valor_raw": 7.9
-            },
-            "kda": {
-              "amigo_nombre": "Big Gato",
-              "amigo_slug": "big-gato-las",
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "2.64",
-              "valor_raw": 2.64
-            },
-            "muertes": {
-              "amigo_nombre": "Big Gato",
-              "amigo_slug": "big-gato-las",
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 11,
-              "valor_raw": 11
-            },
-            "oro": {
-              "amigo_nombre": "Big Gato",
-              "amigo_slug": "big-gato-las",
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "30,833",
-              "valor_raw": 30833
-            }
-          },
-          "duracion": {
-            "partida_mas_larga": {
-              "amigo_nombre": "Big Gato",
-              "amigo_slug": "big-gato-las",
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "60:30",
-              "valor_raw": 3630
-            },
-            "tiempo_vivo": {
-              "amigo_nombre": "Big Gato",
-              "amigo_slug": "big-gato-las",
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "19:00",
-              "valor_raw": 1140
-            },
-            "victoria_mas_rapida": {
-              "amigo_nombre": "Big Gato",
-              "amigo_slug": "big-gato-las",
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "60:30",
-              "valor_raw": 3630
-            }
-          },
-          "impacto": {
-            "danio": {
-              "amigo_nombre": "Big Gato",
-              "amigo_slug": "big-gato-las",
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "52,946",
-              "valor_raw": 52946
-            },
-            "danio_objetivos": {
-              "amigo_nombre": "Big Gato",
-              "amigo_slug": "big-gato-las",
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "73,681",
-              "valor_raw": 73681
-            },
-            "danio_recibido": {
-              "amigo_nombre": "Big Gato",
-              "amigo_slug": "big-gato-las",
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "46,045",
-              "valor_raw": 46045
-            },
-            "participacion": {
-              "amigo_nombre": "Big Gato",
-              "amigo_slug": "big-gato-las",
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "48%",
-              "valor_raw": 48
-            },
-            "vision": {
-              "amigo_nombre": "Big Gato",
-              "amigo_slug": "big-gato-las",
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 29,
-              "valor_raw": 29
-            }
-          },
-          "multikills": {
-            "doblekills": {
-              "amigo_nombre": "Big Gato",
-              "amigo_slug": "big-gato-las",
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 1,
-              "valor_raw": 1
-            },
-            "pentakills": null,
-            "quadrakills": null,
-            "racha_asesinatos": {
-              "amigo_nombre": "Big Gato",
-              "amigo_slug": "big-gato-las",
-              "campeon": "Xayah",
-              "campeon_id": 498,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 5,
-              "valor_raw": 5
-            },
-            "triplekills": null
-          }
-        },
+        "dias_30": {},
         "dias_90": {
           "basicos": {
             "asesinatos": {
@@ -121985,228 +121003,7 @@
             }
           }
         },
-        "dias_30": {
-          "basicos": {
-            "asesinatos": {
-              "amigo_nombre": "GralMogeko",
-              "amigo_slug": "gralmogeko-las",
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 13,
-              "valor_raw": 13
-            },
-            "asistencias": {
-              "amigo_nombre": "GralMogeko",
-              "amigo_slug": "gralmogeko-las",
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 17,
-              "valor_raw": 17
-            },
-            "cs": {
-              "amigo_nombre": "GralMogeko",
-              "amigo_slug": "gralmogeko-las",
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 336,
-              "valor_raw": 336
-            },
-            "cs_minuto": {
-              "amigo_nombre": "GralMogeko",
-              "amigo_slug": "gralmogeko-las",
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "5.6",
-              "valor_raw": 5.6
-            },
-            "kda": {
-              "amigo_nombre": "GralMogeko",
-              "amigo_slug": "gralmogeko-las",
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "1.67",
-              "valor_raw": 1.67
-            },
-            "muertes": {
-              "amigo_nombre": "GralMogeko",
-              "amigo_slug": "gralmogeko-las",
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 18,
-              "valor_raw": 18
-            },
-            "oro": {
-              "amigo_nombre": "GralMogeko",
-              "amigo_slug": "gralmogeko-las",
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "24,930",
-              "valor_raw": 24930
-            }
-          },
-          "duracion": {
-            "partida_mas_larga": {
-              "amigo_nombre": "GralMogeko",
-              "amigo_slug": "gralmogeko-las",
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "60:30",
-              "valor_raw": 3630
-            },
-            "tiempo_vivo": {
-              "amigo_nombre": "GralMogeko",
-              "amigo_slug": "gralmogeko-las",
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "8:39",
-              "valor_raw": 519
-            },
-            "victoria_mas_rapida": {
-              "amigo_nombre": "GralMogeko",
-              "amigo_slug": "gralmogeko-las",
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "60:30",
-              "valor_raw": 3630
-            }
-          },
-          "impacto": {
-            "danio": {
-              "amigo_nombre": "GralMogeko",
-              "amigo_slug": "gralmogeko-las",
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "46,257",
-              "valor_raw": 46257
-            },
-            "danio_objetivos": {
-              "amigo_nombre": "GralMogeko",
-              "amigo_slug": "gralmogeko-las",
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "103,714",
-              "valor_raw": 103714
-            },
-            "danio_recibido": {
-              "amigo_nombre": "GralMogeko",
-              "amigo_slug": "gralmogeko-las",
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "73,352",
-              "valor_raw": 73352
-            },
-            "participacion": {
-              "amigo_nombre": "GralMogeko",
-              "amigo_slug": "gralmogeko-las",
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "50%",
-              "valor_raw": 50
-            },
-            "vision": {
-              "amigo_nombre": "GralMogeko",
-              "amigo_slug": "gralmogeko-las",
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 40,
-              "valor_raw": 40
-            }
-          },
-          "multikills": {
-            "doblekills": null,
-            "pentakills": null,
-            "quadrakills": null,
-            "racha_asesinatos": {
-              "amigo_nombre": "GralMogeko",
-              "amigo_slug": "gralmogeko-las",
-              "campeon": "Rengar",
-              "campeon_id": 107,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 4,
-              "valor_raw": 4
-            },
-            "triplekills": null
-          }
-        },
+        "dias_30": {},
         "dias_90": {
           "basicos": {
             "asesinatos": {
@@ -122971,228 +121768,7 @@
             }
           }
         },
-        "dias_30": {
-          "basicos": {
-            "asesinatos": {
-              "amigo_nombre": "ISkrat",
-              "amigo_slug": "iskrat-las",
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 9,
-              "valor_raw": 9
-            },
-            "asistencias": {
-              "amigo_nombre": "ISkrat",
-              "amigo_slug": "iskrat-las",
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 19,
-              "valor_raw": 19
-            },
-            "cs": {
-              "amigo_nombre": "ISkrat",
-              "amigo_slug": "iskrat-las",
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 304,
-              "valor_raw": 304
-            },
-            "cs_minuto": {
-              "amigo_nombre": "ISkrat",
-              "amigo_slug": "iskrat-las",
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "5.0",
-              "valor_raw": 5.0
-            },
-            "kda": {
-              "amigo_nombre": "ISkrat",
-              "amigo_slug": "iskrat-las",
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "2.80",
-              "valor_raw": 2.8
-            },
-            "muertes": {
-              "amigo_nombre": "ISkrat",
-              "amigo_slug": "iskrat-las",
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 10,
-              "valor_raw": 10
-            },
-            "oro": {
-              "amigo_nombre": "ISkrat",
-              "amigo_slug": "iskrat-las",
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "23,064",
-              "valor_raw": 23064
-            }
-          },
-          "duracion": {
-            "partida_mas_larga": {
-              "amigo_nombre": "ISkrat",
-              "amigo_slug": "iskrat-las",
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "60:30",
-              "valor_raw": 3630
-            },
-            "tiempo_vivo": {
-              "amigo_nombre": "ISkrat",
-              "amigo_slug": "iskrat-las",
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "18:56",
-              "valor_raw": 1136
-            },
-            "victoria_mas_rapida": {
-              "amigo_nombre": "ISkrat",
-              "amigo_slug": "iskrat-las",
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "60:30",
-              "valor_raw": 3630
-            }
-          },
-          "impacto": {
-            "danio": {
-              "amigo_nombre": "ISkrat",
-              "amigo_slug": "iskrat-las",
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "51,119",
-              "valor_raw": 51119
-            },
-            "danio_objetivos": {
-              "amigo_nombre": "ISkrat",
-              "amigo_slug": "iskrat-las",
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "32,665",
-              "valor_raw": 32665
-            },
-            "danio_recibido": {
-              "amigo_nombre": "ISkrat",
-              "amigo_slug": "iskrat-las",
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "71,436",
-              "valor_raw": 71436
-            },
-            "participacion": {
-              "amigo_nombre": "ISkrat",
-              "amigo_slug": "iskrat-las",
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "47%",
-              "valor_raw": 47
-            },
-            "vision": {
-              "amigo_nombre": "ISkrat",
-              "amigo_slug": "iskrat-las",
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 70,
-              "valor_raw": 70
-            }
-          },
-          "multikills": {
-            "doblekills": null,
-            "pentakills": null,
-            "quadrakills": null,
-            "racha_asesinatos": {
-              "amigo_nombre": "ISkrat",
-              "amigo_slug": "iskrat-las",
-              "campeon": "Ambessa",
-              "campeon_id": 799,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 3,
-              "valor_raw": 3
-            },
-            "triplekills": null
-          }
-        },
+        "dias_30": {},
         "dias_90": {
           "basicos": {
             "asesinatos": {
@@ -123957,240 +122533,7 @@
             }
           }
         },
-        "dias_30": {
-          "basicos": {
-            "asesinatos": {
-              "amigo_nombre": "Johnadis",
-              "amigo_slug": "johnadis-las",
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 18,
-              "valor_raw": 18
-            },
-            "asistencias": {
-              "amigo_nombre": "Johnadis",
-              "amigo_slug": "johnadis-las",
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 17,
-              "valor_raw": 17
-            },
-            "cs": {
-              "amigo_nombre": "Johnadis",
-              "amigo_slug": "johnadis-las",
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 340,
-              "valor_raw": 340
-            },
-            "cs_minuto": {
-              "amigo_nombre": "Johnadis",
-              "amigo_slug": "johnadis-las",
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "5.6",
-              "valor_raw": 5.6
-            },
-            "kda": {
-              "amigo_nombre": "Johnadis",
-              "amigo_slug": "johnadis-las",
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "5.00",
-              "valor_raw": 5.0
-            },
-            "muertes": {
-              "amigo_nombre": "Johnadis",
-              "amigo_slug": "johnadis-las",
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 7,
-              "valor_raw": 7
-            },
-            "oro": {
-              "amigo_nombre": "Johnadis",
-              "amigo_slug": "johnadis-las",
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "26,866",
-              "valor_raw": 26866
-            }
-          },
-          "duracion": {
-            "partida_mas_larga": {
-              "amigo_nombre": "Johnadis",
-              "amigo_slug": "johnadis-las",
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "60:30",
-              "valor_raw": 3630
-            },
-            "tiempo_vivo": {
-              "amigo_nombre": "Johnadis",
-              "amigo_slug": "johnadis-las",
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "13:01",
-              "valor_raw": 781
-            },
-            "victoria_mas_rapida": {
-              "amigo_nombre": "Johnadis",
-              "amigo_slug": "johnadis-las",
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "60:30",
-              "valor_raw": 3630
-            }
-          },
-          "impacto": {
-            "danio": {
-              "amigo_nombre": "Johnadis",
-              "amigo_slug": "johnadis-las",
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "74,497",
-              "valor_raw": 74497
-            },
-            "danio_objetivos": {
-              "amigo_nombre": "Johnadis",
-              "amigo_slug": "johnadis-las",
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "19,329",
-              "valor_raw": 19329
-            },
-            "danio_recibido": {
-              "amigo_nombre": "Johnadis",
-              "amigo_slug": "johnadis-las",
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "34,553",
-              "valor_raw": 34553
-            },
-            "participacion": {
-              "amigo_nombre": "Johnadis",
-              "amigo_slug": "johnadis-las",
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "58%",
-              "valor_raw": 58
-            },
-            "vision": {
-              "amigo_nombre": "Johnadis",
-              "amigo_slug": "johnadis-las",
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 54,
-              "valor_raw": 54
-            }
-          },
-          "multikills": {
-            "doblekills": {
-              "amigo_nombre": "Johnadis",
-              "amigo_slug": "johnadis-las",
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 1,
-              "valor_raw": 1
-            },
-            "pentakills": null,
-            "quadrakills": null,
-            "racha_asesinatos": {
-              "amigo_nombre": "Johnadis",
-              "amigo_slug": "johnadis-las",
-              "campeon": "Vex",
-              "campeon_id": 711,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 5,
-              "valor_raw": 5
-            },
-            "triplekills": null
-          }
-        },
+        "dias_30": {},
         "dias_90": {
           "basicos": {
             "asesinatos": {
@@ -124967,228 +123310,7 @@
             }
           }
         },
-        "dias_30": {
-          "basicos": {
-            "asesinatos": {
-              "amigo_nombre": "Nicø",
-              "amigo_slug": "nic-las",
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 7,
-              "valor_raw": 7
-            },
-            "asistencias": {
-              "amigo_nombre": "Nicø",
-              "amigo_slug": "nic-las",
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 23,
-              "valor_raw": 23
-            },
-            "cs": {
-              "amigo_nombre": "Nicø",
-              "amigo_slug": "nic-las",
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 105,
-              "valor_raw": 105
-            },
-            "cs_minuto": {
-              "amigo_nombre": "Nicø",
-              "amigo_slug": "nic-las",
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "1.7",
-              "valor_raw": 1.7
-            },
-            "kda": {
-              "amigo_nombre": "Nicø",
-              "amigo_slug": "nic-las",
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "2.50",
-              "valor_raw": 2.5
-            },
-            "muertes": {
-              "amigo_nombre": "Nicø",
-              "amigo_slug": "nic-las",
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 12,
-              "valor_raw": 12
-            },
-            "oro": {
-              "amigo_nombre": "Nicø",
-              "amigo_slug": "nic-las",
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "20,278",
-              "valor_raw": 20278
-            }
-          },
-          "duracion": {
-            "partida_mas_larga": {
-              "amigo_nombre": "Nicø",
-              "amigo_slug": "nic-las",
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "60:30",
-              "valor_raw": 3630
-            },
-            "tiempo_vivo": {
-              "amigo_nombre": "Nicø",
-              "amigo_slug": "nic-las",
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "10:17",
-              "valor_raw": 617
-            },
-            "victoria_mas_rapida": {
-              "amigo_nombre": "Nicø",
-              "amigo_slug": "nic-las",
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "60:30",
-              "valor_raw": 3630
-            }
-          },
-          "impacto": {
-            "danio": {
-              "amigo_nombre": "Nicø",
-              "amigo_slug": "nic-las",
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "33,867",
-              "valor_raw": 33867
-            },
-            "danio_objetivos": {
-              "amigo_nombre": "Nicø",
-              "amigo_slug": "nic-las",
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "4,644",
-              "valor_raw": 4644
-            },
-            "danio_recibido": {
-              "amigo_nombre": "Nicø",
-              "amigo_slug": "nic-las",
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "38,687",
-              "valor_raw": 38687
-            },
-            "participacion": {
-              "amigo_nombre": "Nicø",
-              "amigo_slug": "nic-las",
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": "50%",
-              "valor_raw": 50
-            },
-            "vision": {
-              "amigo_nombre": "Nicø",
-              "amigo_slug": "nic-las",
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 182,
-              "valor_raw": 182
-            }
-          },
-          "multikills": {
-            "doblekills": null,
-            "pentakills": null,
-            "quadrakills": null,
-            "racha_asesinatos": {
-              "amigo_nombre": "Nicø",
-              "amigo_slug": "nic-las",
-              "campeon": "Lux",
-              "campeon_id": 99,
-              "duracion": 3630,
-              "fecha": 1793761330141,
-              "modo": "Normal (Reclutamiento)",
-              "partida_id": "LA2_1635197800",
-              "resultado": "victoria",
-              "valor": 2,
-              "valor_raw": 2
-            },
-            "triplekills": null
-          }
-        },
+        "dias_30": {},
         "dias_90": {
           "basicos": {
             "asesinatos": {
