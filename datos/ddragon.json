@@ -2731,7 +2731,7 @@
       "oro": 2500
     },
     "226662": {
-      "descripcion": "<mainText><stats><attention>300</attention> de Vida<br><attention>45</attention> de Armadura<br><attention>15</attention> de Aceleración de Habilidad</stats><br><br><passive>Espada Encantada</passive><br>Después de usar una habilidad, tu siguiente ataque inflige <physicalDamage>daño físico adicional</physicalDamage> <OnHit>al impacto</OnHit> y crea un campo congelado que <status>ralentiza</status> durante 2 seg.</mainText>",
+      "descripcion": "<mainText><stats><attention>300</attention> de Vida<br><attention>45</attention> de Armadura<br><attention>20</attention> de Aceleración de Habilidad</stats><br><br><passive>Espada Encantada</passive><br>Después de usar una habilidad, tu siguiente ataque inflige <physicalDamage>daño físico adicional</physicalDamage> <OnHit>al impacto</OnHit> y crea un campo congelado que <status>ralentiza</status> durante 2 seg.</mainText>",
       "nombre": "Guantelete del Hijo del Hielo",
       "oro": 2500
     },
@@ -5245,7 +5245,7 @@
       ]
     },
     "6662": {
-      "descripcion": "<mainText><stats><attention>300</attention> de Vida<br><attention>50</attention> de Armadura<br><attention>15</attention> de Aceleración de Habilidad</stats><br><br><passive>Espada Encantada</passive><br>Después de usar una habilidad, tu siguiente ataque inflige <physicalDamage>daño físico adicional</physicalDamage> <OnHit>al impacto</OnHit> y crea un campo congelado que <status>ralentiza</status> durante 2 seg.</mainText>",
+      "descripcion": "<mainText><stats><attention>300</attention> de Vida<br><attention>50</attention> de Armadura<br><attention>20</attention> de Aceleración de Habilidad</stats><br><br><passive>Espada Encantada</passive><br>Después de usar una habilidad, tu siguiente ataque inflige <physicalDamage>daño físico adicional</physicalDamage> <OnHit>al impacto</OnHit> y crea un campo congelado que <status>ralentiza</status> durante 2 seg.</mainText>",
       "nombre": "Guantelete del Hijo del Hielo",
       "oro": 2900,
       "receta": [
@@ -6676,7 +6676,7 @@
       ]
     },
     "773222": {
-      "descripcion": "<mainText><stats><attention>40</attention> de Resistencia Mágica<br>Otorga <attention>7</attention> de Regeneración de Vida cada 5 seg.<br>Otorga <attention>18</attention> de Regeneración de Maná cada 5 seg.</stats><br><br><jadeUnique>Fuente de Maná:</jadeUnique> Aumenta la <scaleMana>Regeneración de Maná</scaleMana> en un 1% por cada 1% de Maná faltante.<jadeUnique>Activa</jadeUnique> 180 seg.<br>Elimina todos los <status>aturdimientos, ralentizaciones, provocaciones, miedos, silencios, cegueras,</status> e <status>inmovilizaciones</status> de un campeón aliado y lo <healing>cura</healing> por <healing>150</healing> (<scaleHealth>+10% de la Vida Máxima</scaleHealth>).</mainText>",
+      "descripcion": "<mainText><stats><attention>40</attention> de Resistencia Mágica<br>Otorga <attention>7</attention> de Regeneración de Vida cada 5 seg.<br>Otorga <attention>18</attention> de Regeneración de Maná cada 5 seg.</stats><br><br><jadeUnique>Fuente de Maná:</jadeUnique> Aumenta la <scaleMana>Regeneración de Maná</scaleMana> en un 1% por cada 1% de Maná faltante.<jadeUnique>Activa</jadeUnique> 180 seg.<br>Eliminas todos los efectos de <status>aturdimiento, ralentización, provocación, miedo, silencio, ceguera,</status> e <status>inmovilización</status> de un campeón aliado y le <healing>restauras</healing> <healing>150</healing> (<scaleHealth>+ 10% de su Vida Máxima</scaleHealth>).</mainText>",
       "nombre": "Crisol de Mikael",
       "oro": 2500,
       "receta": [
@@ -7357,6 +7357,6 @@
       "nombre": "Lluvia de Espadas"
     }
   },
-  "version": "16.23.1",
+  "version": "16.24.1",
   "version_cache": 5
 }
