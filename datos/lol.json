@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-08T16:56:09Z",
+  "actualizado": "2026-12-08T17:01:11Z",
   "amigos": [
     {
       "actividad": {
@@ -7725,15 +7725,7 @@
         }
       },
       "estado": "ok",
-      "jugando": {
-        "campeon_id": 805,
-        "categoria": "aram",
-        "duracion": 863,
-        "inicio": 1796748048173,
-        "modo": "ARAM Caos",
-        "partida_id": 1642826032,
-        "queue_id": 2400
-      },
+      "jugando": null,
       "nombre": "ISkrat",
       "partidas": [
         {
@@ -14524,7 +14516,7 @@
       ],
       "perfil": {
         "icono": 7337,
-        "nivel": 851
+        "nivel": 852
       },
       "rangos": {
         "flex": {
@@ -111720,10 +111712,6 @@
         "id": "SummonerExhaust",
         "nombre": "Extenuación"
       },
-      "32": {
-        "id": "SummonerSnowball",
-        "nombre": "Marca"
-      },
       "4": {
         "id": "SummonerFlash",
         "nombre": "Destello"
@@ -117875,315 +117863,7 @@
       "peor_jugador_semana": []
     }
   },
-  "en_vivo": [
-    {
-      "amigos": [
-        "iskrat-las"
-      ],
-      "categoria": "aram",
-      "duracion": 863,
-      "equipos": [
-        {
-          "bloqueos": [],
-          "equipo": 100,
-          "jugadores": [
-            {
-              "amigo": null,
-              "campeon_id": 22,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                32
-              ],
-              "maestria": {
-                "nivel": 12,
-                "puntos": 100248
-              },
-              "nombre": "El Pitigues III#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 77,
-                "division": "IV",
-                "lp": 0,
-                "racha": false,
-                "tier": "DIAMOND",
-                "victorias": 103,
-                "winrate": 57.2
-              },
-              "runas": {
-                "principal": 8005,
-                "secundaria": 8100
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 12,
-              "equipo": 100,
-              "hechizos": [
-                32,
-                4
-              ],
-              "maestria": {
-                "nivel": 10,
-                "puntos": 77926
-              },
-              "nombre": "El fin se acerca#E122",
-              "premade": 1,
-              "premade_partidas": 1,
-              "rango": {
-                "derrotas": 49,
-                "division": "IV",
-                "lp": 65,
-                "racha": false,
-                "tier": "EMERALD",
-                "victorias": 38,
-                "winrate": 43.7
-              },
-              "runas": {
-                "principal": 8230,
-                "secundaria": 8100
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 89,
-              "equipo": 100,
-              "hechizos": [
-                32,
-                4
-              ],
-              "maestria": {
-                "nivel": 6,
-                "puntos": 33573
-              },
-              "nombre": "MaxhyRojas#5031",
-              "premade": 1,
-              "premade_partidas": 1,
-              "rango": {
-                "derrotas": 15,
-                "division": "I",
-                "lp": 36,
-                "racha": false,
-                "tier": "SILVER",
-                "victorias": 4,
-                "winrate": 21.1
-              },
-              "runas": {
-                "principal": 8439,
-                "secundaria": 8300
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 51,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                21
-              ],
-              "maestria": {
-                "nivel": 13,
-                "puntos": 118968
-              },
-              "nombre": "La Gοrda Zyra#LAS1",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 93,
-                "division": "III",
-                "lp": 27,
-                "racha": false,
-                "tier": "PLATINUM",
-                "victorias": 90,
-                "winrate": 49.2
-              },
-              "runas": {
-                "principal": 8229,
-                "secundaria": 8100
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 45,
-              "equipo": 100,
-              "hechizos": [
-                32,
-                4
-              ],
-              "maestria": {
-                "nivel": 6,
-                "puntos": 36967
-              },
-              "nombre": "Kaynxn#miau",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 176,
-                "division": null,
-                "lp": 213,
-                "racha": false,
-                "tier": "MASTER",
-                "victorias": 184,
-                "winrate": 51.1
-              },
-              "runas": {
-                "principal": 8010,
-                "secundaria": 8400
-              }
-            }
-          ]
-        },
-        {
-          "bloqueos": [],
-          "equipo": 200,
-          "jugadores": [
-            {
-              "amigo": null,
-              "campeon_id": 166,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                32
-              ],
-              "maestria": {
-                "nivel": 2,
-                "puntos": 5116
-              },
-              "nombre": "Enzodesu#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": null,
-              "runas": {
-                "principal": 9923,
-                "secundaria": 8000
-              }
-            },
-            {
-              "amigo": "iskrat-las",
-              "campeon_id": 805,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                32
-              ],
-              "maestria": {
-                "nivel": 1,
-                "puntos": 1184
-              },
-              "nombre": "ISkrat#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 25,
-                "division": "II",
-                "lp": 43,
-                "racha": false,
-                "tier": "PLATINUM",
-                "victorias": 22,
-                "winrate": 46.8
-              },
-              "runas": {
-                "principal": 8112,
-                "secundaria": 8000
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 85,
-              "equipo": 200,
-              "hechizos": [
-                32,
-                4
-              ],
-              "maestria": {
-                "nivel": 38,
-                "puntos": 389020
-              },
-              "nombre": "Ricoze1#0101",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 386,
-                "division": "II",
-                "lp": 27,
-                "racha": false,
-                "tier": "GOLD",
-                "victorias": 378,
-                "winrate": 49.5
-              },
-              "runas": {
-                "principal": 8128,
-                "secundaria": 8200
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 64,
-              "equipo": 200,
-              "hechizos": [
-                32,
-                4
-              ],
-              "maestria": {
-                "nivel": 12,
-                "puntos": 102932
-              },
-              "nombre": "NotCygnus#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 33,
-                "division": "IV",
-                "lp": 0,
-                "racha": false,
-                "tier": "GOLD",
-                "victorias": 21,
-                "winrate": 38.9
-              },
-              "runas": {
-                "principal": 8128,
-                "secundaria": 8000
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 16,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                32
-              ],
-              "maestria": {
-                "nivel": 8,
-                "puntos": 58515
-              },
-              "nombre": "peiz tsumi sape#LAS12",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 30,
-                "division": "IV",
-                "lp": 35,
-                "racha": true,
-                "tier": "PLATINUM",
-                "victorias": 37,
-                "winrate": 55.2
-              },
-              "runas": {
-                "principal": 8112,
-                "secundaria": 8000
-              }
-            }
-          ]
-        }
-      ],
-      "id": 1642826032,
-      "inicio": 1796748048173,
-      "modo": "ARAM Caos",
-      "queue_id": 2400
-    }
-  ],
+  "en_vivo": [],
   "ranking": [
     {
       "criterio": "rango",
