@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-16T01:51:10Z",
+  "actualizado": "2026-12-16T01:56:10Z",
   "amigos": [
     {
       "actividad": {
@@ -437,15 +437,7 @@
         }
       },
       "estado": "ok",
-      "jugando": {
-        "campeon_id": 81,
-        "categoria": "aram",
-        "duracion": 1069,
-        "inicio": 1797384742217,
-        "modo": "ARAM Caos",
-        "partida_id": 1644772274,
-        "queue_id": 2400
-      },
+      "jugando": null,
       "nombre": "Johnadis",
       "partidas": [
         {
@@ -7691,15 +7683,7 @@
         }
       },
       "estado": "ok",
-      "jugando": {
-        "campeon_id": 21,
-        "categoria": "aram",
-        "duracion": 1070,
-        "inicio": 1797384742217,
-        "modo": "ARAM Caos",
-        "partida_id": 1644772274,
-        "queue_id": 2400
-      },
+      "jugando": null,
       "nombre": "ISkrat",
       "partidas": [
         {
@@ -111477,10 +111461,6 @@
         "id": "SummonerExhaust",
         "nombre": "Extenuación"
       },
-      "32": {
-        "id": "SummonerSnowball",
-        "nombre": "Marca"
-      },
       "4": {
         "id": "SummonerFlash",
         "nombre": "Destello"
@@ -117632,308 +117612,7 @@
       "peor_jugador_semana": []
     }
   },
-  "en_vivo": [
-    {
-      "amigos": [
-        "iskrat-las",
-        "johnadis-las"
-      ],
-      "categoria": "aram",
-      "duracion": 1069,
-      "equipos": [
-        {
-          "bloqueos": [],
-          "equipo": 100,
-          "jugadores": [
-            {
-              "amigo": null,
-              "campeon_id": 42,
-              "equipo": 100,
-              "hechizos": [
-                32,
-                4
-              ],
-              "maestria": {
-                "nivel": 7,
-                "puntos": 49557
-              },
-              "nombre": "CL Rodan#LAS",
-              "premade": 1,
-              "premade_partidas": 8,
-              "rango": {
-                "derrotas": 15,
-                "division": "IV",
-                "lp": 28,
-                "racha": false,
-                "tier": "GOLD",
-                "victorias": 14,
-                "winrate": 48.3
-              },
-              "runas": {
-                "principal": 8439,
-                "secundaria": 8300
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 63,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                6
-              ],
-              "maestria": {
-                "nivel": 4,
-                "puntos": 12640
-              },
-              "nombre": "Avell4neda#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 42,
-                "division": "I",
-                "lp": 8,
-                "racha": false,
-                "tier": "EMERALD",
-                "victorias": 50,
-                "winrate": 54.3
-              },
-              "runas": {
-                "principal": 8005,
-                "secundaria": 8300
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 154,
-              "equipo": 100,
-              "hechizos": [
-                32,
-                4
-              ],
-              "maestria": {
-                "nivel": 6,
-                "puntos": 33304
-              },
-              "nombre": "Gonzomoney420#7233",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": null,
-              "runas": {
-                "principal": 8008,
-                "secundaria": 8200
-              }
-            },
-            {
-              "amigo": "johnadis-las",
-              "campeon_id": 81,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                32
-              ],
-              "maestria": {
-                "nivel": 16,
-                "puntos": 146881
-              },
-              "nombre": "Johnadis#LAS",
-              "premade": 1,
-              "premade_partidas": 8,
-              "rango": {
-                "derrotas": 11,
-                "division": "II",
-                "lp": 85,
-                "racha": false,
-                "tier": "PLATINUM",
-                "victorias": 13,
-                "winrate": 54.2
-              },
-              "runas": {
-                "principal": 8360,
-                "secundaria": 8400
-              }
-            },
-            {
-              "amigo": "iskrat-las",
-              "campeon_id": 21,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                6
-              ],
-              "maestria": {
-                "nivel": 12,
-                "puntos": 107339
-              },
-              "nombre": "ISkrat#LAS",
-              "premade": 1,
-              "premade_partidas": 8,
-              "rango": {
-                "derrotas": 25,
-                "division": "II",
-                "lp": 43,
-                "racha": false,
-                "tier": "PLATINUM",
-                "victorias": 22,
-                "winrate": 46.8
-              },
-              "runas": {
-                "principal": 8112,
-                "secundaria": 8000
-              }
-            }
-          ]
-        },
-        {
-          "bloqueos": [],
-          "equipo": 200,
-          "jugadores": [
-            {
-              "amigo": null,
-              "campeon_id": 40,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                7
-              ],
-              "maestria": {
-                "nivel": 3,
-                "puntos": 11528
-              },
-              "nombre": "Jaromagia#LASN",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 49,
-                "division": "IV",
-                "lp": 24,
-                "racha": false,
-                "tier": "PLATINUM",
-                "victorias": 54,
-                "winrate": 52.4
-              },
-              "runas": {
-                "principal": 8437,
-                "secundaria": 8300
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 36,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                32
-              ],
-              "maestria": {
-                "nivel": 13,
-                "puntos": 117904
-              },
-              "nombre": "JoJo#CSL",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 31,
-                "division": "IV",
-                "lp": 70,
-                "racha": false,
-                "tier": "EMERALD",
-                "victorias": 30,
-                "winrate": 49.2
-              },
-              "runas": {
-                "principal": 8112,
-                "secundaria": 8000
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 902,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                32
-              ],
-              "maestria": {
-                "nivel": 8,
-                "puntos": 62308
-              },
-              "nombre": "Croixx#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 55,
-                "division": "I",
-                "lp": 51,
-                "racha": false,
-                "tier": "SILVER",
-                "victorias": 43,
-                "winrate": 43.9
-              },
-              "runas": {
-                "principal": 8214,
-                "secundaria": 8400
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 222,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                6
-              ],
-              "maestria": {
-                "nivel": 14,
-                "puntos": 130104
-              },
-              "nombre": "NoPegoNaita#0506",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": null,
-              "runas": {
-                "principal": 8008,
-                "secundaria": 8100
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 147,
-              "equipo": 200,
-              "hechizos": [
-                6,
-                4
-              ],
-              "maestria": {
-                "nivel": 3,
-                "puntos": 11430
-              },
-              "nombre": "Xtrikeuu#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 88,
-                "division": "I",
-                "lp": 71,
-                "racha": false,
-                "tier": "GOLD",
-                "victorias": 96,
-                "winrate": 52.2
-              },
-              "runas": {
-                "principal": 9923,
-                "secundaria": 8000
-              }
-            }
-          ]
-        }
-      ],
-      "id": 1644772274,
-      "inicio": 1797384742217,
-      "modo": "ARAM Caos",
-      "queue_id": 2400
-    }
-  ],
+  "en_vivo": [],
   "ranking": [
     {
       "criterio": "rango",
