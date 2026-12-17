@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-17T00:31:08Z",
+  "actualizado": "2026-12-17T00:36:09Z",
   "amigos": [
     {
       "actividad": {
@@ -431,12 +431,12 @@
       },
       "estado": "ok",
       "jugando": {
-        "campeon_id": 202,
+        "campeon_id": 61,
         "categoria": "aram",
-        "duracion": 888,
-        "inicio": 1797466521678,
+        "duracion": 0,
+        "inicio": 1797467721949,
         "modo": "ARAM Caos",
-        "partida_id": 1644984453,
+        "partida_id": 1644992178,
         "queue_id": 2400
       },
       "nombre": "Johnadis",
@@ -7253,7 +7253,7 @@
       "seguimiento_desde": 1790972179529,
       "slug": "johnadis-las",
       "tag": "LAS",
-      "ultima_conexion": 1797467468908
+      "ultima_conexion": 1797467769543
     },
     {
       "actividad": {
@@ -7678,12 +7678,12 @@
       },
       "estado": "ok",
       "jugando": {
-        "campeon_id": 112,
+        "campeon_id": 236,
         "categoria": "aram",
-        "duracion": 889,
-        "inicio": 1797466521678,
+        "duracion": 0,
+        "inicio": 1797467721949,
         "modo": "ARAM Caos",
-        "partida_id": 1644984453,
+        "partida_id": 1644992178,
         "queue_id": 2400
       },
       "nombre": "ISkrat",
@@ -14500,7 +14500,7 @@
       "seguimiento_desde": 1790972179529,
       "slug": "iskrat-las",
       "tag": "LAS",
-      "ultima_conexion": 1797467468908
+      "ultima_conexion": 1797467769543
     },
     {
       "actividad": {
@@ -117611,7 +117611,7 @@
         "johnadis-las"
       ],
       "categoria": "aram",
-      "duracion": 888,
+      "duracion": 0,
       "equipos": [
         {
           "bloqueos": [],
@@ -117619,116 +117619,146 @@
           "jugadores": [
             {
               "amigo": null,
-              "campeon_id": 86,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                32
-              ],
-              "maestria": {
-                "nivel": 6,
-                "puntos": 37176
-              },
-              "nombre": "Tomboy al dm#bot",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 9,
-                "division": "IV",
-                "lp": 70,
-                "racha": false,
-                "tier": "GOLD",
-                "victorias": 9,
-                "winrate": 50.0
-              },
-              "runas": {
-                "principal": 8437,
-                "secundaria": 8300
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 110,
-              "equipo": 100,
-              "hechizos": [
-                32,
-                4
-              ],
-              "maestria": {
-                "nivel": 7,
-                "puntos": 48059
-              },
-              "nombre": "Coco Kiryu R34#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": null,
-              "runas": {
-                "principal": 8128,
-                "secundaria": 8000
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 233,
+              "campeon_id": 16,
               "equipo": 100,
               "hechizos": [
                 4,
                 6
               ],
-              "maestria": null,
-              "nombre": "Briar",
+              "maestria": {
+                "nivel": 6,
+                "puntos": 37614
+              },
+              "nombre": "GralBear#LAS",
               "premade": null,
               "premade_partidas": null,
-              "rango": null,
+              "rango": {
+                "derrotas": 32,
+                "division": "I",
+                "lp": 31,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 27,
+                "winrate": 45.8
+              },
               "runas": {
-                "principal": 8010,
+                "principal": 8465,
+                "secundaria": 8100
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 54,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                6
+              ],
+              "maestria": {
+                "nivel": 10,
+                "puntos": 77672
+              },
+              "nombre": "PANTRUCAS0#9175",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 54,
+                "division": "III",
+                "lp": 14,
+                "racha": false,
+                "tier": "EMERALD",
+                "victorias": 51,
+                "winrate": 48.6
+              },
+              "runas": {
+                "principal": 8112,
                 "secundaria": 8400
               }
             },
             {
               "amigo": null,
-              "campeon_id": 164,
+              "campeon_id": 35,
               "equipo": 100,
               "hechizos": [
-                32,
-                4
+                4,
+                14
               ],
-              "maestria": null,
-              "nombre": "Camille",
+              "maestria": {
+                "nivel": 10,
+                "puntos": 78172
+              },
+              "nombre": "Redistus#LAS",
               "premade": null,
               "premade_partidas": null,
-              "rango": null,
+              "rango": {
+                "derrotas": 60,
+                "division": "II",
+                "lp": 67,
+                "racha": false,
+                "tier": "GOLD",
+                "victorias": 47,
+                "winrate": 43.9
+              },
               "runas": {
-                "principal": 8437,
+                "principal": 8112,
                 "secundaria": 8000
               }
             },
             {
               "amigo": null,
-              "campeon_id": 134,
+              "campeon_id": 107,
               "equipo": 100,
               "hechizos": [
-                4,
-                21
+                32,
+                4
               ],
               "maestria": {
-                "nivel": 6,
-                "puntos": 38932
+                "nivel": 12,
+                "puntos": 103769
               },
-              "nombre": "cdecRAP#LAS",
+              "nombre": "Señor mala kuea#LAS",
               "premade": null,
               "premade_partidas": null,
               "rango": {
-                "derrotas": 108,
+                "derrotas": 5,
                 "division": "IV",
-                "lp": 54,
+                "lp": 30,
                 "racha": false,
                 "tier": "GOLD",
-                "victorias": 99,
-                "winrate": 47.8
+                "victorias": 3,
+                "winrate": 37.5
               },
               "runas": {
-                "principal": 8992,
+                "principal": 8021,
+                "secundaria": 8200
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 101,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                7
+              ],
+              "maestria": {
+                "nivel": 4,
+                "puntos": 14287
+              },
+              "nombre": "Xela#LAS",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 90,
+                "division": "I",
+                "lp": 27,
+                "racha": false,
+                "tier": "EMERALD",
+                "victorias": 104,
+                "winrate": 53.6
+              },
+              "runas": {
+                "principal": 8005,
                 "secundaria": 8300
               }
             }
@@ -117739,20 +117769,83 @@
           "equipo": 200,
           "jugadores": [
             {
-              "amigo": "johnadis-las",
-              "campeon_id": 202,
+              "amigo": null,
+              "campeon_id": 412,
               "equipo": 200,
               "hechizos": [
                 4,
                 32
               ],
               "maestria": {
-                "nivel": 20,
-                "puntos": 190077
+                "nivel": 12,
+                "puntos": 99636
+              },
+              "nombre": "rudimentario#LAS",
+              "premade": 1,
+              "premade_partidas": 1,
+              "rango": null,
+              "runas": {
+                "principal": 8437,
+                "secundaria": 8000
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 42,
+              "equipo": 200,
+              "hechizos": [
+                21,
+                4
+              ],
+              "maestria": {
+                "nivel": 8,
+                "puntos": 57372
+              },
+              "nombre": "unboludomas#1891",
+              "premade": 1,
+              "premade_partidas": 1,
+              "rango": null,
+              "runas": {
+                "principal": 8229,
+                "secundaria": 8100
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 23,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                32
+              ],
+              "maestria": {
+                "nivel": 1,
+                "puntos": 727
+              },
+              "nombre": "UruTonga2#LAS",
+              "premade": 1,
+              "premade_partidas": 1,
+              "rango": null,
+              "runas": {
+                "principal": 8437,
+                "secundaria": 8000
+              }
+            },
+            {
+              "amigo": "johnadis-las",
+              "campeon_id": 61,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                32
+              ],
+              "maestria": {
+                "nivel": 13,
+                "puntos": 115430
               },
               "nombre": "Johnadis#LAS",
-              "premade": 1,
-              "premade_partidas": 13,
+              "premade": 2,
+              "premade_partidas": 14,
               "rango": {
                 "derrotas": 11,
                 "division": "II",
@@ -117769,19 +117862,19 @@
             },
             {
               "amigo": "iskrat-las",
-              "campeon_id": 112,
+              "campeon_id": 236,
               "equipo": 200,
               "hechizos": [
                 4,
                 6
               ],
               "maestria": {
-                "nivel": 4,
-                "puntos": 20136
+                "nivel": 21,
+                "puntos": 263270
               },
               "nombre": "ISkrat#LAS",
-              "premade": 1,
-              "premade_partidas": 13,
+              "premade": 2,
+              "premade_partidas": 14,
               "rango": {
                 "derrotas": 25,
                 "division": "II",
@@ -117795,91 +117888,12 @@
                 "principal": 8112,
                 "secundaria": 8000
               }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 41,
-              "equipo": 200,
-              "hechizos": [
-                32,
-                4
-              ],
-              "maestria": {
-                "nivel": 2,
-                "puntos": 2011
-              },
-              "nombre": "Nooo tiooo noooo#Noar",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 24,
-                "division": "III",
-                "lp": 46,
-                "racha": false,
-                "tier": "GOLD",
-                "victorias": 25,
-                "winrate": 51.0
-              },
-              "runas": {
-                "principal": 8128,
-                "secundaria": 8200
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 235,
-              "equipo": 200,
-              "hechizos": [
-                32,
-                4
-              ],
-              "maestria": {
-                "nivel": 7,
-                "puntos": 45150
-              },
-              "nombre": "Lord Plotz#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 22,
-                "division": "I",
-                "lp": 10,
-                "racha": false,
-                "tier": "GOLD",
-                "victorias": 18,
-                "winrate": 45.0
-              },
-              "runas": {
-                "principal": 8112,
-                "secundaria": 8200
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 238,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                32
-              ],
-              "maestria": {
-                "nivel": 15,
-                "puntos": 133261
-              },
-              "nombre": "TheHills01#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": null,
-              "runas": {
-                "principal": 8008,
-                "secundaria": 8100
-              }
             }
           ]
         }
       ],
-      "id": 1644984453,
-      "inicio": 1797466521678,
+      "id": 1644992178,
+      "inicio": 1797467721949,
       "modo": "ARAM Caos",
       "queue_id": 2400
     }
