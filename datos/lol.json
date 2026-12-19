@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-19T01:07:35Z",
+  "actualizado": "2026-12-19T01:11:14Z",
   "amigos": [
     {
       "actividad": {
@@ -416,7 +416,15 @@
         }
       },
       "estado": "ok",
-      "jugando": null,
+      "jugando": {
+        "campeon_id": 51,
+        "categoria": "aram",
+        "duracion": 117,
+        "inicio": 1797642498462,
+        "modo": "ARAM Caos",
+        "partida_id": 1645462062,
+        "queue_id": 2400
+      },
       "nombre": "Johnadis",
       "partidas": [
         {
@@ -7231,7 +7239,7 @@
       "seguimiento_desde": 1790972179529,
       "slug": "johnadis-las",
       "tag": "LAS",
-      "ultima_conexion": 1797627073369
+      "ultima_conexion": 1797642674688
     },
     {
       "actividad": {
@@ -7641,7 +7649,15 @@
         }
       },
       "estado": "ok",
-      "jugando": null,
+      "jugando": {
+        "campeon_id": 104,
+        "categoria": "aram",
+        "duracion": 117,
+        "inicio": 1797642498462,
+        "modo": "ARAM Caos",
+        "partida_id": 1645462062,
+        "queue_id": 2400
+      },
       "nombre": "ISkrat",
       "partidas": [
         {
@@ -14456,7 +14472,7 @@
       "seguimiento_desde": 1790972179529,
       "slug": "iskrat-las",
       "tag": "LAS",
-      "ultima_conexion": 1797627073369
+      "ultima_conexion": 1797642674688
     },
     {
       "actividad": {
@@ -111343,6 +111359,10 @@
         "id": "SummonerTeleport",
         "nombre": "Teleportación"
       },
+      "13": {
+        "id": "SummonerMana",
+        "nombre": "Claridad"
+      },
       "14": {
         "id": "SummonerDot",
         "nombre": "Ignición"
@@ -111354,6 +111374,10 @@
       "3": {
         "id": "SummonerExhaust",
         "nombre": "Extenuación"
+      },
+      "32": {
+        "id": "SummonerSnowball",
+        "nombre": "Marca"
       },
       "4": {
         "id": "SummonerFlash",
@@ -117506,7 +117530,308 @@
       "peor_jugador_semana": []
     }
   },
-  "en_vivo": [],
+  "en_vivo": [
+    {
+      "amigos": [
+        "iskrat-las",
+        "johnadis-las"
+      ],
+      "categoria": "aram",
+      "duracion": 117,
+      "equipos": [
+        {
+          "bloqueos": [],
+          "equipo": 100,
+          "jugadores": [
+            {
+              "amigo": null,
+              "campeon_id": 23,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                32
+              ],
+              "maestria": {
+                "nivel": 13,
+                "puntos": 124469
+              },
+              "nombre": "hoy es domingo#LAS",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": null,
+              "runas": {
+                "principal": 8010,
+                "secundaria": 8400
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 14,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                6
+              ],
+              "maestria": {
+                "nivel": 7,
+                "puntos": 51357
+              },
+              "nombre": "WasujeZabaleta#4460",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 50,
+                "division": "II",
+                "lp": 87,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 40,
+                "winrate": 44.4
+              },
+              "runas": {
+                "principal": 8230,
+                "secundaria": 8300
+              }
+            },
+            {
+              "amigo": "johnadis-las",
+              "campeon_id": 51,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                32
+              ],
+              "maestria": {
+                "nivel": 17,
+                "puntos": 154197
+              },
+              "nombre": "Johnadis#LAS",
+              "premade": 1,
+              "premade_partidas": 20,
+              "rango": {
+                "derrotas": 11,
+                "division": "II",
+                "lp": 85,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 13,
+                "winrate": 54.2
+              },
+              "runas": {
+                "principal": 8360,
+                "secundaria": 8400
+              }
+            },
+            {
+              "amigo": "iskrat-las",
+              "campeon_id": 104,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                32
+              ],
+              "maestria": {
+                "nivel": 20,
+                "puntos": 203298
+              },
+              "nombre": "ISkrat#LAS",
+              "premade": 1,
+              "premade_partidas": 20,
+              "rango": {
+                "derrotas": 25,
+                "division": "II",
+                "lp": 43,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 22,
+                "winrate": 46.8
+              },
+              "runas": {
+                "principal": 8112,
+                "secundaria": 8000
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 161,
+              "equipo": 100,
+              "hechizos": [
+                13,
+                4
+              ],
+              "maestria": {
+                "nivel": 22,
+                "puntos": 212010
+              },
+              "nombre": "MsShadow#GOT7",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 7,
+                "division": "II",
+                "lp": 26,
+                "racha": false,
+                "tier": "SILVER",
+                "victorias": 2,
+                "winrate": 22.2
+              },
+              "runas": {
+                "principal": 8992,
+                "secundaria": 8100
+              }
+            }
+          ]
+        },
+        {
+          "bloqueos": [],
+          "equipo": 200,
+          "jugadores": [
+            {
+              "amigo": null,
+              "campeon_id": 122,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                6
+              ],
+              "maestria": {
+                "nivel": 4,
+                "puntos": 17671
+              },
+              "nombre": "Caixa Caixa #LAS",
+              "premade": 2,
+              "premade_partidas": 1,
+              "rango": {
+                "derrotas": 34,
+                "division": "IV",
+                "lp": 93,
+                "racha": false,
+                "tier": "EMERALD",
+                "victorias": 36,
+                "winrate": 51.4
+              },
+              "runas": {
+                "principal": 8437,
+                "secundaria": 8000
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 10,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                6
+              ],
+              "maestria": {
+                "nivel": 7,
+                "puntos": 46717
+              },
+              "nombre": "JhimnasticsTchr#Benji",
+              "premade": 2,
+              "premade_partidas": 1,
+              "rango": {
+                "derrotas": 29,
+                "division": "IV",
+                "lp": 23,
+                "racha": false,
+                "tier": "EMERALD",
+                "victorias": 39,
+                "winrate": 57.4
+              },
+              "runas": {
+                "principal": 8439,
+                "secundaria": 8200
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 67,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                6
+              ],
+              "maestria": {
+                "nivel": 21,
+                "puntos": 197782
+              },
+              "nombre": "Droxs#LAS",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 37,
+                "division": "III",
+                "lp": 11,
+                "racha": false,
+                "tier": "EMERALD",
+                "victorias": 50,
+                "winrate": 57.5
+              },
+              "runas": {
+                "principal": 8005,
+                "secundaria": 8400
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 910,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                6
+              ],
+              "maestria": {
+                "nivel": 9,
+                "puntos": 65987
+              },
+              "nombre": "Menta Granizada#EMA",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 163,
+                "division": "IV",
+                "lp": 76,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 174,
+                "winrate": 51.6
+              },
+              "runas": {
+                "principal": 8008,
+                "secundaria": 8300
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 53,
+              "equipo": 200,
+              "hechizos": [
+                32,
+                4
+              ],
+              "maestria": {
+                "nivel": 6,
+                "puntos": 34416
+              },
+              "nombre": "lPyro#LAS",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": null,
+              "runas": {
+                "principal": 8112,
+                "secundaria": 8000
+              }
+            }
+          ]
+        }
+      ],
+      "id": 1645462062,
+      "inicio": 1797642498462,
+      "modo": "ARAM Caos",
+      "queue_id": 2400
+    }
+  ],
   "ranking": [
     {
       "criterio": "rango",
