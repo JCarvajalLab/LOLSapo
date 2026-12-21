@@ -1,99 +1,94 @@
 {
-  "1646077419": {
+  "1646081650": {
     "maestrias": {
-      "15cb70bab8d912acaf627b2be083eb48:90": {
-        "nivel": 7,
-        "puntos": 47281
-      },
-      "244da5bb2b75d01a68a91143d28d8bde:29": {
-        "nivel": 24,
-        "puntos": 230632
-      },
-      "26d398dbf5baa07e21bf3c20ffeb9345:131": {
-        "nivel": 5,
-        "puntos": 22652
-      },
-      "2f032c9126e22a62a26da5645d2cc473:4": {
-        "nivel": 32,
-        "puntos": 322099
-      },
-      "2ff624732a20d14cfbecbb20f6ff5454:32": {
+      "2f032c9126e22a62a26da5645d2cc473:74": {
         "nivel": 4,
-        "puntos": 21410
+        "puntos": 21234
       },
-      "4862f0e8dc2b482aca4ca5e0f9e9ef20:161": {
+      "3cb31a8c4ba1f912c0ea502dff443fa9:106": {
+        "nivel": 4,
+        "puntos": 13302
+      },
+      "552a92ea505f6bdc19eb2f9a5d6d2deb:90": {
+        "nivel": 8,
+        "puntos": 54986
+      },
+      "55f9ce3a8af2ab724ecd80b91eac05fc:136": {
+        "nivel": 4,
+        "puntos": 18417
+      },
+      "7424bccaf5c058ed77f17d4fe2b2dc1b:24": {
+        "nivel": 4,
+        "puntos": 16730
+      },
+      "b44d2a8390ac5ef986455168d1327aff:50": {
+        "nivel": 8,
+        "puntos": 60506
+      },
+      "be20ced9d224e575a3cf54a8055eb1b9:105": {
         "nivel": 2,
-        "puntos": 5582
+        "puntos": 5034
       },
-      "78e87b49579e430720a54a0794cf3a79:17": {
-        "nivel": 9,
-        "puntos": 76522
-      },
-      "9bcfc288aaaae2d9d891ca8fc0c106f9:84": {
-        "nivel": 37,
-        "puntos": 377640
-      },
-      "a0b4e792a8cc9087de1760525c6209af:81": {
+      "d2098e103eaf92db0aa9dbf04e3c4ceb:222": {
         "nivel": 2,
-        "puntos": 2859
+        "puntos": 2845
       },
-      "b44d2a8390ac5ef986455168d1327aff:222": {
-        "nivel": 9,
-        "puntos": 69341
+      "d8f3f2f0d85bb64e9cd915597e27e7b8:804": {
+        "nivel": 2,
+        "puntos": 4710
+      },
+      "fefb6015d08bfbc54b60bcde237ed41c:110": {
+        "nivel": 12,
+        "puntos": 104174
       }
     },
-    "premades": {},
+    "premades": {
+      "3cb31a8c4ba1f912c0ea502dff443fa9": {
+        "grupo": 1,
+        "partidas": 3
+      },
+      "7424bccaf5c058ed77f17d4fe2b2dc1b": {
+        "grupo": 1,
+        "partidas": 3
+      },
+      "d2098e103eaf92db0aa9dbf04e3c4ceb": {
+        "grupo": 1,
+        "partidas": 3
+      }
+    },
     "rangos": {
-      "15cb70bab8d912acaf627b2be083eb48": {
-        "derrotas": 94,
-        "division": "I",
-        "lp": 27,
+      "3cb31a8c4ba1f912c0ea502dff443fa9": {
+        "derrotas": 172,
+        "division": "II",
+        "lp": 1,
         "racha": false,
-        "tier": "EMERALD",
-        "victorias": 93
+        "tier": "GOLD",
+        "victorias": 170
       },
-      "244da5bb2b75d01a68a91143d28d8bde": {
-        "derrotas": 5,
-        "division": "I",
-        "lp": 50,
+      "552a92ea505f6bdc19eb2f9a5d6d2deb": {
+        "derrotas": 417,
+        "division": "III",
+        "lp": 15,
         "racha": false,
-        "tier": "EMERALD",
-        "victorias": 1
+        "tier": "PLATINUM",
+        "victorias": 415
       },
-      "26d398dbf5baa07e21bf3c20ffeb9345": {
-        "derrotas": 143,
+      "55f9ce3a8af2ab724ecd80b91eac05fc": {
+        "derrotas": 30,
+        "division": "I",
+        "lp": 10,
+        "racha": false,
+        "tier": "GOLD",
+        "victorias": 16
+      },
+      "7424bccaf5c058ed77f17d4fe2b2dc1b": {
+        "derrotas": 42,
         "division": "IV",
-        "lp": 0,
+        "lp": 33,
         "racha": false,
-        "tier": "PLATINUM",
-        "victorias": 144
-      },
-      "2ff624732a20d14cfbecbb20f6ff5454": {
-        "derrotas": 89,
-        "division": "II",
-        "lp": 66,
-        "racha": false,
-        "tier": "PLATINUM",
-        "victorias": 92
-      },
-      "4862f0e8dc2b482aca4ca5e0f9e9ef20": null,
-      "78e87b49579e430720a54a0794cf3a79": {
-        "derrotas": 5,
-        "division": "I",
-        "lp": 75,
-        "racha": true,
         "tier": "EMERALD",
-        "victorias": 6
+        "victorias": 44
       },
-      "9bcfc288aaaae2d9d891ca8fc0c106f9": {
-        "derrotas": 302,
-        "division": "II",
-        "lp": 72,
-        "racha": false,
-        "tier": "SILVER",
-        "victorias": 301
-      },
-      "a0b4e792a8cc9087de1760525c6209af": null,
       "b44d2a8390ac5ef986455168d1327aff": {
         "derrotas": 4,
         "division": "I",
@@ -101,6 +96,38 @@
         "racha": false,
         "tier": "SILVER",
         "victorias": 4
+      },
+      "be20ced9d224e575a3cf54a8055eb1b9": {
+        "derrotas": 16,
+        "division": "I",
+        "lp": 51,
+        "racha": false,
+        "tier": "GOLD",
+        "victorias": 20
+      },
+      "d2098e103eaf92db0aa9dbf04e3c4ceb": {
+        "derrotas": 51,
+        "division": "II",
+        "lp": 56,
+        "racha": false,
+        "tier": "PLATINUM",
+        "victorias": 48
+      },
+      "d8f3f2f0d85bb64e9cd915597e27e7b8": {
+        "derrotas": 6,
+        "division": "III",
+        "lp": 95,
+        "racha": false,
+        "tier": "PLATINUM",
+        "victorias": 8
+      },
+      "fefb6015d08bfbc54b60bcde237ed41c": {
+        "derrotas": 71,
+        "division": "III",
+        "lp": 70,
+        "racha": false,
+        "tier": "GOLD",
+        "victorias": 64
       }
     }
   }
