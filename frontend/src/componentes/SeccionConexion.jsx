@@ -511,10 +511,11 @@ export function SeccionConexion({
                             </>
                           ) : juegoUltima === "lol-en-vivo" ? (
                             <>
+                              <span className="text-texto-suave">Última:</span>
                               <span className="font-medium text-texto">
                                 {ultimaPartida.campeon_id
                                   ? nombreCampeon(ddragon, ultimaPartida.campeon_id)
-                                  : "En vivo"}
+                                  : "Partida"}
                               </span>
                               <span className="truncate">· {ultimaPartida.modo}</span>
                             </>
