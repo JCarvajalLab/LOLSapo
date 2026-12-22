@@ -17,6 +17,7 @@ from lolsapo.riot_api import URL_PLATAFORMA, URL_REGION
 from lolsapo.tft import (
     MENSAJE_SIN_ACCESO,
     Espectador,
+    _partidas_en_vivo,
     calcular_estadisticas_tft,
     calcular_ranking_tft,
     ejecutar_tft,
@@ -272,8 +273,8 @@ def test_partida_activa_tft_con_jugador_en_modo_streamer():
     assert activa["id"] == 7
     assert activa["queue_id"] == 1100
     assert activa["participantes"] == [
-        {"puuid": P_JOHN, "nombre": "Yo#LAS"},
-        {"puuid": None, "nombre": None},
+        {"puuid": P_JOHN, "nombre": "Yo#LAS", "icono": None},
+        {"puuid": None, "nombre": None, "icono": None},
     ]
 
 
@@ -320,6 +321,35 @@ def test_espectador_sin_ninguna_fuente_queda_no_disponible(cliente):
 def test_espectador_con_respuesta_invalida_no_rompe(cliente):
     responses.get(f"{URL_ESPECTADOR_TFT}/{P_JOHN}", json={"gameId": "x"})
     assert Espectador(cliente).consultar(P_JOHN) is None
+
+
+@responses.activate
+def test_partidas_en_vivo_tft_extrae_icono_y_rango_de_rivales(cliente, mapa_tft):
+    responses.get(
+        f"{URL_PLATAFORMA}/tft/league/v1/by-puuid/{P_GATO}",
+        json=[liga_tft(tier="GOLD", rank="I", lp=80)],
+    )
+    activas = [
+        {
+            "id": 7,
+            "queue_id": 1100,
+            "inicio": 1700000000000,
+            "duracion": 600,
+            "participantes": [
+                {"puuid": P_JOHN, "nombre": "Johnadis#LAS", "icono": 7},
+                {"puuid": P_GATO, "nombre": "Rival#LAS", "icono": 29},
+                {"puuid": None, "nombre": None, "icono": 588},
+            ],
+        }
+    ]
+    en_vivo = _partidas_en_vivo(activas, mapa_tft, {P_JOHN: "johnadis-las"}, cliente)
+    assert len(en_vivo) == 1
+    jugadores = en_vivo[0]["jugadores"]
+    assert jugadores[0] == {"nombre": "Johnadis#LAS", "amigo": "johnadis-las", "icono": 7}
+    assert jugadores[1]["icono"] == 29
+    assert jugadores[1]["rango"]["tier"] == "GOLD"
+    assert jugadores[1]["rango"]["division"] == "I"
+    assert jugadores[2] == {"nombre": None, "amigo": None, "icono": 588}
 
 
 # --- Estadísticas y ranking --------------------------------------------------------------

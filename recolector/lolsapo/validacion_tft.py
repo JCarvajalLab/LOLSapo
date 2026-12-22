@@ -213,7 +213,13 @@ def validar_partida_activa_tft(datos, puuid: str) -> dict:
             nombre = texto_limpio(p.get("riotId"), "riotId", 22)
         except DatoInvalido:
             nombre = None  # modo streamer
-        jugadores.append({"puuid": _puuid_opcional(p.get("puuid")), "nombre": nombre})
+        jugadores.append(
+            {
+                "puuid": _puuid_opcional(p.get("puuid")),
+                "nombre": nombre,
+                "icono": _entero_opcional(p.get("profileIconId"), "profileIconId"),
+            }
+        )
 
     return {
         "id": _entero(datos.get("gameId"), "gameId"),
