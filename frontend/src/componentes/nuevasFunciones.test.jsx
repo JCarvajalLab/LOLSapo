@@ -21,34 +21,100 @@ function crearAmigo(campos = {}) {
 }
 
 describe("SeccionConexion", () => {
-  it("muestra punto verde para jugadores en partida y punto rojo con última conexión para desconectados", () => {
-    const amigos = [
-      crearAmigo({
-        slug: "sapito-las",
-        riot_id: "Sapito#LAS",
-        nombre: "Sapito",
-        jugando: null,
-        ultima_conexion: AHORA - 2 * 3600 * 1000,
-      }),
-      crearAmigo({
-        slug: "rana-las",
-        riot_id: "Rana#LAS",
-        nombre: "Rana",
-        jugando: { modo: "ARAM Caos" },
-        ultima_conexion: AHORA,
-      }),
-    ];
+  it("muestra presencia unificada LoL/TFT, cronómetro incremental, grupo y tramos de inactividad", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(AHORA);
+    try {
+      const amigos = [
+        crearAmigo({
+          slug: "sapito-las",
+          riot_id: "Sapito#LAS",
+          nombre: "Sapito",
+          jugando: null,
+          ultima_conexion: AHORA - 2 * 3600 * 1000,
+          partidas: [{ id: "LA2_1", victoria: true, modo: "ARAM", campeon_id: 32 }],
+        }),
+        crearAmigo({
+          slug: "rana-las",
+          riot_id: "Rana#LAS",
+          nombre: "Rana",
+          jugando: {
+            partida_id: 1001,
+            modo: "ARAM Caos",
+            campeon_id: 103,
+            inicio: AHORA - (30 * 60 + 5) * 1000,
+          },
+          ultima_conexion: AHORA,
+        }),
+        crearAmigo({
+          slug: "renacuajo-las",
+          riot_id: "Renacuajo#LAS",
+          nombre: "Renacuajo",
+          jugando: null,
+          ultima_conexion: AHORA - 3 * 24 * 3600 * 1000,
+          partidas: [{ id: "LA2_2", victoria: false, modo: "Ranked", campeon_id: 32 }],
+        }),
+        crearAmigo({
+          slug: "toad-las",
+          riot_id: "Toad#LAS",
+          nombre: "Toad",
+          jugando: null,
+          ultima_conexion: AHORA - 10 * 24 * 3600 * 1000,
+        }),
+        crearAmigo({
+          slug: "dino-las",
+          riot_id: "Dino#LAS",
+          nombre: "Dino",
+          jugando: null,
+          ultima_conexion: AHORA - 35 * 24 * 3600 * 1000,
+        }),
+      ];
 
-    render(<SeccionConexion amigos={amigos} ddragon={ddragon} ahora={AHORA} />);
+      const amigosTft = [
+        {
+          slug: "toad-las",
+          jugando: {
+            partida_id: 2002,
+            modo: "Clasificatoria",
+            inicio: AHORA - 12 * 60 * 1000,
+          },
+          partidas: [],
+        },
+      ];
 
-    expect(screen.getByText("(1/2 en línea)")).toBeInTheDocument();
-    const estados = screen.getAllByText(/Conectado|Sin conexión/);
-    expect(estados[0]).toHaveTextContent("Conectado");
-    expect(estados[0]).toHaveAttribute("data-estado-conexion", "conectado");
-    expect(screen.getByText("Jugando ARAM Caos")).toBeInTheDocument();
-    expect(estados[1]).toHaveTextContent("Sin conexión");
-    expect(estados[1]).toHaveAttribute("data-estado-conexion", "desconectado");
-    expect(screen.getByText(/Última: hace 2 horas/)).toBeInTheDocument();
+      render(
+        <SeccionConexion
+          amigos={amigos}
+          amigosTft={amigosTft}
+          enVivo={[{ id: 1001, amigos: ["rana-las", "otro-las"] }]}
+          actualizadoLolMs={AHORA}
+          actualizadoTftMs={AHORA}
+          ddragon={ddragon}
+          ahora={AHORA}
+        />,
+      );
+
+      expect(screen.getByText("(2/5 en línea)")).toBeInTheDocument();
+      expect(screen.getByText("Ahri · ARAM Caos")).toBeInTheDocument();
+      expect(screen.getByText("30:05")).toBeInTheDocument();
+      expect(screen.getByText("En grupo (2)")).toBeInTheDocument();
+      expect(screen.getByText("TFT")).toBeInTheDocument();
+      expect(screen.getByText("12:00")).toBeInTheDocument();
+
+      expect(screen.getByText("Inactivo")).toHaveAttribute("data-estado-conexion", "inactivo");
+      expect(screen.getByText("Victoria")).toBeInTheDocument();
+      expect(screen.getByText("Sin conexión")).toHaveAttribute(
+        "data-estado-conexion",
+        "sin-conexion",
+      );
+      expect(screen.getByText("Derrota")).toBeInTheDocument();
+      expect(screen.getByText(/Muerto \(Dead\)/)).toHaveAttribute(
+        "data-estado-conexion",
+        "muerto",
+      );
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

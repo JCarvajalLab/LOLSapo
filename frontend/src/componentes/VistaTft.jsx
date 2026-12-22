@@ -7,6 +7,7 @@ import { ErrorCarga, EstadoVacio } from "./Estados.jsx";
 import { FilaAmigoTft, FilaAmigoTftEsqueleto } from "./FilaAmigoTft.jsx";
 import { ModalStatsAmigoTft } from "./ModalStatsAmigoTft.jsx";
 import { Ranking } from "./Ranking.jsx";
+import { SeccionConexion } from "./SeccionConexion.jsx";
 import { SeccionDestacadosMesTft } from "./SeccionDestacadosMesTft.jsx";
 import { SeccionDestacadosSemanaTft } from "./SeccionDestacadosSemanaTft.jsx";
 import { SeccionEnPartidaTft } from "./SeccionEnPartidaTft.jsx";
@@ -16,7 +17,7 @@ import { TituloSeccion } from "./TituloSeccion.jsx";
  * Vista de Teamfight Tactics (RF-11 a RF-14), con la misma estructura que League:
  * aviso global si lo hay, "En partida", ranking y una fila por amigo con acordeón.
  */
-export function VistaTft({ datos, error, ahora, abiertos, alternar, abrir, enfocar }) {
+export function VistaTft({ datos, datosLol = null, error, ahora, abiertos, alternar, abrir, enfocar }) {
   const [modalAmigo, setModalAmigo] = useState(null);
 
   if (error && !datos) {
@@ -60,6 +61,18 @@ export function VistaTft({ datos, error, ahora, abiertos, alternar, abrir, enfoc
           {datos.error}
         </p>
       )}
+
+      <SeccionConexion
+        amigos={datosLol?.amigos ?? datos.amigos}
+        amigosTft={datos.amigos}
+        enVivo={datosLol?.en_vivo}
+        enVivoTft={datos.en_vivo}
+        actualizadoLolMs={isoAMs(datosLol?.actualizado)}
+        actualizadoTftMs={actualizadoMs}
+        ddragon={datosLol?.ddragon ?? datos.ddragon}
+        ahora={ahora}
+        onElegirAmigo={abrir}
+      />
 
       <SeccionEnPartidaTft
         enVivo={datos.en_vivo}
