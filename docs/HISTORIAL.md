@@ -1,0 +1,57 @@
+# Historial y Contexto Vivo — LOLSapo
+
+> **Propósito:** Resumen ejecutivo actualizado del proyecto. Permite que cualquier agente o sesión nueva sepa **qué está implementado, cómo funciona y qué reglas aplican** sin tener que leer todo el repositorio.
+> **Regla:** Leer este archivo al inicio de cada chat o mejora, y actualizarlo en su propio commit atómico (`docs(historial): ...`) al planificar o cerrar cada cambio.
+
+---
+
+## 1. Estado actual
+
+- **Versión vigente en `main`:** `v1.0.0` (repositorio público `JCarvajalLab/LOLSapo`, sitio activo en `https://jcarvajallab.github.io/LOLSapo/`).
+- **Ramas en GitHub:**
+  - `main`: producción (dispara deploy a GitHub Pages vía `.github/workflows/publicar.yml`).
+  - `develop`: rama de integración y pruebas antes de abrir PR a `main`.
+  - `datos`: almacenamiento automático de registros acumulados y JSONs públicos (`datos/registro/*.json`, `datos/registro_tft/*.json`, `datos/lol.json`, `datos/tft.json`, `datos/detalles_destacados.json`).
+- **API Keys activas en `produccion`:**
+  - `RIOT_API_KEY_LOL`: activa y operativa cada 5 min (Worker `disparador` + respaldo cron cada 30 min).
+  - `RIOT_API_KEY_TFT`: **habilitada y operativa desde 2026-12-22** como secret separado en `produccion`. Desbloquea cuota independiente para TFT y todos los endpoints (`account-v1`, `tft-summoner-v1`, `tft-league-v1`, `tft-match-v1` y `spectator-tft-v5` nativo).
+- **Qué funciona hoy en LoL:**
+  - **En partida y Estado de conexión:** detección en vivo (`spectator-v5`), premades mixtas en vivo (distinguiendo 1 vs 2+ partidas recientes compartidas, incluyendo ARAM Caos) y barra de **Estado de conexión** por amigo (última actividad).
+  - **Destacados (Hoy, Semana, Mes):** Mejor/Peor KDA (antes Mejor/Peor jugador), Balance del grupo, Más partidas, Mejor winrate, Rachas de victorias/derrotas; modales `Top 5` / `Top 20` con detalle de partida al hacer clic en cada fila (vía `detalles_destacados.json` bajo demanda).
+  - **Estadísticas anuales:** Mejor KDA del año, Peor KDA del año, **Campeón maldito** (peor winrate grupal + Top 10 + partidas), **Modo PvE** (menor KP% en rojo) y **Ladrón de kills** (menor daño/kill en rojo + Top 5 campeones KS por jugador + separador con el campeón menos KS y su puesto real).
+  - **Estadísticas generales (estilo OP.GG) y Sinergia:** Rotación automática (`Rotacao` con ruleta) y selector manual, donut de roles, tabla global/individual de campeones (30d/90d/Total, filtros por carril, ordenamiento), sinergia con quién gana más (30d / Total), récords, comparador y calendario de actividad.
+  - **Historial de partidas:** vista compacta y completa, filtros por modo y modal de detalle de partida a 2 columnas con curva de ventaja de oro real y selector de daño.
+- **Qué funciona hoy en TFT:**
+  - Vista TFT (`#tft`) con "En partida" (`spectator-tft-v5`), destacados semanales y mensuales, ranking (rango Ranked o % Top 4), tarjetas por amigo con últimos 30 puestos, estadísticas por modo y modal de estadísticas por amigo.
+
+---
+
+## 2. Arquitectura y decisiones clave vigentes
+
+- **Separación de datos y código:** La web nunca llama a Riot. El recolector genera `lol.json`, `tft.json` y `detalles_destacados.json`, y el workflow `publicar.yml` guarda tanto los registros históricos de LoL (`datos/registro/`) como los de TFT (`datos/registro_tft/`) en la única rama `datos`. El frontend en producción lee los JSON frescos desde `raw.githubusercontent.com/.../datos/datos/*.json` con fallback al build estático.
+- **Seguridad:** `.env` ignorado por git, `gitleaks` en `pre-commit` y CI, `Bandit`, `pip-audit`, `npm audit`, `verificar:build` (sin keys, sin PUUIDs, CSP válida) y barrera explícita antes de pushear a `datos`.
+- **Política Git:** Prohibido `squash merge` en GitHub; commits atómicos en ramas locales desde `develop` (borrando la rama local tras integrar en `develop`), prototipado obligatorio en `localhost` y **prohibido que el agente haga merge de PRs** (solo crea el PR para que Deo lo apruebe).
+
+---
+
+## 3. Próximo a realizar
+
+- Definir la nueva fase de mejoras (por ejemplo, aprovechar el alcance completo de `RIOT_API_KEY_TFT`: tableros de los 8 jugadores en `tft-match-v1`, detalle de partida TFT, parejas en Double Up y métricas anuales de TFT), prototipando primero en `localhost`.
+
+---
+
+## 4. Registro cronológico de cambios
+
+| Tag / Hito | Fecha | Resumen |
+|------------|-------|---------|
+| `v0.1.0` | 2026-10-01 | **Fase 1:** Base de seguridad (`pre-commit`, `gitleaks`, `.gitleaks.toml`, CI inicial, Dependabot). |
+| `v0.2.0` | 2026-10-01 | **Fase 2:** Recolector Python LoL (`account-v1`, `summoner-v4`, `league-v4`, `match-v5`, `spectator-v5`), mapa de modos y registro acumulado. |
+| `v0.3.0` | 2026-10-01 | **Fase 3:** Frontend React + Vite + Tailwind en `localhost` (tarjetas, ranking, filtros, historial). |
+| `v0.4.0` | 2026-10-02 | **Fase 4:** Pulido visual, estados de error/carga, responsive, aviso legal y CSP. |
+| `v0.5.0` | 2026-10-02 | **Fase 5:** Repo público, rulesets, GitHub Pages, rama `datos` y Cloudflare Worker (`disparador/`). |
+| `v0.6.0` | 2026-10-03 | **Fase 6:** Integración inicial de TFT (`tft-league-v1`, `tft-match-v1`, `tft-summoner-v1`, selector LoL/TFT). |
+| `v0.7.0` | 2026-10-05 | **Fase 7:** Destacados (hoy/semana/mes), sinergia entre amigos (30 días / Total) y rediseño visual. |
+| `v0.8.0` | 2026-10-30 | **Fase 8:** Modal de detalle de partida (curva de oro/daño), estadísticas de campeones/roles (OP.GG), récords, comparador, calendario y mejoras de TFT. |
+| `v0.9.0` | 2026-11-29 | **Datos vivos y premades:** Lectura en vivo desde rama `datos`, separación de jobs `build`/`deploy` en Pages y detección de premades mixtas en vivo (ARAM Caos). |
+| `v1.0.0` | 2026-12-01 | **Cierre bloque anual y UX:** Estado de conexión, Rotacao con ruleta, estadísticas anuales (*Campeón maldito*, *Modo PvE*, *Ladrón de kills* con último campeón), títulos *Mejor/Peor KDA* con modal de detalle bajo demanda y parches de seguridad (`cross-spawn`, `minimatch`, `ws`). |
+| *(en curso)* | 2026-12-22 | **Estandarización de flujo:** Habilitada `RIOT_API_KEY_TFT` en producción, limpieza de 30 ramas antiguas, creación de `develop`, tags históricos `v0.1.0`–`v1.0.0`, `AGENTS.md` y `docs/HISTORIAL.md`. |

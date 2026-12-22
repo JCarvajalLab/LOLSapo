@@ -5,6 +5,7 @@ version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
+    target-branch: "develop"
     schedule:
       interval: monthly
     commit-message:
@@ -12,6 +13,7 @@ updates:
 
   - package-ecosystem: npm
     directory: /frontend
+    target-branch: "develop"
     schedule:
       interval: monthly
     # Esperar unos días antes de proponer una versión recién publicada: los paquetes
@@ -31,6 +33,7 @@ updates:
 
   - package-ecosystem: npm
     directory: /disparador
+    target-branch: "develop"
     schedule:
       interval: monthly
     cooldown:
@@ -45,6 +48,7 @@ updates:
 
   - package-ecosystem: pip
     directory: /recolector
+    target-branch: "develop"
     schedule:
       interval: monthly
     cooldown:
