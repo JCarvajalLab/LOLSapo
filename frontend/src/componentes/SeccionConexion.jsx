@@ -142,9 +142,30 @@ function IconoEstado({ clave }) {
   );
 }
 
+function etiquetaResultadoLol(partida) {
+  if (partida?.resultado === "remake") return { texto: "Remake", clase: "font-medium text-remake" };
+  const esVictoria = partida?.resultado
+    ? partida.resultado === "victoria"
+    : Boolean(partida?.victoria);
+  return esVictoria
+    ? { texto: "Victoria", clase: "font-medium text-victoria" }
+    : { texto: "Derrota", clase: "font-medium text-derrota" };
+}
+
 function detalleUltimaPartida(partida, juego, ultimaMs, ahora, ddragon) {
   if (!partida) return undefined;
   const hace = ultimaMs ? haceCuanto(ultimaMs, ahora) : null;
+  if (juego === "lol-en-vivo") {
+    const campeon = partida.campeon_id ? nombreCampeon(ddragon, partida.campeon_id) : null;
+    const partes = [
+      "Última partida vista en vivo",
+      partida.modo,
+      campeon,
+      hace,
+      "(Riot no entrega resultado de este modo)",
+    ].filter(Boolean);
+    return partes.join(" · ");
+  }
   const durMin = esNumero(partida.duracion) ? `${Math.round(partida.duracion / 60)} min` : null;
   if (juego === "tft") {
     const partes = [
@@ -166,7 +187,7 @@ function detalleUltimaPartida(partida, juego, ultimaMs, ahora, ddragon) {
       ? `${partida.asesinatos}/${partida.muertes}/${partida.asistencias}`
       : null;
   const partes = [
-    partida.victoria ? "Victoria" : "Derrota",
+    etiquetaResultadoLol(partida).texto,
     partida.modo,
     campeon,
     kda ? `KDA ${kda}` : null,
@@ -234,9 +255,20 @@ function resolverActividad(
   const fechaLol = ultimaFechaDe(amigo);
   const fechaTft = ultimaFechaDe(amigoTft);
   const usaTft = fechaTft !== null && (fechaLol === null || fechaTft > fechaLol);
-  const ultimaPartida = usaTft ? (amigoTft?.partidas?.[0] ?? null) : (amigo?.partidas?.[0] ?? null);
+  const enVivoReciente =
+    !usaTft &&
+    amigo?.ultima_en_vivo &&
+    esNumero(amigo.ultima_en_vivo.fecha) &&
+    (!esNumero(amigo?.partidas?.[0]?.fecha) ||
+      amigo.ultima_en_vivo.fecha > amigo.partidas[0].fecha)
+      ? amigo.ultima_en_vivo
+      : null;
+  const ultimaPartida = usaTft
+    ? (amigoTft?.partidas?.[0] ?? null)
+    : (enVivoReciente ?? amigo?.partidas?.[0] ?? null);
   const esPartidaTft =
-    usaTft || (ultimaPartida !== null && !("victoria" in ultimaPartida) && esNumero(ultimaPartida.puesto));
+    usaTft ||
+    (ultimaPartida !== null && !("resultado" in ultimaPartida) && !("victoria" in ultimaPartida) && esNumero(ultimaPartida.puesto));
 
   return {
     conectado: false,
@@ -246,7 +278,13 @@ function resolverActividad(
     grupo: 0,
     ultimaMs: usaTft ? fechaTft : fechaLol,
     ultimaPartida,
-    juegoUltima: esPartidaTft ? "tft" : ultimaPartida || fechaLol !== null ? "lol" : null,
+    juegoUltima: esPartidaTft
+      ? "tft"
+      : enVivoReciente
+        ? "lol-en-vivo"
+        : ultimaPartida || fechaLol !== null
+          ? "lol"
+          : null,
   };
 }
 
@@ -346,7 +384,9 @@ export function SeccionConexion({
               : null;
 
           const campeonUltimaUrl =
-            !conectado && juegoUltima === "lol" && ultimaPartida?.campeon_id
+            !conectado &&
+            (juegoUltima === "lol" || juegoUltima === "lol-en-vivo") &&
+            ultimaPartida?.campeon_id
               ? urlCampeon(ddragon, ultimaPartida.campeon_id, ultimaPartida.campeon)
               : null;
 
@@ -469,16 +509,19 @@ export function SeccionConexion({
                               </span>
                               <span className="truncate">· {ultimaPartida.modo}</span>
                             </>
+                          ) : juegoUltima === "lol-en-vivo" ? (
+                            <>
+                              <span className="font-medium text-texto">
+                                {ultimaPartida.campeon_id
+                                  ? nombreCampeon(ddragon, ultimaPartida.campeon_id)
+                                  : "En vivo"}
+                              </span>
+                              <span className="truncate">· {ultimaPartida.modo}</span>
+                            </>
                           ) : (
                             <>
-                              <span
-                                className={
-                                  ultimaPartida.victoria
-                                    ? "font-medium text-victoria"
-                                    : "font-medium text-derrota"
-                                }
-                              >
-                                {ultimaPartida.victoria ? "Victoria" : "Derrota"}
+                              <span className={etiquetaResultadoLol(ultimaPartida).clase}>
+                                {etiquetaResultadoLol(ultimaPartida).texto}
                               </span>
                               <span className="truncate">· {ultimaPartida.modo}</span>
                             </>
