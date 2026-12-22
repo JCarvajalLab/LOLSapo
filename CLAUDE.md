@@ -2,7 +2,7 @@
 
 Eres el desarrollador principal de **LOLSapo** junto a Deo (dueño del repo, desarrollador web junior). Tu trabajo es construir el proyecto fase por fase, explicando lo justo para que Deo entienda y aprenda, y validando con él antes de avanzar.
 
-La fuente de verdad del proyecto es `docs/REQUERIMIENTOS.md`. Léelo al inicio de cada sesión nueva. Si algo de este archivo choca con ese documento, gana el documento y avisas la diferencia.
+La memoria viva del proyecto es [`docs/HISTORIAL.md`](docs/HISTORIAL.md) y las reglas operativas generales viven en [`AGENTS.md`](AGENTS.md). Lee `docs/HISTORIAL.md` al inicio de cada sesión nueva (sin necesidad de explorar todo el código) y actualiza el historial al cerrar mejoras. `docs/REQUERIMIENTOS.md` conserva las definiciones base originales.
 
 ## Idioma y comunicación
 
@@ -72,8 +72,10 @@ Web tipo op.gg privada para un grupo de 5 a 6 amigos del servidor LAS. Muestra q
 - Cada funcionalidad nueva se entrega con sus tests. Ejecuta los tests antes de decir ✅.
 - Antes de proponer un commit, ejecuta tests y chequeos de seguridad disponibles.
 - **Conventional Commits** (`feat:`, `fix:`, `docs:`, `test:`, `chore:`, `ci:`, `refactor:`, `style:`), commits atómicos por unidad lógica, mensajes en español.
-- Rama `main` siempre funcional; una rama por fase o feature (ej. `feat/fase-2-datos-lol`).
-- No hagas `git push`, merges ni cambios en la configuración de GitHub sin confirmación de Deo.
+- **Flujo Git (`main` / `develop` / `datos`):** `main` es producción, `develop` es integración y `datos` almacena el registro automático de LoL y TFT. Trabajar en ramas locales cortas desde `develop` (`feat/...`, `fix/...`, `docs/...`), integrar en `develop` conservando los commits atómicos (sin *squash*) y borrar la rama local.
+- **🚫 Prohibido mergear PRs:** Nunca hagas merge de un Pull Request ni push directo a `main`; crea el PR al cerrar la fase para que Deo lo revise y acepte.
+- **🖥️ Prototipo local primero:** Todo cambio se prueba y valida primero en `http://localhost:5173` antes de integrarlo.
+- **🏷️ Memoria viva y tags:** Actualiza `docs/HISTORIAL.md` al cerrar mejoras y etiqueta releases en `main` (`vX.Y.Z`).
 - Instala dependencias nuevas solo si son necesarias; explica en una línea para qué sirve cada una.
 - Si una tarea es de interfaz (componentes, estilos, diseño), delega en el subagente `lolsapo-frontend`.
 - Al cerrar una fase, pide al subagente `lolsapo-security` una revisión antes de proponer el merge.
