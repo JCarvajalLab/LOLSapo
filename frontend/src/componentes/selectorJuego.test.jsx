@@ -72,7 +72,7 @@ describe("App con pestañas de juego", () => {
     expect(screen.queryByRole("button", { name: /Rana Azul#LAS/ })).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("tab", { name: "League of Legends" }));
-    expect(window.location.hash).toBe("#/");
+    expect(window.location.hash).toBe("");
     expect(screen.getByRole("heading", { name: "Amigos" })).toBeInTheDocument();
   });
 
@@ -86,7 +86,7 @@ describe("App con pestañas de juego", () => {
     expect(screen.getByRole("tabpanel")).toHaveAttribute("id", "vista-tft");
     await userEvent.keyboard("{ArrowLeft}");
     expect(screen.getByRole("tab", { name: "League of Legends" })).toHaveFocus();
-    expect(window.location.hash).toBe("#/");
+    expect(window.location.hash).toBe("");
   });
 
   it("#/tft abre TFT directamente", () => {
@@ -128,5 +128,18 @@ describe("App con pestañas de juego", () => {
     const boton = await screen.findByRole("button", { name: /Rana Azul#LAS/ });
     await waitFor(() => expect(boton).toHaveAttribute("aria-expanded", "true"));
     expect(screen.getByRole("tab", { name: "League of Legends" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("al cambiar entre TFT y League vuelve arriba y no re-salta al amigo previo", async () => {
+    const scrollToSpy = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    try {
+      render(<App fetchFn={respuestaOk} />);
+      await screen.findByRole("heading", { name: "Amigos" });
+      await userEvent.click(screen.getByRole("tab", { name: "TFT" }));
+      await userEvent.click(screen.getByRole("tab", { name: "League of Legends" }));
+      expect(scrollToSpy).toHaveBeenLastCalledWith({ top: 0, behavior: "auto" });
+    } finally {
+      scrollToSpy.mockRestore();
+    }
   });
 });

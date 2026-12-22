@@ -22,7 +22,7 @@
   - **Estadísticas generales (estilo OP.GG) y Sinergia:** Rotación automática (`Rotacao` con ruleta) y selector manual, donut de roles, tabla global/individual de campeones (30d/90d/Total, filtros por carril, ordenamiento), sinergia con quién gana más (30d / Total), récords, comparador y calendario de actividad.
   - **Historial de partidas:** vista compacta y completa, filtros por modo y modal de detalle de partida a 2 columnas con curva de ventaja de oro real y selector de daño.
 - **Qué funciona hoy en TFT:**
-  - Vista TFT (`#tft`) con "En partida" (`spectator-tft-v5`), destacados semanales y mensuales, ranking (rango Ranked o % Top 4), tarjetas por amigo con últimos 30 puestos, estadísticas por modo y modal de estadísticas por amigo.
+  - Vista TFT (`#tft`) con "Estado de conexión" unificado (LoL + TFT), "En partida" (`spectator-tft-v5` con íconos y rango Ranked de los 8 jugadores del lobby), destacados semanales y mensuales, ranking (rango Ranked o % Top 4), tarjetas por amigo con últimos 30 puestos, estadísticas por modo y modal de estadísticas por amigo.
 
 ---
 
@@ -36,7 +36,10 @@
 
 ## 3. Próximo a realizar
 
-- Definir la nueva fase de mejoras (por ejemplo, aprovechar el alcance completo de `RIOT_API_KEY_TFT`: tableros de los 8 jugadores en `tft-match-v1`, detalle de partida TFT, parejas en Double Up y métricas anuales de TFT), prototipando primero en `localhost`.
+- **En `develop` (pendiente de cierre de fase / PR a `main`):**
+  - Mejorado **Estado de conexión** (LoL y TFT): presencia unificada LoL + TFT, cronómetro incremental `MM:SS`, tramos de inactividad con íconos SVG (`Conectado`, `Inactivo` <1d, `Sin conexión` 1–7d, `Desaparecido` 7–30d, `Muerto (Dead)` ≥30d), tooltips separados para última conexión y detalle de última partida, URL limpia sin `#/` y corrección de scroll al volver de TFT a LoL.
+  - En vivo de TFT (`tft.py` + `validacion_tft.py`): extracción de `profileIconId` y consulta de rango Ranked TFT para los rivales en sala.
+- **Siguiente:** Definir e implementar la fase de mejoras de **TFT** aprovechando `RIOT_API_KEY_TFT` (detalle de partida de 8 jugadores, estadísticas de unidades/rasgos, métricas anuales), prototipando primero en `localhost`.
 
 ---
 

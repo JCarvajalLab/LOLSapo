@@ -44,11 +44,12 @@ describe("esqueleto de la primera carga", () => {
   });
 
   it("App muestra el esqueleto mientras carga y lo cambia por los datos", async () => {
-    let resolver;
-    const fetchFn = vi.fn(() => new Promise((r) => (resolver = r)));
+    const resolvers = [];
+    const fetchFn = vi.fn(() => new Promise((r) => resolvers.push(r)));
     const { container } = render(<App fetchFn={fetchFn} />);
     expect(container.querySelector('[data-esqueleto-pagina="true"]')).not.toBeNull();
-    resolver({ ok: true, json: async () => crearDatos({ actualizado: new Date().toISOString() }) });
+    const respuesta = { ok: true, json: async () => crearDatos({ actualizado: new Date().toISOString() }) };
+    resolvers.forEach((r) => r(respuesta));
     expect(await screen.findByRole("heading", { name: "Amigos" })).toBeInTheDocument();
     expect(container.querySelector('[data-esqueleto-pagina="true"]')).toBeNull();
   });

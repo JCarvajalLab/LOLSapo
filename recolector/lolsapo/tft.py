@@ -283,17 +283,47 @@ def calcular_ranking_tft(amigos: list[dict]) -> list[dict]:
     ]
 
 
-def _partidas_en_vivo(activas: list[dict], mapa: MapaModos, slug_por_puuid: dict) -> list[dict]:
+def _rango_rival_tft(
+    cliente: ClienteRiot | None,
+    puuid: str | None,
+    cache: dict[str, dict | None],
+) -> dict | None:
+    if cliente is None or not puuid:
+        return None
+    if puuid not in cache:
+        try:
+            cache[puuid] = validar_ligas_tft(cliente.ligas_tft(puuid)).get("ranked")
+        except (ErrorRiot, DatoInvalido) as error:
+            log.debug("Rango TFT de rival en vivo no disponible: %s", error)
+            cache[puuid] = None
+    return cache[puuid]
+
+
+def _partidas_en_vivo(
+    activas: list[dict],
+    mapa: MapaModos,
+    slug_por_puuid: dict,
+    cliente: ClienteRiot | None = None,
+) -> list[dict]:
     """Una entrada por partida en curso, aunque haya varios amigos en ella."""
     por_id: dict[int, dict] = {}
+    rangos_rivales: dict[str, dict | None] = {}
     for activa in activas:
         if activa["id"] in por_id:
             continue
         modo = mapa.obtener(activa["queue_id"])
-        jugadores = [
-            {"nombre": j["nombre"], "amigo": slug_por_puuid.get(j["puuid"]) if j["puuid"] else None}
-            for j in activa["participantes"]
-        ]
+        jugadores = []
+        for j in activa["participantes"]:
+            puuid = j.get("puuid")
+            amigo = slug_por_puuid.get(puuid) if puuid else None
+            entrada = {"nombre": j["nombre"], "amigo": amigo}
+            if j.get("icono") is not None:
+                entrada["icono"] = j["icono"]
+            if not amigo and puuid:
+                rango = _rango_rival_tft(cliente, puuid, rangos_rivales)
+                if rango is not None:
+                    entrada["rango"] = rango
+            jugadores.append(entrada)
         por_id[activa["id"]] = {
             "id": activa["id"],
             "queue_id": activa["queue_id"],
@@ -398,7 +428,9 @@ def ejecutar_tft(
         "error": MENSAJE_SIN_ACCESO if sin_acceso else None,
         "en_vivo_disponible": espectador.disponible and not sin_acceso,
         "ddragon": ddragon_tft.para_salida(ddragon, _elementos_usados(entradas, destacados)),
-        "en_vivo": _partidas_en_vivo(activas, mapa, slug_por_puuid),
+        "en_vivo": _partidas_en_vivo(
+            activas, mapa, slug_por_puuid, None if sin_acceso else cliente
+        ),
         "amigos": entradas,
         "ranking": calcular_ranking_tft(entradas),
         "destacados": destacados,

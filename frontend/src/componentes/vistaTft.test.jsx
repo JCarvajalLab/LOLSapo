@@ -30,9 +30,10 @@ async function abrir(riotId) {
 }
 
 describe("vista de TFT con datos", () => {
-  it("muestra En partida, ranking y una fila por amigo", () => {
+  it("muestra Estado de conexión, En partida, ranking y una fila por amigo", () => {
     renderVista(crearDatosTft());
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
+      "Estado de conexión(0/3 en línea)",
       "●En partida",
       "Ranking",
       "Amigos",
@@ -45,7 +46,8 @@ describe("vista de TFT con datos", () => {
     expect(ranking[0]).toHaveAttribute("href", "#/tft");
     expect(ranking[2]).toHaveTextContent("Sin Ranked · top 4 —");
 
-    const filas = screen.getAllByRole("button");
+    const seccionAmigos = screen.getByRole("heading", { name: "Amigos" }).closest("section");
+    const filas = within(seccionAmigos).getAllByRole("button");
     // Las filas van por partidas registradas (12, 3, 0), no por el orden del JSON.
     expect(filas.map((b) => b.textContent)).toEqual(["Croac#LAS", "Lodo#LAS", "Renacuaja#LAS"]);
     const croac = filas[0].closest("li");
@@ -520,12 +522,12 @@ describe("carga de tft.json en la app", () => {
     expect(screen.getByText(/Datos de Riot:/)).toHaveTextContent("Datos de Riot: hace 7 minutos");
   });
 
-  it("no pide tft.json mientras se mira League", async () => {
-    window.history.replaceState(null, "", "/#/");
+  it("carga tft.json al inicio para unificar conexión y no lo pide de nuevo al cambiar a TFT", async () => {
+    window.history.replaceState(null, "", "/");
     const fetchFn = vi.fn(fetchPorRuta({ lol: crearDatos({ actualizado: new Date().toISOString() }), tft: crearDatosTft() }));
     render(<App fetchFn={fetchFn} />);
     await screen.findByRole("heading", { name: "Amigos" });
-    expect(fetchFn.mock.calls.map(([ruta]) => ruta)).toEqual(["./datos/lol.json"]);
+    expect(fetchFn.mock.calls.map(([ruta]) => ruta)).toEqual(["./datos/lol.json", "./datos/tft.json"]);
 
     await userEvent.click(screen.getByRole("tab", { name: "TFT" }));
     await screen.findByRole("button", { name: "Croac#LAS" });
