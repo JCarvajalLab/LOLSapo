@@ -3,6 +3,7 @@ import { useAhora } from "./datos/useAhora.js";
 import { useDatosLol } from "./datos/useDatosLol.js";
 import { useDatosTft } from "./datos/useDatosTft.js";
 import { isoAMs } from "./logica/formato.js";
+import { rutaDeAmigo } from "./rutas/hash.js";
 import { useAmigosAbiertos, useAmigosAbiertosLocal } from "./rutas/useAmigosAbiertos.js";
 import { useJuego } from "./rutas/useJuego.js";
 import { BarraRotacao } from "./componentes/BarraRotacao.jsx";
@@ -14,6 +15,7 @@ import { ModalCampeones } from "./componentes/ModalCampeones.jsx";
 import { ModalRecords } from "./componentes/ModalRecords.jsx";
 import { ModalRotacao } from "./componentes/ModalRotacao.jsx";
 import { ModalSinergia } from "./componentes/ModalSinergia.jsx";
+import { PaginaNoEncontrada } from "./componentes/PaginaNoEncontrada.jsx";
 import { Ranking } from "./componentes/Ranking.jsx";
 import { SeccionCampeones } from "./componentes/SeccionCampeones.jsx";
 import { SeccionConexion } from "./componentes/SeccionConexion.jsx";
@@ -30,7 +32,7 @@ export default function App({ fetchFn }) {
   const { datos, cargando, error } = useDatosLol(fetchFn);
   const ahora = useAhora();
   const amigosAbiertos = useAmigosAbiertos();
-  const { juego, cambiar } = useJuego();
+  const { juego, rutaValida, cambiar } = useJuego();
   // tft.json se carga siempre para unificar presencia en vivo y última actividad LoL+TFT.
   const tft = useDatosTft(fetchFn, true);
   const amigosAbiertosTft = useAmigosAbiertosLocal();
@@ -65,24 +67,33 @@ export default function App({ fetchFn }) {
       />
 
       <main id="contenido" tabIndex={-1} aria-busy={actual.cargando} className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-12 focus:outline-none sm:pt-8">
-        <PanelJuego clave="lol" activo={juego === "lol"}>
-          <VistaLol
-            datos={datos}
-            error={error}
-            datosTft={tft.datos}
-            ahora={ahora}
-            {...amigosAbiertos}
+        {!rutaValida ? (
+          <PaginaNoEncontrada
+            onVolverInicio={() => cambiarJuego("lol")}
+            onIrTft={() => cambiarJuego("tft")}
           />
-        </PanelJuego>
-        <PanelJuego clave="tft" activo={juego === "tft"}>
-          <VistaTft
-            datos={tft.datos}
-            datosLol={datos}
-            error={tft.error}
-            ahora={ahora}
-            {...amigosAbiertosTft}
-          />
-        </PanelJuego>
+        ) : (
+          <>
+            <PanelJuego clave="lol" activo={juego === "lol"}>
+              <VistaLol
+                datos={datos}
+                error={error}
+                datosTft={tft.datos}
+                ahora={ahora}
+                {...amigosAbiertos}
+              />
+            </PanelJuego>
+            <PanelJuego clave="tft" activo={juego === "tft"}>
+              <VistaTft
+                datos={tft.datos}
+                datosLol={datos}
+                error={tft.error}
+                ahora={ahora}
+                {...amigosAbiertosTft}
+              />
+            </PanelJuego>
+          </>
+        )}
       </main>
 
       <footer className="border-t border-borde">
@@ -207,7 +218,12 @@ function VistaLol({ datos, error, datosTft, ahora, abiertos, alternar, abrir, en
       />
 
       <div className="grid gap-x-8 gap-y-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start">
-        <Ranking ranking={datos.ranking} amigos={datos.amigos} onElegir={alElegirRanking} />
+        <Ranking
+          ranking={datos.ranking}
+          amigos={datos.amigos}
+          onElegir={alElegirRanking}
+          hrefDe={rutaDeAmigo}
+        />
 
         <section aria-labelledby="titulo-amigos" className="min-w-0">
           <TituloSeccion id="titulo-amigos">Amigos</TituloSeccion>
