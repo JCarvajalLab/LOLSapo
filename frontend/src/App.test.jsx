@@ -67,10 +67,11 @@ describe("App", () => {
 
     await userEvent.click(boton);
     expect(boton).toHaveAttribute("aria-expanded", "false");
+    expect(window.location.pathname).toBe("/");
     expect(window.location.hash).toBe("");
 
     await userEvent.click(screen.getByRole("button", { name: /Rana Azul#LAS/ }));
-    expect(window.location.hash).toBe("#/amigo/rana-azul-las");
+    expect(window.location.pathname).toBe("/amigo/rana-azul-las");
   });
 
   it("el ranking abre al amigo elegido", async () => {
@@ -80,7 +81,7 @@ describe("App", () => {
     await waitFor(() =>
       expect(screen.getByRole("button", { name: /Sapito#LAS/ })).toHaveAttribute("aria-expanded", "true"),
     );
-    expect(window.location.hash).toBe("#/amigo/sapito-las");
+    expect(window.location.pathname).toBe("/amigo/sapito-las");
   });
 
   it("muestra el estado vacío sin amigos", async () => {

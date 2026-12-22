@@ -135,7 +135,7 @@ describe("TablaSinergia", () => {
 
 describe("Modal de sinergia desde el Ranking", () => {
   beforeEach(() => {
-    window.history.replaceState(null, "", "/#/");
+    window.history.replaceState(null, "", "/");
   });
   afterEach(() => {
     vi.restoreAllMocks();
@@ -171,8 +171,9 @@ describe("Modal de sinergia desde el Ranking", () => {
     expect(within(charco).getByText("No han jugado juntos en los últimos 30 días")).toHaveClass("text-texto-suave");
     expect(charco.querySelectorAll("[data-barra]")).toHaveLength(0);
     expect(within(dialogo).getByText(/33,3/)).toBeInTheDocument();
-    // No cambia el hash ni abre el acordeón.
-    expect(window.location.hash).toBe("#/");
+    // No cambia la ruta ni abre el acordeón.
+    expect(window.location.pathname).toBe("/");
+    expect(window.location.hash).toBe("");
     expect(screen.getByRole("button", { name: "Rana Azul#LAS" })).toHaveAttribute("aria-expanded", "false");
   });
 
@@ -279,7 +280,7 @@ describe("Modal de sinergia desde el Ranking", () => {
     const boton = screen.getByRole("button", { name: "Rana Azul#LAS" });
     await waitFor(() => expect(boton).toHaveAttribute("aria-expanded", "true"));
     expect(boton).toHaveFocus();
-    expect(window.location.hash).toBe("#/amigo/rana-azul-las");
+    expect(window.location.pathname).toBe("/amigo/rana-azul-las");
   });
 
   it.each([

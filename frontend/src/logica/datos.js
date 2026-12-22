@@ -2,9 +2,17 @@
 import { validarDestacados } from "./destacados.js";
 import { validarSinergia } from "./sinergia.js";
 
-/** Ruta del JSON relativa a la página (funciona en localhost y en GitHub Pages). */
-export const RUTA_DATOS = "./datos/lol.json";
-export const RUTA_DETALLES_DESTACADOS = "./datos/detalles_destacados.json";
+/** Resuelve una ruta pública respetando BASE_URL (soporta /tft y /LOLSapo/tft). */
+export function rutaPublica(ruta) {
+  const limpia = ruta.replace(/^\.?\//, "");
+  if (import.meta.env.MODE === "test") return `./${limpia}`;
+  const base = import.meta.env.BASE_URL || "/";
+  return `${base.endsWith("/") ? base : `${base}/`}${limpia}`;
+}
+
+/** Ruta del JSON relativa a la raíz de la app (funciona en localhost y en GitHub Pages). */
+export const RUTA_DATOS = rutaPublica("datos/lol.json");
+export const RUTA_DETALLES_DESTACADOS = rutaPublica("datos/detalles_destacados.json");
 /** URL directa a la rama datos en GitHub Raw (actualizada cada 5 min sin depender del deploy de Pages). */
 export const RUTA_DATOS_RAW = "https://raw.githubusercontent.com/JCarvajalLab/LOLSapo/datos/datos/lol.json";
 export const RUTA_DATOS_TFT_RAW = "https://raw.githubusercontent.com/JCarvajalLab/LOLSapo/datos/datos/tft.json";

@@ -43,7 +43,7 @@ describe("vista de TFT con datos", () => {
     const ranking = screen.getAllByRole("link");
     expect(ranking[0]).toHaveTextContent("Croac#LAS");
     expect(ranking[0]).toHaveTextContent("Primero · Platino II · 61 LP");
-    expect(ranking[0]).toHaveAttribute("href", "#/tft");
+    expect(ranking[0]).toHaveAttribute("href", "/tft");
     expect(ranking[2]).toHaveTextContent("Sin Ranked · top 4 —");
 
     const seccionAmigos = screen.getByRole("heading", { name: "Amigos" }).closest("section");

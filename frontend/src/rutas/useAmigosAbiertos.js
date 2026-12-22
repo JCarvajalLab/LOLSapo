@@ -1,36 +1,45 @@
 import { useCallback, useEffect, useState } from "react";
-import { hashDeAmigo, reemplazarHash, slugDesdeHash } from "./hash.js";
+import {
+  reemplazarRuta,
+  rutaDeAmigo,
+  rutaDeJuego,
+  slugDesdeUbicacion,
+} from "./hash.js";
 
 /**
  * Qué amigos tienen el panel desplegado.
- * `#/amigo/<slug>` abre ese amigo; abrir o cerrar un panel actualiza el hash.
+ * `/amigo/<slug>` (o `#/amigo/<slug>`) abre ese amigo; abrir o cerrar un panel actualiza la URL.
  */
 export function useAmigosAbiertos() {
   const [abiertos, setAbiertos] = useState(() => {
-    const slug = slugDesdeHash(window.location.hash);
+    const slug = slugDesdeUbicacion();
     return slug ? new Set([slug]) : new Set();
   });
   // Pedido de desplazamiento: el contador permite repetirlo para el mismo amigo.
   const [enfocar, setEnfocar] = useState(() => {
-    const slug = slugDesdeHash(window.location.hash);
+    const slug = slugDesdeUbicacion();
     return slug ? { slug, n: 0 } : null;
   });
 
   const abrir = useCallback((slug) => {
     setAbiertos((prev) => (prev.has(slug) ? prev : new Set(prev).add(slug)));
     setEnfocar((prev) => ({ slug, n: (prev?.n ?? 0) + 1 }));
-    reemplazarHash(hashDeAmigo(slug));
+    reemplazarRuta(`${rutaDeAmigo(slug)}${window.location.search}`);
   }, []);
 
   useEffect(() => {
     const alCambiar = () => {
-      const slug = slugDesdeHash(window.location.hash);
+      const slug = slugDesdeUbicacion();
       if (!slug) return;
       setAbiertos((prev) => (prev.has(slug) ? prev : new Set(prev).add(slug)));
       setEnfocar((prev) => ({ slug, n: (prev?.n ?? 0) + 1 }));
     };
     window.addEventListener("hashchange", alCambiar);
-    return () => window.removeEventListener("hashchange", alCambiar);
+    window.addEventListener("popstate", alCambiar);
+    return () => {
+      window.removeEventListener("hashchange", alCambiar);
+      window.removeEventListener("popstate", alCambiar);
+    };
   }, []);
 
   const alternar = useCallback(
@@ -39,10 +48,12 @@ export function useAmigosAbiertos() {
         const siguiente = new Set(abiertos);
         siguiente.delete(slug);
         setAbiertos(siguiente);
-        if (slugDesdeHash(window.location.hash) === slug) reemplazarHash("");
+        if (slugDesdeUbicacion() === slug) {
+          reemplazarRuta(`${rutaDeJuego("lol")}${window.location.search}`);
+        }
       } else {
         setAbiertos(new Set(abiertos).add(slug));
-        reemplazarHash(hashDeAmigo(slug));
+        reemplazarRuta(`${rutaDeAmigo(slug)}${window.location.search}`);
       }
     },
     [abiertos],
@@ -54,8 +65,8 @@ export function useAmigosAbiertos() {
 }
 
 /**
- * Igual que useAmigosAbiertos pero sin tocar el hash (lo usa la pestaña TFT,
- * cuya ruta es siempre "#/tft"). Misma forma: { abiertos, alternar, abrir, enfocar }.
+ * Igual que useAmigosAbiertos pero sin tocar la URL (lo usa la pestaña TFT,
+ * cuya ruta es siempre "/tft"). Misma forma: { abiertos, alternar, abrir, enfocar }.
  */
 export function useAmigosAbiertosLocal() {
   const [abiertos, setAbiertos] = useState(() => new Set());

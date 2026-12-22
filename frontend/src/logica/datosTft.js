@@ -1,8 +1,8 @@
 // Lectura y validación básica de tft.json.
-import { cargarJson, ErrorDatos } from "./datos.js";
+import { cargarJson, ErrorDatos, rutaPublica } from "./datos.js";
 
-/** Ruta relativa, igual que lol.json (funciona en localhost y en GitHub Pages). */
-export const RUTA_DATOS_TFT = "./datos/tft.json";
+/** Ruta relativa a la raíz de la app (funciona en localhost y en GitHub Pages). */
+export const RUTA_DATOS_TFT = rutaPublica("datos/tft.json");
 
 const lista = (valor) => (Array.isArray(valor) ? valor.filter((x) => x && typeof x === "object") : []);
 

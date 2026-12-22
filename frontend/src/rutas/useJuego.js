@@ -1,15 +1,22 @@
 import { useCallback, useEffect, useState } from "react";
-import { HASH_INICIO, HASH_TFT, juegoDesdeHash } from "./hash.js";
+import { esRutaValida, juegoDesdeUbicacion, rutaDeJuego } from "./hash.js";
 
 /**
- * Juego elegido ("lol" o "tft"), sincronizado con el hash.
- * Cambiar de pestaña agrega una entrada al historial, así "atrás" vuelve a la anterior.
+ * Juego elegido ("lol" o "tft") y validez de la ruta actual, sincronizados con History API.
+ * Soporta además enlaces antiguos con "#/tft" y "#/amigo/<slug>".
  */
 export function useJuego() {
-  const [juego, setJuego] = useState(() => juegoDesdeHash(window.location.hash));
+  const [estado, setEstado] = useState(() => ({
+    juego: juegoDesdeUbicacion(),
+    rutaValida: esRutaValida(),
+  }));
 
   useEffect(() => {
-    const alCambiar = () => setJuego(juegoDesdeHash(window.location.hash));
+    const alCambiar = () =>
+      setEstado({
+        juego: juegoDesdeUbicacion(),
+        rutaValida: esRutaValida(),
+      });
     window.addEventListener("hashchange", alCambiar);
     window.addEventListener("popstate", alCambiar);
     return () => {
@@ -20,17 +27,13 @@ export function useJuego() {
 
   const cambiar = useCallback((nuevo) => {
     if (nuevo !== "lol" && nuevo !== "tft") return;
-    setJuego(nuevo);
-    if (juegoDesdeHash(window.location.hash) !== nuevo) {
-      if (nuevo === "tft") {
-        window.location.hash = HASH_TFT;
-      } else {
-        const url = `${window.location.pathname}${window.location.search}${HASH_INICIO}`;
-        window.history.pushState(null, "", url);
-      }
+    setEstado({ juego: nuevo, rutaValida: true });
+    const destino = rutaDeJuego(nuevo);
+    if (window.location.pathname !== destino || window.location.hash) {
+      window.history.pushState(null, "", `${destino}${window.location.search}`);
     }
     window.scrollTo?.({ top: 0, behavior: "auto" });
   }, []);
 
-  return { juego, cambiar };
+  return { juego: estado.juego, rutaValida: estado.rutaValida, cambiar };
 }

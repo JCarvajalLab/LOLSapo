@@ -1,3 +1,5 @@
+import { rutaPublica } from "./datos.js";
+
 // Funciones puras de formato. No dependen de React.
 
 const TIERS = {
@@ -47,7 +49,7 @@ export function urlEmblemaRango(tier) {
     "grandmaster",
     "challenger",
   ];
-  return validos.includes(limpio) ? `./emblemas/emblem-${limpio}.png` : null;
+  return validos.includes(limpio) ? rutaPublica(`emblemas/emblem-${limpio}.png`) : null;
 }
 
 /** Umbrales de color del winrate: verde desde 55%, rojo bajo 45%, neutro entre medio. */
