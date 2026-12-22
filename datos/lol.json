@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-22T00:41:10Z",
+  "actualizado": "2026-12-22T00:42:23Z",
   "amigos": [
     {
       "actividad": {
@@ -7599,7 +7599,15 @@
         }
       },
       "estado": "ok",
-      "jugando": null,
+      "jugando": {
+        "campeon_id": 805,
+        "categoria": "aram",
+        "duracion": 0,
+        "inicio": 1797900115985,
+        "modo": "ARAM Caos",
+        "partida_id": 1646146242,
+        "queue_id": 2400
+      },
       "nombre": "ISkrat",
       "partidas": [
         {
@@ -14414,7 +14422,7 @@
       "seguimiento_desde": 1790972179529,
       "slug": "iskrat-las",
       "tag": "LAS",
-      "ultima_conexion": 1797898884465
+      "ultima_conexion": 1797900143986
     },
     {
       "actividad": {
@@ -111285,6 +111293,10 @@
         "id": "SummonerExhaust",
         "nombre": "Extenuación"
       },
+      "32": {
+        "id": "SummonerSnowball",
+        "nombre": "Marca"
+      },
       "4": {
         "id": "SummonerFlash",
         "nombre": "Destello"
@@ -117436,7 +117448,307 @@
       "peor_jugador_semana": []
     }
   },
-  "en_vivo": [],
+  "en_vivo": [
+    {
+      "amigos": [
+        "iskrat-las"
+      ],
+      "categoria": "aram",
+      "duracion": 0,
+      "equipos": [
+        {
+          "bloqueos": [],
+          "equipo": 100,
+          "jugadores": [
+            {
+              "amigo": null,
+              "campeon_id": 31,
+              "equipo": 100,
+              "hechizos": [
+                32,
+                4
+              ],
+              "maestria": {
+                "nivel": 5,
+                "puntos": 24601
+              },
+              "nombre": "janitos#LAS",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 78,
+                "division": "IV",
+                "lp": 17,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 74,
+                "winrate": 48.7
+              },
+              "runas": {
+                "principal": 8010,
+                "secundaria": 8400
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 166,
+              "equipo": 100,
+              "hechizos": [
+                6,
+                4
+              ],
+              "maestria": {
+                "nivel": 10,
+                "puntos": 83796
+              },
+              "nombre": "kellyndropo#LAS",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 38,
+                "division": "III",
+                "lp": 60,
+                "racha": true,
+                "tier": "GOLD",
+                "victorias": 45,
+                "winrate": 54.2
+              },
+              "runas": {
+                "principal": 8005,
+                "secundaria": 8100
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 202,
+              "equipo": 100,
+              "hechizos": [
+                6,
+                4
+              ],
+              "maestria": {
+                "nivel": 9,
+                "puntos": 65116
+              },
+              "nombre": "enchiladas 221#LAS",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 14,
+                "division": "III",
+                "lp": 21,
+                "racha": false,
+                "tier": "SILVER",
+                "victorias": 16,
+                "winrate": 53.3
+              },
+              "runas": {
+                "principal": 8437,
+                "secundaria": 8000
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 161,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                32
+              ],
+              "maestria": {
+                "nivel": 4,
+                "puntos": 15124
+              },
+              "nombre": "Ratzu#LAS",
+              "premade": 1,
+              "premade_partidas": 1,
+              "rango": {
+                "derrotas": 12,
+                "division": "III",
+                "lp": 31,
+                "racha": false,
+                "tier": "SILVER",
+                "victorias": 9,
+                "winrate": 42.9
+              },
+              "runas": {
+                "principal": 8128,
+                "secundaria": 8000
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 18,
+              "equipo": 100,
+              "hechizos": [
+                32,
+                4
+              ],
+              "maestria": {
+                "nivel": 8,
+                "puntos": 62438
+              },
+              "nombre": "Dimmuok#LAS",
+              "premade": 1,
+              "premade_partidas": 1,
+              "rango": {
+                "derrotas": 27,
+                "division": "III",
+                "lp": 39,
+                "racha": false,
+                "tier": "GOLD",
+                "victorias": 23,
+                "winrate": 46.0
+              },
+              "runas": {
+                "principal": 8229,
+                "secundaria": 8000
+              }
+            }
+          ]
+        },
+        {
+          "bloqueos": [],
+          "equipo": 200,
+          "jugadores": [
+            {
+              "amigo": null,
+              "campeon_id": 51,
+              "equipo": 200,
+              "hechizos": [
+                6,
+                4
+              ],
+              "maestria": {
+                "nivel": 9,
+                "puntos": 67609
+              },
+              "nombre": "S3X0ADICKT0666#xdxd",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 181,
+                "division": "IV",
+                "lp": 63,
+                "racha": false,
+                "tier": "EMERALD",
+                "victorias": 174,
+                "winrate": 49.0
+              },
+              "runas": {
+                "principal": 8369,
+                "secundaria": 8000
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 96,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                32
+              ],
+              "maestria": {
+                "nivel": 0,
+                "puntos": 0
+              },
+              "nombre": "PADALUSTRO#67676",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 29,
+                "division": "IV",
+                "lp": 60,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 39,
+                "winrate": 57.4
+              },
+              "runas": {
+                "principal": 8128,
+                "secundaria": 8000
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 23,
+              "equipo": 200,
+              "hechizos": [
+                32,
+                6
+              ],
+              "maestria": {
+                "nivel": 19,
+                "puntos": 177691
+              },
+              "nombre": "Volcan Volcano#1314",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": null,
+              "runas": {
+                "principal": 8008,
+                "secundaria": 8200
+              }
+            },
+            {
+              "amigo": "iskrat-las",
+              "campeon_id": 805,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                32
+              ],
+              "maestria": {
+                "nivel": 1,
+                "puntos": 1582
+              },
+              "nombre": "ISkrat#LAS",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 25,
+                "division": "II",
+                "lp": 43,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 22,
+                "winrate": 46.8
+              },
+              "runas": {
+                "principal": 8112,
+                "secundaria": 8000
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 37,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                32
+              ],
+              "maestria": {
+                "nivel": 3,
+                "puntos": 11794
+              },
+              "nombre": "Pitangus#LAS",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": null,
+              "runas": {
+                "principal": 8214,
+                "secundaria": 8000
+              }
+            }
+          ]
+        }
+      ],
+      "id": 1646146242,
+      "inicio": 1797900115985,
+      "modo": "ARAM Caos",
+      "queue_id": 2400
+    }
+  ],
   "ranking": [
     {
       "criterio": "rango",
