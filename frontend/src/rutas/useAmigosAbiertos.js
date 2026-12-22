@@ -39,7 +39,7 @@ export function useAmigosAbiertos() {
         const siguiente = new Set(abiertos);
         siguiente.delete(slug);
         setAbiertos(siguiente);
-        if (slugDesdeHash(window.location.hash) === slug) reemplazarHash("#/");
+        if (slugDesdeHash(window.location.hash) === slug) reemplazarHash("");
       } else {
         setAbiertos(new Set(abiertos).add(slug));
         reemplazarHash(hashDeAmigo(slug));
@@ -48,7 +48,9 @@ export function useAmigosAbiertos() {
     [abiertos],
   );
 
-  return { abiertos, alternar, abrir, enfocar };
+  const limpiarEnfocar = useCallback(() => setEnfocar(null), []);
+
+  return { abiertos, alternar, abrir, enfocar, limpiarEnfocar };
 }
 
 /**
@@ -73,5 +75,7 @@ export function useAmigosAbiertosLocal() {
     });
   }, []);
 
-  return { abiertos, alternar, abrir, enfocar };
+  const limpiarEnfocar = useCallback(() => setEnfocar(null), []);
+
+  return { abiertos, alternar, abrir, enfocar, limpiarEnfocar };
 }

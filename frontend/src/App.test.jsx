@@ -67,7 +67,7 @@ describe("App", () => {
 
     await userEvent.click(boton);
     expect(boton).toHaveAttribute("aria-expanded", "false");
-    expect(window.location.hash).toBe("#/");
+    expect(window.location.hash).toBe("");
 
     await userEvent.click(screen.getByRole("button", { name: /Rana Azul#LAS/ }));
     expect(window.location.hash).toBe("#/amigo/rana-azul-las");

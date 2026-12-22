@@ -31,9 +31,16 @@ export default function App({ fetchFn }) {
   const ahora = useAhora();
   const amigosAbiertos = useAmigosAbiertos();
   const { juego, cambiar } = useJuego();
-  // tft.json solo se pide mientras se mira la pestaña TFT; lo cargado se conserva al volver.
-  const tft = useDatosTft(fetchFn, juego === "tft");
+  // tft.json se carga siempre para unificar presencia en vivo y última actividad LoL+TFT.
+  const tft = useDatosTft(fetchFn, true);
   const amigosAbiertosTft = useAmigosAbiertosLocal();
+  const { limpiarEnfocar: limpiarEnfocarLol } = amigosAbiertos;
+  const { limpiarEnfocar: limpiarEnfocarTft } = amigosAbiertosTft;
+  const cambiarJuego = (nuevo) => {
+    limpiarEnfocarLol();
+    limpiarEnfocarTft();
+    cambiar(nuevo);
+  };
   // El encabezado muestra la antigüedad de los datos del juego que se mira.
   const actual = juego === "tft" ? tft : { datos, cargando, error };
 
@@ -54,15 +61,27 @@ export default function App({ fetchFn }) {
         ahora={ahora}
         falloActualizar={Boolean(actual.error && actual.datos)}
         juego={juego}
-        onCambiarJuego={cambiar}
+        onCambiarJuego={cambiarJuego}
       />
 
       <main id="contenido" tabIndex={-1} aria-busy={actual.cargando} className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-12 focus:outline-none sm:pt-8">
         <PanelJuego clave="lol" activo={juego === "lol"}>
-          <VistaLol datos={datos} error={error} ahora={ahora} {...amigosAbiertos} />
+          <VistaLol
+            datos={datos}
+            error={error}
+            datosTft={tft.datos}
+            ahora={ahora}
+            {...amigosAbiertos}
+          />
         </PanelJuego>
         <PanelJuego clave="tft" activo={juego === "tft"}>
-          <VistaTft datos={tft.datos} error={tft.error} ahora={ahora} {...amigosAbiertosTft} />
+          <VistaTft
+            datos={tft.datos}
+            datosLol={datos}
+            error={tft.error}
+            ahora={ahora}
+            {...amigosAbiertosTft}
+          />
         </PanelJuego>
       </main>
 
@@ -92,7 +111,7 @@ function PanelJuego({ clave, activo, children }) {
 }
 
 /** Vista de League of Legends: la página principal. */
-function VistaLol({ datos, error, ahora, abiertos, alternar, abrir, enfocar }) {
+function VistaLol({ datos, error, datosTft, ahora, abiertos, alternar, abrir, enfocar }) {
   // Sinergia abierta: { slug, origen } (origen = enlace del ranking que recibe el foco al cerrar).
   const [sinergiaDe, setSinergiaDe] = useState(null);
   const [configModalCampeones, setConfigModalCampeones] = useState(null);
@@ -144,6 +163,11 @@ function VistaLol({ datos, error, ahora, abiertos, alternar, abrir, enfocar }) {
     <div className="space-y-8 sm:space-y-10">
       <SeccionConexion
         amigos={datos.amigos}
+        amigosTft={datosTft?.amigos}
+        enVivo={datos.en_vivo}
+        enVivoTft={datosTft?.en_vivo}
+        actualizadoLolMs={actualizadoMs}
+        actualizadoTftMs={isoAMs(datosTft?.actualizado)}
         ddragon={datos.ddragon}
         ahora={ahora}
         onElegirAmigo={irAAmigo}

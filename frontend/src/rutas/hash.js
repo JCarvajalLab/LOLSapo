@@ -25,7 +25,7 @@ export function reemplazarHash(hash) {
 }
 
 export const HASH_TFT = "#/tft";
-export const HASH_INICIO = "#/";
+export const HASH_INICIO = "";
 
 /** Juego de la vista: "#/tft" es TFT; "#/", "#/amigo/<slug>" o cualquier otro, League. */
 export function juegoDesdeHash(hash) {
