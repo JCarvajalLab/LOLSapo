@@ -32,7 +32,7 @@ describe("SeccionConexion", () => {
           nombre: "Sapito",
           jugando: null,
           ultima_conexion: AHORA - 2 * 3600 * 1000,
-          partidas: [{ id: "LA2_1", victoria: true, modo: "ARAM", campeon_id: 32 }],
+          partidas: [{ id: "LA2_1", resultado: "victoria", modo: "ARAM", campeon_id: 32 }],
         }),
         crearAmigo({
           slug: "rana-las",
@@ -52,7 +52,7 @@ describe("SeccionConexion", () => {
           nombre: "Renacuajo",
           jugando: null,
           ultima_conexion: AHORA - 3 * 24 * 3600 * 1000,
-          partidas: [{ id: "LA2_2", victoria: false, modo: "Ranked", campeon_id: 32 }],
+          partidas: [{ id: "LA2_2", resultado: "derrota", modo: "Ranked", campeon_id: 32 }],
         }),
         crearAmigo({
           slug: "toad-las",
@@ -67,6 +67,8 @@ describe("SeccionConexion", () => {
           nombre: "Dino",
           jugando: null,
           ultima_conexion: AHORA - 35 * 24 * 3600 * 1000,
+          ultima_en_vivo: { modo: "ARAM Caos", campeon_id: 103, fecha: AHORA - 35 * 24 * 3600 * 1000 },
+          partidas: [{ id: "LA2_0", fecha: AHORA - 40 * 24 * 3600 * 1000, resultado: "victoria", modo: "Normal" }],
         }),
       ];
 
@@ -112,6 +114,8 @@ describe("SeccionConexion", () => {
         "data-estado-conexion",
         "muerto",
       );
+      expect(screen.getByText("Ahri")).toBeInTheDocument();
+      expect(screen.getAllByText(/· ARAM Caos/)).toHaveLength(2);
     } finally {
       vi.useRealTimers();
     }
