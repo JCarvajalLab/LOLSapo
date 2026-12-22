@@ -39,6 +39,7 @@
 - **En `develop` (listo para PR a `main`):**
   - **Rutas limpias sin `#` (`History API`):** `/LOLSapo/`, `/LOLSapo/tft` y `/LOLSapo/amigo/<slug>` (en local `/`, `/tft`, `/amigo/<slug>`), con `BASE_URL` en assets/JSONs, generación automática de `dist/tft/index.html` y `dist/404.html` en `vite.config.js` y compatibilidad con enlaces `#/` previos.
   - **Página 404 animada (`PaginaNoEncontrada.jsx`):** diseño de fantasmas animados adaptado a la paleta oscura de LOLSapo (`sapo` `#f5b83d` + `ranked` `#5ab4e6`), sin estilos inline por CSP.
+  - **Estado de conexión (`recolector.py` + `SeccionConexion.jsx`):** lectura correcta de `resultado` (`victoria`/`derrota`/`remake`) y persistencia de `ultima_en_vivo` para mostrar el último modo/campeón visto en vivo (como ARAM Caos, no indexado por Riot en `match-v5`).
 - **Siguiente:** Definir e implementar la fase de mejoras de **TFT** aprovechando `RIOT_API_KEY_TFT` (detalle de partida de 8 jugadores, estadísticas de unidades/rasgos, métricas anuales), prototipando primero en `localhost`.
 
 ---
