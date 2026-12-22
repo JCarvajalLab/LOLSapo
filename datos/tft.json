@@ -1,8 +1,8 @@
 {
-  "actualizado": "2026-12-22T17:51:20Z",
+  "actualizado": "2026-12-22T17:56:41Z",
   "amigos": [
     {
-      "error": "No se pudieron actualizar los datos de este jugador.",
+      "error": null,
       "estadisticas": {
         "por_modo": [],
         "total": {
@@ -23,14 +23,14 @@
           "top4_pct": null
         }
       },
-      "estado": "error",
+      "estado": "ok",
       "historial": [],
       "jugando": null,
       "nombre": "Johnadis",
       "partidas": [],
       "perfil": {
         "icono": 7198,
-        "nivel": 1081
+        "nivel": 1084
       },
       "rangos": {
         "doble": null,
@@ -43,28 +43,28 @@
       "tag": "LAS"
     },
     {
-      "error": "No se pudieron actualizar los datos de este jugador.",
+      "error": null,
       "estadisticas": {
         "por_modo": [
           {
             "categoria": "ranked",
             "nombre": "Clasificatoria",
-            "partidas": 451,
+            "partidas": 453,
             "primeros": 38,
-            "promedio": 4.45,
+            "promedio": 4.46,
             "puestos": {
               "1": 38,
               "2": 59,
               "3": 64,
               "4": 72,
               "5": 61,
-              "6": 69,
+              "6": 71,
               "7": 50,
               "8": 38
             },
             "queue_id": 1100,
             "top4": 233,
-            "top4_pct": 51.7
+            "top4_pct": 51.4
           },
           {
             "categoria": "otros",
@@ -108,7 +108,7 @@
           }
         ],
         "total": {
-          "partidas": 464,
+          "partidas": 466,
           "primeros": 39,
           "promedio": 4.47,
           "puestos": {
@@ -117,15 +117,15 @@
             "3": 64,
             "4": 74,
             "5": 63,
-            "6": 72,
+            "6": 74,
             "7": 51,
             "8": 40
           },
           "top4": 238,
-          "top4_pct": 51.3
+          "top4_pct": 51.1
         }
       },
-      "estado": "error",
+      "estado": "ok",
       "historial": [
         {
           "categoria": "ranked",
@@ -135,6 +135,16 @@
         {
           "categoria": "ranked",
           "modo": "Clasificatoria",
+          "puesto": 6
+        },
+        {
+          "categoria": "ranked",
+          "modo": "Clasificatoria",
+          "puesto": 6
+        },
+        {
+          "categoria": "ranked",
+          "modo": "Clasificatoria",
           "puesto": 5
         },
         {
@@ -266,21 +276,304 @@
           "categoria": "ranked",
           "modo": "Clasificatoria",
           "puesto": 3
-        },
-        {
-          "categoria": "ranked",
-          "modo": "Clasificatoria",
-          "puesto": 5
-        },
-        {
-          "categoria": "ranked",
-          "modo": "Clasificatoria",
-          "puesto": 4
         }
       ],
       "jugando": null,
       "nombre": "ISkrat",
       "partidas": [
+        {
+          "categoria": "ranked",
+          "danio": 0,
+          "duracion": 2189,
+          "eliminados": 0,
+          "fecha": 1797737317695,
+          "id": "LA2_1645713534",
+          "modo": "Clasificatoria",
+          "nivel": 7,
+          "participantes": [
+            {
+              "amigo": null,
+              "nombre": "Autofill#URU",
+              "puesto": 1
+            },
+            {
+              "amigo": null,
+              "nombre": "refghef#LAS",
+              "puesto": 2
+            },
+            {
+              "amigo": null,
+              "nombre": "GordoTetonYVirgo#LAS",
+              "puesto": 3
+            },
+            {
+              "amigo": null,
+              "nombre": "My Angel Caro#love",
+              "puesto": 4
+            },
+            {
+              "amigo": null,
+              "nombre": "SebaMdfk#Grz",
+              "puesto": 5
+            },
+            {
+              "amigo": "iskrat-las",
+              "nombre": "ISkrat#LAS",
+              "puesto": 6
+            },
+            {
+              "amigo": null,
+              "nombre": "anaisconstanza#9619",
+              "puesto": 7
+            },
+            {
+              "amigo": null,
+              "nombre": "Mirko#mrk",
+              "puesto": 8
+            }
+          ],
+          "puesto": 6,
+          "queue_id": 1100,
+          "rasgos": [
+            {
+              "estilo": 2,
+              "id": "DA_OceanSong19",
+              "nivel": 2,
+              "unico": false,
+              "unidades": 6
+            },
+            {
+              "estilo": 3,
+              "id": "DA_Alistar19_UniqueTrait",
+              "nivel": 1,
+              "unico": true,
+              "unidades": 1
+            }
+          ],
+          "ronda": 28,
+          "set": 19,
+          "unidades": [
+            {
+              "estrellas": 3,
+              "id": "DA_Renekton19",
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_ProtectorsVow",
+                "DA_StrikersFlail"
+              ],
+              "rareza": 1
+            },
+            {
+              "estrellas": 3,
+              "id": "DA_Zoe19",
+              "items": [
+                "DA_BlueBuff",
+                "DA_NashorsTooth",
+                "DA_HextechGunblade"
+              ],
+              "rareza": 0
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Syndra19",
+              "items": [
+                "DA_BlueBuff",
+                "DA_ArchangelsStaff",
+                "DA_AdaptiveHelm"
+              ],
+              "rareza": 2
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Ashe19",
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_IonicSpark",
+                "DA_Morellonomicon"
+              ],
+              "rareza": 1
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Taric19",
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_InfinityEdge",
+                "DA_RedBuff"
+              ],
+              "rareza": 0
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_Alistar19",
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_WarmogsArmor",
+                "DA_GargoyleStoneplate"
+              ],
+              "rareza": 3
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_Graves19",
+              "items": [
+                "DA_KrakensFury"
+              ],
+              "rareza": 3
+            }
+          ]
+        },
+        {
+          "categoria": "ranked",
+          "danio": 0,
+          "duracion": 2486,
+          "eliminados": 0,
+          "fecha": 1797735417298,
+          "id": "LA2_1645702235",
+          "modo": "Clasificatoria",
+          "nivel": 8,
+          "participantes": [
+            {
+              "amigo": null,
+              "nombre": "Furrima#LAS",
+              "puesto": 1
+            },
+            {
+              "amigo": null,
+              "nombre": "JugramHaschwalth#GOAT1",
+              "puesto": 2
+            },
+            {
+              "amigo": null,
+              "nombre": "Leinad#YTW",
+              "puesto": 3
+            },
+            {
+              "amigo": null,
+              "nombre": "Kharraskous#LAS",
+              "puesto": 4
+            },
+            {
+              "amigo": null,
+              "nombre": "ELNATO#ELN",
+              "puesto": 5
+            },
+            {
+              "amigo": "iskrat-las",
+              "nombre": "ISkrat#LAS",
+              "puesto": 6
+            },
+            {
+              "amigo": null,
+              "nombre": "LucaswQw#9427",
+              "puesto": 7
+            },
+            {
+              "amigo": null,
+              "nombre": "NonaelDmencia#LAS",
+              "puesto": 8
+            }
+          ],
+          "puesto": 6,
+          "queue_id": 1100,
+          "rasgos": [
+            {
+              "estilo": 2,
+              "id": "DA_GlitterBomb19",
+              "nivel": 3,
+              "unico": false,
+              "unidades": 4
+            },
+            {
+              "estilo": 1,
+              "id": "DA_Frontman19",
+              "nivel": 1,
+              "unico": false,
+              "unidades": 3
+            },
+            {
+              "estilo": 1,
+              "id": "DA_Hitmaker19",
+              "nivel": 1,
+              "unico": false,
+              "unidades": 2
+            },
+            {
+              "estilo": 3,
+              "id": "DA_MissFortune19_UniqueTrait",
+              "nivel": 1,
+              "unico": true,
+              "unidades": 1
+            }
+          ],
+          "ronda": 27,
+          "set": 19,
+          "unidades": [
+            {
+              "estrellas": 3,
+              "id": "DA_Tristana19",
+              "items": [],
+              "rareza": 1
+            },
+            {
+              "estrellas": 3,
+              "id": "DA_Ziggs19",
+              "items": [
+                "DA_GuinsoosRageblade",
+                "DA_Component_RecurveBow",
+                "DA_Quicksilver"
+              ],
+              "rareza": 0
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Lulu19",
+              "items": [],
+              "rareza": 1
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Renekton19",
+              "items": [],
+              "rareza": 1
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Kobuko19",
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage"
+              ],
+              "rareza": 0
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_MissFortune19",
+              "items": [
+                "DA_InfinityEdge",
+                "DA_SpearOfShojin",
+                "DA_StrikersFlail"
+              ],
+              "rareza": 4
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_Shyvana19",
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_Bloodthirster",
+                "DA_HandOfJustice"
+              ],
+              "rareza": 3
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_Shyvana19",
+              "items": [],
+              "rareza": 3
+            }
+          ]
+        },
         {
           "categoria": "ranked",
           "danio": 0,
@@ -1558,335 +1851,15 @@
               "rareza": 3
             }
           ]
-        },
-        {
-          "categoria": "ranked",
-          "danio": 0,
-          "duracion": 2361,
-          "eliminados": 0,
-          "fecha": 1793148746688,
-          "id": "LA2_1633612349",
-          "modo": "Clasificatoria",
-          "nivel": 8,
-          "participantes": [
-            {
-              "amigo": null,
-              "nombre": "Paladin33#LAS",
-              "puesto": 1
-            },
-            {
-              "amigo": null,
-              "nombre": "LuquiLovee#LAS",
-              "puesto": 2
-            },
-            {
-              "amigo": "iskrat-las",
-              "nombre": "ISkrat#LAS",
-              "puesto": 3
-            },
-            {
-              "amigo": null,
-              "nombre": "Bittersweet#1114",
-              "puesto": 4
-            },
-            {
-              "amigo": null,
-              "nombre": "DrPapona#LAS",
-              "puesto": 5
-            },
-            {
-              "amigo": null,
-              "nombre": "Mblave#LAS",
-              "puesto": 6
-            },
-            {
-              "amigo": null,
-              "nombre": "1312 Panchoso#1312",
-              "puesto": 7
-            },
-            {
-              "amigo": null,
-              "nombre": "1empty#Apito",
-              "puesto": 8
-            }
-          ],
-          "puesto": 3,
-          "queue_id": 1100,
-          "rasgos": [
-            {
-              "estilo": 2,
-              "id": "DA_18_Blossom",
-              "nivel": 2,
-              "unico": false,
-              "unidades": 5
-            },
-            {
-              "estilo": 1,
-              "id": "DA_18_Executioner",
-              "nivel": 1,
-              "unico": false,
-              "unidades": 2
-            },
-            {
-              "estilo": 1,
-              "id": "DA_18_Invoker",
-              "nivel": 1,
-              "unico": false,
-              "unidades": 2
-            },
-            {
-              "estilo": 1,
-              "id": "DA_18_Spellweaver",
-              "nivel": 1,
-              "unico": false,
-              "unidades": 2
-            },
-            {
-              "estilo": 1,
-              "id": "DA_Juggernaut18",
-              "nivel": 1,
-              "unico": false,
-              "unidades": 2
-            },
-            {
-              "estilo": 3,
-              "id": "DA_18_Caustic",
-              "nivel": 1,
-              "unico": true,
-              "unidades": 1
-            }
-          ],
-          "ronda": 33,
-          "set": 18,
-          "unidades": [
-            {
-              "estrellas": 3,
-              "id": "DA_18_Yunara",
-              "items": [
-                "DA_SpearOfShojin",
-                "DA_InfinityEdge",
-                "DA_GuinsoosRageblade"
-              ],
-              "rareza": 1
-            },
-            {
-              "estrellas": 3,
-              "id": "DA_Scuttlecrab18",
-              "items": [
-                "DA_Crownguard",
-                "DA_SunfireCape",
-                "DA_DragonsClaw"
-              ],
-              "rareza": 1
-            },
-            {
-              "estrellas": 2,
-              "id": "DA_18_Yorick",
-              "items": [
-                "DA_ProtectorsVow"
-              ],
-              "rareza": 0
-            },
-            {
-              "estrellas": 2,
-              "id": "DA_Karma18",
-              "items": [],
-              "rareza": 0
-            },
-            {
-              "estrellas": 1,
-              "id": "DA_18_Ahri",
-              "items": [
-                "DA_18_EmblemInvoker",
-                "DA_ArchangelsStaff",
-                "DA_HextechGunblade"
-              ],
-              "rareza": 3
-            },
-            {
-              "estrellas": 1,
-              "id": "DA_18_Ezreal",
-              "items": [],
-              "rareza": 3
-            },
-            {
-              "estrellas": 1,
-              "id": "DA_18_Sett",
-              "items": [
-                "DA_SpiritVisage",
-                "DA_Artifact_AegisOfDusk",
-                "DA_GargoyleStoneplate"
-              ],
-              "rareza": 3
-            },
-            {
-              "estrellas": 1,
-              "id": "DA_KogMaw18_AD",
-              "items": [],
-              "rareza": 2
-            }
-          ]
-        },
-        {
-          "categoria": "ranked",
-          "danio": 0,
-          "duracion": 2482,
-          "eliminados": 0,
-          "fecha": 1793140430803,
-          "id": "LA2_1633573410",
-          "modo": "Clasificatoria",
-          "nivel": 6,
-          "participantes": [
-            {
-              "amigo": null,
-              "nombre": "Angielove1990#LAS",
-              "puesto": 1
-            },
-            {
-              "amigo": null,
-              "nombre": "EWQRE#7567",
-              "puesto": 2
-            },
-            {
-              "amigo": null,
-              "nombre": "V e n t r e m#VnTn",
-              "puesto": 3
-            },
-            {
-              "amigo": null,
-              "nombre": "EVIL#KLO",
-              "puesto": 4
-            },
-            {
-              "amigo": null,
-              "nombre": "NomizArc#1992",
-              "puesto": 5
-            },
-            {
-              "amigo": null,
-              "nombre": "LaSalta#LAS",
-              "puesto": 6
-            },
-            {
-              "amigo": "iskrat-las",
-              "nombre": "ISkrat#LAS",
-              "puesto": 7
-            },
-            {
-              "amigo": null,
-              "nombre": "Danny Proyectil#2014",
-              "puesto": 8
-            }
-          ],
-          "puesto": 7,
-          "queue_id": 1100,
-          "rasgos": [
-            {
-              "estilo": 4,
-              "id": "DA_18_Fae",
-              "nivel": 2,
-              "unico": false,
-              "unidades": 4
-            },
-            {
-              "estilo": 1,
-              "id": "DA_18_Defender",
-              "nivel": 1,
-              "unico": false,
-              "unidades": 2
-            },
-            {
-              "estilo": 1,
-              "id": "DA_18_Rapidfire",
-              "nivel": 1,
-              "unico": false,
-              "unidades": 2
-            },
-            {
-              "estilo": 1,
-              "id": "DA_Juggernaut18",
-              "nivel": 1,
-              "unico": false,
-              "unidades": 2
-            },
-            {
-              "estilo": 4,
-              "id": "DA_18_Solar",
-              "nivel": 1,
-              "unico": true,
-              "unidades": 3
-            }
-          ],
-          "ronda": 28,
-          "set": 18,
-          "unidades": [
-            {
-              "estrellas": 3,
-              "id": "DA_18_Kayle",
-              "items": [
-                "DA_GuinsoosRageblade",
-                "DA_18_EmblemFae",
-                "DA_ArchangelsStaff"
-              ],
-              "rareza": 1
-            },
-            {
-              "estrellas": 3,
-              "id": "DA_18_Leona",
-              "items": [
-                "DA_GargoyleStoneplate",
-                "DA_GargoyleStoneplate",
-                "DA_GargoyleStoneplate"
-              ],
-              "rareza": 0
-            },
-            {
-              "estrellas": 3,
-              "id": "DA_18_Rakan",
-              "items": [
-                "DA_GargoyleStoneplate"
-              ],
-              "rareza": 0
-            },
-            {
-              "estrellas": 3,
-              "id": "DA_18_Xayah",
-              "items": [
-                "DA_GuinsoosRageblade",
-                "DA_KrakensFury",
-                "DA_Deathblade"
-              ],
-              "rareza": 0
-            },
-            {
-              "estrellas": 2,
-              "id": "DA_18_Sejuani",
-              "items": [],
-              "rareza": 1
-            },
-            {
-              "estrellas": 1,
-              "id": "DA_18_Lillia",
-              "items": [],
-              "rareza": 3
-            }
-          ]
         }
       ],
       "perfil": {
         "icono": 7337,
-        "nivel": 851
+        "nivel": 853
       },
       "rangos": {
         "doble": null,
-        "ranked": {
-          "division": "III",
-          "lp": 51,
-          "partidas": 154,
-          "racha": false,
-          "tier": "PLATINUM",
-          "top4": 84
-        },
+        "ranked": null,
         "turbo": null
       },
       "riot_id": "ISkrat#LAS",
@@ -1895,7 +1868,7 @@
       "tag": "LAS"
     },
     {
-      "error": "No se pudieron actualizar los datos de este jugador.",
+      "error": null,
       "estadisticas": {
         "por_modo": [
           {
@@ -1977,7 +1950,7 @@
           "top4_pct": 50.0
         }
       },
-      "estado": "error",
+      "estado": "ok",
       "historial": [
         {
           "categoria": "ranked",
@@ -3728,18 +3701,11 @@
       ],
       "perfil": {
         "icono": 7131,
-        "nivel": 714
+        "nivel": 715
       },
       "rangos": {
         "doble": null,
-        "ranked": {
-          "division": "III",
-          "lp": 5,
-          "partidas": 89,
-          "racha": false,
-          "tier": "GOLD",
-          "top4": 43
-        },
+        "ranked": null,
         "turbo": null
       },
       "riot_id": "Nicø#LAS",
@@ -3748,7 +3714,7 @@
       "tag": "LAS"
     },
     {
-      "error": "No se pudieron actualizar los datos de este jugador.",
+      "error": null,
       "estadisticas": {
         "por_modo": [
           {
@@ -3810,7 +3776,7 @@
           "top4_pct": 66.7
         }
       },
-      "estado": "error",
+      "estado": "ok",
       "historial": [
         {
           "categoria": "ranked",
@@ -5643,7 +5609,7 @@
       ],
       "perfil": {
         "icono": 691,
-        "nivel": 669
+        "nivel": 671
       },
       "rangos": {
         "doble": null,
@@ -5656,7 +5622,7 @@
       "tag": "LAS"
     },
     {
-      "error": "No se pudieron actualizar los datos de este jugador.",
+      "error": null,
       "estadisticas": {
         "por_modo": [
           {
@@ -5718,7 +5684,7 @@
           "top4_pct": 71.7
         }
       },
-      "estado": "error",
+      "estado": "ok",
       "historial": [
         {
           "categoria": "ranked",
@@ -7659,14 +7625,7 @@
       },
       "rangos": {
         "doble": null,
-        "ranked": {
-          "division": "I",
-          "lp": 94,
-          "partidas": 22,
-          "racha": false,
-          "tier": "GOLD",
-          "top4": 15
-        },
+        "ranked": null,
         "turbo": null
       },
       "riot_id": "GralMogeko#LAS",
@@ -7676,7 +7635,73 @@
     }
   ],
   "ddragon": {
-    "campeones": {},
+    "campeones": {
+      "DA_Alistar19": {
+        "costo": 4,
+        "imagen": "DA_Alistar19_Splash.png",
+        "nombre": "Alistar"
+      },
+      "DA_Ashe19": {
+        "costo": 2,
+        "imagen": "DA_Ashe19_Splash.png",
+        "nombre": "Ashe"
+      },
+      "DA_Graves19": {
+        "costo": 4,
+        "imagen": "DA_Graves19_Splash.png",
+        "nombre": "Graves"
+      },
+      "DA_Kobuko19": {
+        "costo": 1,
+        "imagen": "DA_Kobuko19_Splash.png",
+        "nombre": "Kobuko"
+      },
+      "DA_Lulu19": {
+        "costo": 2,
+        "imagen": "DA_Lulu19_Splash.png",
+        "nombre": "Lulu"
+      },
+      "DA_MissFortune19": {
+        "costo": 5,
+        "imagen": "DA_MissFortune19_Splash.png",
+        "nombre": "Miss Fortune"
+      },
+      "DA_Renekton19": {
+        "costo": 2,
+        "imagen": "DA_Renekton19_Splash.png",
+        "nombre": "Renekton"
+      },
+      "DA_Shyvana19": {
+        "costo": 4,
+        "imagen": "DA_Shyvana19_Splash.png",
+        "nombre": "Shyvana"
+      },
+      "DA_Syndra19": {
+        "costo": 3,
+        "imagen": "DA_Syndra19_Splash.png",
+        "nombre": "Syndra"
+      },
+      "DA_Taric19": {
+        "costo": 1,
+        "imagen": "DA_Taric19_Splash.png",
+        "nombre": "Taric"
+      },
+      "DA_Tristana19": {
+        "costo": 2,
+        "imagen": "DA_Tristana19_Splash.png",
+        "nombre": "Tristana"
+      },
+      "DA_Ziggs19": {
+        "costo": 1,
+        "imagen": "DA_Ziggs19_Splash.png",
+        "nombre": "Ziggs"
+      },
+      "DA_Zoe19": {
+        "costo": 1,
+        "imagen": "DA_Zoe19_Splash.png",
+        "nombre": "Zoe"
+      }
+    },
     "items": {
       "DA_AdaptiveHelm": {
         "imagen": "DA_AdaptiveHelm.png",
@@ -7685,10 +7710,6 @@
       "DA_ArchangelsStaff": {
         "imagen": "DA_ArchangelsStaff.png",
         "nombre": "Báculo del Arcángel"
-      },
-      "DA_Artifact_AegisOfDusk": {
-        "imagen": "DA_Artifact_AegisOfDusk.png",
-        "nombre": "Égida del Ocaso"
       },
       "DA_Artifact_LichBane": {
         "imagen": "DA_Artifact_LichBane.png",
@@ -7875,15 +7896,165 @@
         "nombre": "Armadura de Warmog"
       }
     },
-    "rasgos": {},
+    "rasgos": {
+      "DA_Alistar19_UniqueTrait": {
+        "imagen": "DA_Alistar19_UniqueTrait.png",
+        "nombre": "Country"
+      },
+      "DA_Frontman19": {
+        "imagen": "DA_Frontman19.png",
+        "nombre": "Vocalista"
+      },
+      "DA_GlitterBomb19": {
+        "imagen": "DA_GlitterBomb19.png",
+        "nombre": "Hyperpop"
+      },
+      "DA_Hitmaker19": {
+        "imagen": "DA_Hitmaker19.png",
+        "nombre": "Hitazos"
+      },
+      "DA_MissFortune19_UniqueTrait": {
+        "imagen": "DA_MissFortune19_UniqueTrait.png",
+        "nombre": "8-bit"
+      },
+      "DA_OceanSong19": {
+        "imagen": "DA_OceanSong19.png",
+        "nombre": "Pop Playero"
+      }
+    },
     "version": "16.24.1"
   },
   "destacados": {
-    "balance_mes": null,
+    "balance_mes": {
+      "amigos": [
+        "iskrat-las"
+      ],
+      "jugadas": {
+        "iskrat-las": 2
+      },
+      "partidas": 2,
+      "primeros": 0,
+      "promedio": 6.0,
+      "top4": 0,
+      "top4_pct": 0.0
+    },
     "balance_semana": null,
-    "mas_partidas_mes": null,
+    "mas_partidas_mes": {
+      "amigos": [
+        "iskrat-las"
+      ],
+      "partidas": 2
+    },
     "mas_partidas_semana": null,
-    "mejor_jugador_mes": null,
+    "mejor_jugador_mes": {
+      "amigos": [
+        "iskrat-las"
+      ],
+      "danio": 0,
+      "duracion": 2486,
+      "eliminados": 0,
+      "fecha": 1797735417298,
+      "modo": "Clasificatoria",
+      "nivel": 8,
+      "partida_id": "LA2_1645702235",
+      "puesto": 6,
+      "rasgos": [
+        {
+          "estilo": 2,
+          "id": "DA_GlitterBomb19",
+          "nivel": 3,
+          "unico": false,
+          "unidades": 4
+        },
+        {
+          "estilo": 1,
+          "id": "DA_Frontman19",
+          "nivel": 1,
+          "unico": false,
+          "unidades": 3
+        },
+        {
+          "estilo": 1,
+          "id": "DA_Hitmaker19",
+          "nivel": 1,
+          "unico": false,
+          "unidades": 2
+        },
+        {
+          "estilo": 3,
+          "id": "DA_MissFortune19_UniqueTrait",
+          "nivel": 1,
+          "unico": true,
+          "unidades": 1
+        }
+      ],
+      "ronda": 27,
+      "unidades": [
+        {
+          "estrellas": 3,
+          "id": "DA_Tristana19",
+          "items": [],
+          "rareza": 1
+        },
+        {
+          "estrellas": 3,
+          "id": "DA_Ziggs19",
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_Component_RecurveBow",
+            "DA_Quicksilver"
+          ],
+          "rareza": 0
+        },
+        {
+          "estrellas": 2,
+          "id": "DA_Lulu19",
+          "items": [],
+          "rareza": 1
+        },
+        {
+          "estrellas": 2,
+          "id": "DA_Renekton19",
+          "items": [],
+          "rareza": 1
+        },
+        {
+          "estrellas": 2,
+          "id": "DA_Kobuko19",
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage"
+          ],
+          "rareza": 0
+        },
+        {
+          "estrellas": 1,
+          "id": "DA_MissFortune19",
+          "items": [
+            "DA_InfinityEdge",
+            "DA_SpearOfShojin",
+            "DA_StrikersFlail"
+          ],
+          "rareza": 4
+        },
+        {
+          "estrellas": 1,
+          "id": "DA_Shyvana19",
+          "items": [
+            "DA_ThiefsGloves",
+            "DA_Bloodthirster",
+            "DA_HandOfJustice"
+          ],
+          "rareza": 3
+        },
+        {
+          "estrellas": 1,
+          "id": "DA_Shyvana19",
+          "items": [],
+          "rareza": 3
+        }
+      ]
+    },
     "mejor_jugador_semana": null,
     "mejor_top4_mes": null,
     "mejor_top4_semana": null,
@@ -7895,55 +8066,825 @@
       "mes": 12,
       "nombre": "diciembre"
     },
-    "peor_jugador_mes": null,
+    "peor_jugador_mes": {
+      "amigos": [
+        "iskrat-las"
+      ],
+      "danio": 0,
+      "duracion": 2486,
+      "eliminados": 0,
+      "fecha": 1797735417298,
+      "modo": "Clasificatoria",
+      "nivel": 8,
+      "partida_id": "LA2_1645702235",
+      "puesto": 6,
+      "rasgos": [
+        {
+          "estilo": 2,
+          "id": "DA_GlitterBomb19",
+          "nivel": 3,
+          "unico": false,
+          "unidades": 4
+        },
+        {
+          "estilo": 1,
+          "id": "DA_Frontman19",
+          "nivel": 1,
+          "unico": false,
+          "unidades": 3
+        },
+        {
+          "estilo": 1,
+          "id": "DA_Hitmaker19",
+          "nivel": 1,
+          "unico": false,
+          "unidades": 2
+        },
+        {
+          "estilo": 3,
+          "id": "DA_MissFortune19_UniqueTrait",
+          "nivel": 1,
+          "unico": true,
+          "unidades": 1
+        }
+      ],
+      "ronda": 27,
+      "unidades": [
+        {
+          "estrellas": 3,
+          "id": "DA_Tristana19",
+          "items": [],
+          "rareza": 1
+        },
+        {
+          "estrellas": 3,
+          "id": "DA_Ziggs19",
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_Component_RecurveBow",
+            "DA_Quicksilver"
+          ],
+          "rareza": 0
+        },
+        {
+          "estrellas": 2,
+          "id": "DA_Lulu19",
+          "items": [],
+          "rareza": 1
+        },
+        {
+          "estrellas": 2,
+          "id": "DA_Renekton19",
+          "items": [],
+          "rareza": 1
+        },
+        {
+          "estrellas": 2,
+          "id": "DA_Kobuko19",
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage"
+          ],
+          "rareza": 0
+        },
+        {
+          "estrellas": 1,
+          "id": "DA_MissFortune19",
+          "items": [
+            "DA_InfinityEdge",
+            "DA_SpearOfShojin",
+            "DA_StrikersFlail"
+          ],
+          "rareza": 4
+        },
+        {
+          "estrellas": 1,
+          "id": "DA_Shyvana19",
+          "items": [
+            "DA_ThiefsGloves",
+            "DA_Bloodthirster",
+            "DA_HandOfJustice"
+          ],
+          "rareza": 3
+        },
+        {
+          "estrellas": 1,
+          "id": "DA_Shyvana19",
+          "items": [],
+          "rareza": 3
+        }
+      ]
+    },
     "peor_jugador_semana": null,
     "semana_desde": 1797825600000,
     "tops": {
-      "balance_mes": [],
+      "balance_mes": [
+        {
+          "amigos": [
+            "iskrat-las"
+          ],
+          "partidas": 2,
+          "primeros": 0,
+          "promedio": 6.0,
+          "top4": 0,
+          "top4_pct": 0.0
+        }
+      ],
       "balance_semana": [],
-      "mas_partidas_mes": [],
+      "mas_partidas_mes": [
+        {
+          "amigos": [
+            "iskrat-las"
+          ],
+          "partidas": 2,
+          "primeros": 0,
+          "promedio": 6.0,
+          "top4": 0,
+          "top4_pct": 0.0
+        }
+      ],
       "mas_partidas_semana": [],
-      "mejor_jugador_mes": [],
+      "mejor_jugador_mes": [
+        {
+          "amigos": [
+            "iskrat-las"
+          ],
+          "danio": 0,
+          "duracion": 2486,
+          "eliminados": 0,
+          "fecha": 1797735417298,
+          "modo": "Clasificatoria",
+          "nivel": 8,
+          "partida_id": "LA2_1645702235",
+          "puesto": 6,
+          "rasgos": [
+            {
+              "estilo": 2,
+              "id": "DA_GlitterBomb19",
+              "nivel": 3,
+              "unico": false,
+              "unidades": 4
+            },
+            {
+              "estilo": 1,
+              "id": "DA_Frontman19",
+              "nivel": 1,
+              "unico": false,
+              "unidades": 3
+            },
+            {
+              "estilo": 1,
+              "id": "DA_Hitmaker19",
+              "nivel": 1,
+              "unico": false,
+              "unidades": 2
+            },
+            {
+              "estilo": 3,
+              "id": "DA_MissFortune19_UniqueTrait",
+              "nivel": 1,
+              "unico": true,
+              "unidades": 1
+            }
+          ],
+          "ronda": 27,
+          "unidades": [
+            {
+              "estrellas": 3,
+              "id": "DA_Tristana19",
+              "items": [],
+              "rareza": 1
+            },
+            {
+              "estrellas": 3,
+              "id": "DA_Ziggs19",
+              "items": [
+                "DA_GuinsoosRageblade",
+                "DA_Component_RecurveBow",
+                "DA_Quicksilver"
+              ],
+              "rareza": 0
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Lulu19",
+              "items": [],
+              "rareza": 1
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Renekton19",
+              "items": [],
+              "rareza": 1
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Kobuko19",
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage"
+              ],
+              "rareza": 0
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_MissFortune19",
+              "items": [
+                "DA_InfinityEdge",
+                "DA_SpearOfShojin",
+                "DA_StrikersFlail"
+              ],
+              "rareza": 4
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_Shyvana19",
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_Bloodthirster",
+                "DA_HandOfJustice"
+              ],
+              "rareza": 3
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_Shyvana19",
+              "items": [],
+              "rareza": 3
+            }
+          ]
+        }
+      ],
       "mejor_jugador_semana": [],
       "mejor_top4_mes": [],
       "mejor_top4_semana": [],
-      "peor_jugador_mes": [],
+      "peor_jugador_mes": [
+        {
+          "amigos": [
+            "iskrat-las"
+          ],
+          "danio": 0,
+          "duracion": 2486,
+          "eliminados": 0,
+          "fecha": 1797735417298,
+          "modo": "Clasificatoria",
+          "nivel": 8,
+          "partida_id": "LA2_1645702235",
+          "puesto": 6,
+          "rasgos": [
+            {
+              "estilo": 2,
+              "id": "DA_GlitterBomb19",
+              "nivel": 3,
+              "unico": false,
+              "unidades": 4
+            },
+            {
+              "estilo": 1,
+              "id": "DA_Frontman19",
+              "nivel": 1,
+              "unico": false,
+              "unidades": 3
+            },
+            {
+              "estilo": 1,
+              "id": "DA_Hitmaker19",
+              "nivel": 1,
+              "unico": false,
+              "unidades": 2
+            },
+            {
+              "estilo": 3,
+              "id": "DA_MissFortune19_UniqueTrait",
+              "nivel": 1,
+              "unico": true,
+              "unidades": 1
+            }
+          ],
+          "ronda": 27,
+          "unidades": [
+            {
+              "estrellas": 3,
+              "id": "DA_Tristana19",
+              "items": [],
+              "rareza": 1
+            },
+            {
+              "estrellas": 3,
+              "id": "DA_Ziggs19",
+              "items": [
+                "DA_GuinsoosRageblade",
+                "DA_Component_RecurveBow",
+                "DA_Quicksilver"
+              ],
+              "rareza": 0
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Lulu19",
+              "items": [],
+              "rareza": 1
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Renekton19",
+              "items": [],
+              "rareza": 1
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Kobuko19",
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage"
+              ],
+              "rareza": 0
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_MissFortune19",
+              "items": [
+                "DA_InfinityEdge",
+                "DA_SpearOfShojin",
+                "DA_StrikersFlail"
+              ],
+              "rareza": 4
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_Shyvana19",
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_Bloodthirster",
+                "DA_HandOfJustice"
+              ],
+              "rareza": 3
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_Shyvana19",
+              "items": [],
+              "rareza": 3
+            }
+          ]
+        }
+      ],
       "peor_jugador_semana": []
     },
     "tops_global": {
-      "mejor_jugador_mes": [],
+      "mejor_jugador_mes": [
+        {
+          "amigos": [
+            "iskrat-las"
+          ],
+          "danio": 0,
+          "duracion": 2486,
+          "eliminados": 0,
+          "fecha": 1797735417298,
+          "modo": "Clasificatoria",
+          "nivel": 8,
+          "partida_id": "LA2_1645702235",
+          "puesto": 6,
+          "rasgos": [
+            {
+              "estilo": 2,
+              "id": "DA_GlitterBomb19",
+              "nivel": 3,
+              "unico": false,
+              "unidades": 4
+            },
+            {
+              "estilo": 1,
+              "id": "DA_Frontman19",
+              "nivel": 1,
+              "unico": false,
+              "unidades": 3
+            },
+            {
+              "estilo": 1,
+              "id": "DA_Hitmaker19",
+              "nivel": 1,
+              "unico": false,
+              "unidades": 2
+            },
+            {
+              "estilo": 3,
+              "id": "DA_MissFortune19_UniqueTrait",
+              "nivel": 1,
+              "unico": true,
+              "unidades": 1
+            }
+          ],
+          "ronda": 27,
+          "unidades": [
+            {
+              "estrellas": 3,
+              "id": "DA_Tristana19",
+              "items": [],
+              "rareza": 1
+            },
+            {
+              "estrellas": 3,
+              "id": "DA_Ziggs19",
+              "items": [
+                "DA_GuinsoosRageblade",
+                "DA_Component_RecurveBow",
+                "DA_Quicksilver"
+              ],
+              "rareza": 0
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Lulu19",
+              "items": [],
+              "rareza": 1
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Renekton19",
+              "items": [],
+              "rareza": 1
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Kobuko19",
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage"
+              ],
+              "rareza": 0
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_MissFortune19",
+              "items": [
+                "DA_InfinityEdge",
+                "DA_SpearOfShojin",
+                "DA_StrikersFlail"
+              ],
+              "rareza": 4
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_Shyvana19",
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_Bloodthirster",
+                "DA_HandOfJustice"
+              ],
+              "rareza": 3
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_Shyvana19",
+              "items": [],
+              "rareza": 3
+            }
+          ]
+        },
+        {
+          "amigos": [
+            "iskrat-las"
+          ],
+          "danio": 0,
+          "duracion": 2189,
+          "eliminados": 0,
+          "fecha": 1797737317695,
+          "modo": "Clasificatoria",
+          "nivel": 7,
+          "partida_id": "LA2_1645713534",
+          "puesto": 6,
+          "rasgos": [
+            {
+              "estilo": 2,
+              "id": "DA_OceanSong19",
+              "nivel": 2,
+              "unico": false,
+              "unidades": 6
+            },
+            {
+              "estilo": 3,
+              "id": "DA_Alistar19_UniqueTrait",
+              "nivel": 1,
+              "unico": true,
+              "unidades": 1
+            }
+          ],
+          "ronda": 28,
+          "unidades": [
+            {
+              "estrellas": 3,
+              "id": "DA_Renekton19",
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_ProtectorsVow",
+                "DA_StrikersFlail"
+              ],
+              "rareza": 1
+            },
+            {
+              "estrellas": 3,
+              "id": "DA_Zoe19",
+              "items": [
+                "DA_BlueBuff",
+                "DA_NashorsTooth",
+                "DA_HextechGunblade"
+              ],
+              "rareza": 0
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Syndra19",
+              "items": [
+                "DA_BlueBuff",
+                "DA_ArchangelsStaff",
+                "DA_AdaptiveHelm"
+              ],
+              "rareza": 2
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Ashe19",
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_IonicSpark",
+                "DA_Morellonomicon"
+              ],
+              "rareza": 1
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Taric19",
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_InfinityEdge",
+                "DA_RedBuff"
+              ],
+              "rareza": 0
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_Alistar19",
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_WarmogsArmor",
+                "DA_GargoyleStoneplate"
+              ],
+              "rareza": 3
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_Graves19",
+              "items": [
+                "DA_KrakensFury"
+              ],
+              "rareza": 3
+            }
+          ]
+        }
+      ],
       "mejor_jugador_semana": [],
-      "peor_jugador_mes": [],
+      "peor_jugador_mes": [
+        {
+          "amigos": [
+            "iskrat-las"
+          ],
+          "danio": 0,
+          "duracion": 2486,
+          "eliminados": 0,
+          "fecha": 1797735417298,
+          "modo": "Clasificatoria",
+          "nivel": 8,
+          "partida_id": "LA2_1645702235",
+          "puesto": 6,
+          "rasgos": [
+            {
+              "estilo": 2,
+              "id": "DA_GlitterBomb19",
+              "nivel": 3,
+              "unico": false,
+              "unidades": 4
+            },
+            {
+              "estilo": 1,
+              "id": "DA_Frontman19",
+              "nivel": 1,
+              "unico": false,
+              "unidades": 3
+            },
+            {
+              "estilo": 1,
+              "id": "DA_Hitmaker19",
+              "nivel": 1,
+              "unico": false,
+              "unidades": 2
+            },
+            {
+              "estilo": 3,
+              "id": "DA_MissFortune19_UniqueTrait",
+              "nivel": 1,
+              "unico": true,
+              "unidades": 1
+            }
+          ],
+          "ronda": 27,
+          "unidades": [
+            {
+              "estrellas": 3,
+              "id": "DA_Tristana19",
+              "items": [],
+              "rareza": 1
+            },
+            {
+              "estrellas": 3,
+              "id": "DA_Ziggs19",
+              "items": [
+                "DA_GuinsoosRageblade",
+                "DA_Component_RecurveBow",
+                "DA_Quicksilver"
+              ],
+              "rareza": 0
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Lulu19",
+              "items": [],
+              "rareza": 1
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Renekton19",
+              "items": [],
+              "rareza": 1
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Kobuko19",
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage"
+              ],
+              "rareza": 0
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_MissFortune19",
+              "items": [
+                "DA_InfinityEdge",
+                "DA_SpearOfShojin",
+                "DA_StrikersFlail"
+              ],
+              "rareza": 4
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_Shyvana19",
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_Bloodthirster",
+                "DA_HandOfJustice"
+              ],
+              "rareza": 3
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_Shyvana19",
+              "items": [],
+              "rareza": 3
+            }
+          ]
+        },
+        {
+          "amigos": [
+            "iskrat-las"
+          ],
+          "danio": 0,
+          "duracion": 2189,
+          "eliminados": 0,
+          "fecha": 1797737317695,
+          "modo": "Clasificatoria",
+          "nivel": 7,
+          "partida_id": "LA2_1645713534",
+          "puesto": 6,
+          "rasgos": [
+            {
+              "estilo": 2,
+              "id": "DA_OceanSong19",
+              "nivel": 2,
+              "unico": false,
+              "unidades": 6
+            },
+            {
+              "estilo": 3,
+              "id": "DA_Alistar19_UniqueTrait",
+              "nivel": 1,
+              "unico": true,
+              "unidades": 1
+            }
+          ],
+          "ronda": 28,
+          "unidades": [
+            {
+              "estrellas": 3,
+              "id": "DA_Renekton19",
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_ProtectorsVow",
+                "DA_StrikersFlail"
+              ],
+              "rareza": 1
+            },
+            {
+              "estrellas": 3,
+              "id": "DA_Zoe19",
+              "items": [
+                "DA_BlueBuff",
+                "DA_NashorsTooth",
+                "DA_HextechGunblade"
+              ],
+              "rareza": 0
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Syndra19",
+              "items": [
+                "DA_BlueBuff",
+                "DA_ArchangelsStaff",
+                "DA_AdaptiveHelm"
+              ],
+              "rareza": 2
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Ashe19",
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_IonicSpark",
+                "DA_Morellonomicon"
+              ],
+              "rareza": 1
+            },
+            {
+              "estrellas": 2,
+              "id": "DA_Taric19",
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_InfinityEdge",
+                "DA_RedBuff"
+              ],
+              "rareza": 0
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_Alistar19",
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_WarmogsArmor",
+                "DA_GargoyleStoneplate"
+              ],
+              "rareza": 3
+            },
+            {
+              "estrellas": 1,
+              "id": "DA_Graves19",
+              "items": [
+                "DA_KrakensFury"
+              ],
+              "rareza": 3
+            }
+          ]
+        }
+      ],
       "peor_jugador_semana": []
     }
   },
   "en_vivo": [],
-  "en_vivo_disponible": false,
-  "error": "No se pudieron consultar los datos de TFT: la key no tiene acceso o caducó. Se muestran los últimos datos conocidos.",
+  "en_vivo_disponible": true,
+  "error": null,
   "ranking": [
     {
-      "criterio": "rango",
+      "criterio": "top4",
       "posicion": 1,
-      "riot_id": "ISkrat#LAS",
-      "slug": "iskrat-las"
-    },
-    {
-      "criterio": "rango",
-      "posicion": 2,
       "riot_id": "GralMogeko#LAS",
       "slug": "gralmogeko-las"
     },
     {
-      "criterio": "rango",
+      "criterio": "top4",
+      "posicion": 2,
+      "riot_id": "Big Gato#LAS",
+      "slug": "big-gato-las"
+    },
+    {
+      "criterio": "top4",
       "posicion": 3,
-      "riot_id": "Nicø#LAS",
-      "slug": "nic-las"
+      "riot_id": "ISkrat#LAS",
+      "slug": "iskrat-las"
     },
     {
       "criterio": "top4",
       "posicion": 4,
-      "riot_id": "Big Gato#LAS",
-      "slug": "big-gato-las"
+      "riot_id": "Nicø#LAS",
+      "slug": "nic-las"
     },
     {
       "criterio": "top4",
