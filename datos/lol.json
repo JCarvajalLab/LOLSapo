@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-22T23:41:16Z",
+  "actualizado": "2026-12-22T23:46:13Z",
   "amigos": [
     {
       "actividad": {
@@ -7583,7 +7583,15 @@
         }
       },
       "estado": "ok",
-      "jugando": null,
+      "jugando": {
+        "campeon_id": 79,
+        "categoria": "normal",
+        "duracion": 0,
+        "inicio": 1797983164224,
+        "modo": "Normal (Reclutamiento)",
+        "partida_id": 1646350569,
+        "queue_id": 400
+      },
       "nombre": "ISkrat",
       "partidas": [
         {
@@ -14398,8 +14406,12 @@
       "seguimiento_desde": 1790972179529,
       "slug": "iskrat-las",
       "tag": "LAS",
-      "ultima_conexion": 1797967278233,
-      "ultima_en_vivo": null
+      "ultima_conexion": 1797983173252,
+      "ultima_en_vivo": {
+        "campeon_id": 79,
+        "fecha": 1797983173252,
+        "modo": "Normal (Reclutamiento)"
+      }
     },
     {
       "actividad": {
@@ -117410,7 +117422,327 @@
       "peor_jugador_semana": []
     }
   },
-  "en_vivo": [],
+  "en_vivo": [
+    {
+      "amigos": [
+        "iskrat-las"
+      ],
+      "categoria": "normal",
+      "duracion": 0,
+      "equipos": [
+        {
+          "bloqueos": [
+            805,
+            266,
+            31,
+            51,
+            111
+          ],
+          "equipo": 100,
+          "jugadores": [
+            {
+              "amigo": null,
+              "campeon_id": 122,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                11
+              ],
+              "maestria": {
+                "nivel": 31,
+                "puntos": 316298
+              },
+              "nombre": "Sofovych#TOP",
+              "premade": 1,
+              "premade_partidas": 2,
+              "rango": {
+                "derrotas": 169,
+                "division": "III",
+                "lp": 34,
+                "racha": false,
+                "tier": "EMERALD",
+                "victorias": 170,
+                "winrate": 50.1
+              },
+              "runas": {
+                "principal": 8230,
+                "secundaria": 8000
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 78,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                14
+              ],
+              "maestria": {
+                "nivel": 3,
+                "puntos": 10727
+              },
+              "nombre": "1000soluciones#gaga",
+              "premade": 1,
+              "premade_partidas": 2,
+              "rango": {
+                "derrotas": 32,
+                "division": "III",
+                "lp": 77,
+                "racha": false,
+                "tier": "SILVER",
+                "victorias": 26,
+                "winrate": 44.8
+              },
+              "runas": {
+                "principal": 8439,
+                "secundaria": 8300
+              }
+            },
+            {
+              "amigo": "iskrat-las",
+              "campeon_id": 79,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                14
+              ],
+              "maestria": {
+                "nivel": 11,
+                "puntos": 95514
+              },
+              "nombre": "ISkrat#LAS",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 25,
+                "division": "II",
+                "lp": 43,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 22,
+                "winrate": 46.8
+              },
+              "runas": {
+                "principal": 8112,
+                "secundaria": 8200
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 84,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                14
+              ],
+              "maestria": {
+                "nivel": 7,
+                "puntos": 48784
+              },
+              "nombre": "BEN Porito#LAS",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 4,
+                "division": "I",
+                "lp": 60,
+                "racha": false,
+                "tier": "SILVER",
+                "victorias": 1,
+                "winrate": 20.0
+              },
+              "runas": {
+                "principal": 8112,
+                "secundaria": 8200
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 202,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                21
+              ],
+              "maestria": {
+                "nivel": 5,
+                "puntos": 27970
+              },
+              "nombre": "WTD foll4abuel4s#LAS",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": null,
+              "runas": {
+                "principal": 8021,
+                "secundaria": 8300
+              }
+            }
+          ]
+        },
+        {
+          "bloqueos": [
+            19,
+            875,
+            555,
+            157,
+            51
+          ],
+          "equipo": 200,
+          "jugadores": [
+            {
+              "amigo": null,
+              "campeon_id": 147,
+              "equipo": 200,
+              "hechizos": [
+                3,
+                4
+              ],
+              "maestria": {
+                "nivel": 31,
+                "puntos": 311509
+              },
+              "nombre": "Seonghwa#NAMI",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 34,
+                "division": "II",
+                "lp": 20,
+                "racha": false,
+                "tier": "GOLD",
+                "victorias": 45,
+                "winrate": 57.0
+              },
+              "runas": {
+                "principal": 8112,
+                "secundaria": 8200
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 110,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                21
+              ],
+              "maestria": {
+                "nivel": 10,
+                "puntos": 76523
+              },
+              "nombre": "JOVO32#JOVO",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 33,
+                "division": "IV",
+                "lp": 0,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 27,
+                "winrate": 45.0
+              },
+              "runas": {
+                "principal": 8005,
+                "secundaria": 8100
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 246,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                11
+              ],
+              "maestria": {
+                "nivel": 5,
+                "puntos": 28660
+              },
+              "nombre": "Desayuno#ICE",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 88,
+                "division": "II",
+                "lp": 55,
+                "racha": false,
+                "tier": "EMERALD",
+                "victorias": 98,
+                "winrate": 52.7
+              },
+              "runas": {
+                "principal": 8369,
+                "secundaria": 8100
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 8,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                6
+              ],
+              "maestria": {
+                "nivel": 8,
+                "puntos": 59166
+              },
+              "nombre": "Maykiii12#0001",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 74,
+                "division": "IV",
+                "lp": 0,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 73,
+                "winrate": 49.7
+              },
+              "runas": {
+                "principal": 8230,
+                "secundaria": 8000
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 39,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                12
+              ],
+              "maestria": {
+                "nivel": 23,
+                "puntos": 267536
+              },
+              "nombre": "Veldanava#LAS",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 33,
+                "division": "III",
+                "lp": 62,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 29,
+                "winrate": 46.8
+              },
+              "runas": {
+                "principal": 8010,
+                "secundaria": 8400
+              }
+            }
+          ]
+        }
+      ],
+      "id": 1646350569,
+      "inicio": 1797983164224,
+      "modo": "Normal (Reclutamiento)",
+      "queue_id": 400
+    }
+  ],
   "ranking": [
     {
       "criterio": "rango",
