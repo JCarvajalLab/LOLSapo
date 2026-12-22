@@ -489,3 +489,121 @@ body {
     animation: none;
   }
 }
+
+/* Página 404 (estilo fantasmas animados con paleta LOLSapo, sin estilos inline por CSP). */
+:root {
+  --ghost-color: #5ab4e6;
+  --ghost-light: #8fd1f5;
+  --ghost-highlight: #c8ebfc;
+  --blush-color: #ff5c5c;
+}
+
+.ghost-shy-anim {
+  animation: ghostFloat 4s ease-in-out infinite;
+  transform-origin: 50% 60%;
+}
+
+.ghost-friendly-anim {
+  animation: friendlyFloat 3.5s ease-in-out infinite alternate;
+  transform-origin: 75% 40%;
+}
+
+.sign-anim {
+  animation: signWobble 2.8s ease-in-out infinite alternate;
+  transform-origin: 111px 201px;
+}
+
+.eyes-blink-anim {
+  animation: eyeBlink 4.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.ghost-shadow {
+  animation: shadowPulse 4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.ghost-friendly-shadow {
+  animation: shadowPulse 3.5s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+.arm--waving {
+  animation: armWave 1.8s ease-in-out infinite alternate;
+  transform-origin: 435px 135px;
+}
+
+@keyframes ghostFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@keyframes friendlyFloat {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-8px) translateX(3px);
+  }
+}
+
+@keyframes signWobble {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-2.5deg);
+  }
+}
+
+@keyframes eyeBlink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes shadowPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(0.85);
+    opacity: 0.18;
+  }
+}
+
+@keyframes armWave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ghost-shy-anim,
+  .ghost-friendly-anim,
+  .sign-anim,
+  .eyes-blink-anim,
+  .ghost-shadow,
+  .ghost-friendly-shadow,
+  .arm--waving {
+    animation: none;
+  }
+}

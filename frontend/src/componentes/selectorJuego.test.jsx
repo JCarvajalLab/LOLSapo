@@ -54,7 +54,7 @@ describe("SelectorJuego", () => {
 
 describe("App con pestañas de juego", () => {
   beforeEach(() => {
-    window.history.replaceState(null, "", "/#/");
+    window.history.replaceState(null, "", "/");
   });
   afterEach(() => {
     vi.restoreAllMocks();
@@ -65,13 +65,15 @@ describe("App con pestañas de juego", () => {
     await screen.findByRole("heading", { name: "Amigos" });
 
     await userEvent.click(screen.getByRole("tab", { name: "TFT" }));
-    expect(window.location.hash).toBe("#/tft");
+    expect(window.location.pathname).toBe("/tft");
+    expect(window.location.hash).toBe("");
     expect(screen.getByRole("tab", { name: "TFT" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("tabpanel")).toHaveAttribute("id", "vista-tft");
     expect(await screen.findByRole("button", { name: "Croac#LAS" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Rana Azul#LAS/ })).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("tab", { name: "League of Legends" }));
+    expect(window.location.pathname).toBe("/");
     expect(window.location.hash).toBe("");
     expect(screen.getByRole("heading", { name: "Amigos" })).toBeInTheDocument();
   });
@@ -82,11 +84,11 @@ describe("App con pestañas de juego", () => {
     screen.getByRole("tab", { name: "League of Legends" }).focus();
     await userEvent.keyboard("{ArrowRight}");
     expect(screen.getByRole("tab", { name: "TFT" })).toHaveFocus();
-    expect(window.location.hash).toBe("#/tft");
+    expect(window.location.pathname).toBe("/tft");
     expect(screen.getByRole("tabpanel")).toHaveAttribute("id", "vista-tft");
     await userEvent.keyboard("{ArrowLeft}");
     expect(screen.getByRole("tab", { name: "League of Legends" })).toHaveFocus();
-    expect(window.location.hash).toBe("");
+    expect(window.location.pathname).toBe("/");
   });
 
   it("#/tft abre TFT directamente", () => {
@@ -111,7 +113,7 @@ describe("App con pestañas de juego", () => {
     render(<App fetchFn={respuestaOk} />);
     await screen.findByRole("heading", { name: "Amigos" });
     await userEvent.click(screen.getByRole("button", { name: /Rana Azul#LAS/ }));
-    expect(window.location.hash).toBe("#/amigo/rana-azul-las");
+    expect(window.location.pathname).toBe("/amigo/rana-azul-las");
 
     await userEvent.click(screen.getByRole("tab", { name: "TFT" }));
     await userEvent.click(screen.getByRole("tab", { name: "League of Legends" }));
@@ -141,5 +143,16 @@ describe("App con pestañas de juego", () => {
     } finally {
       scrollToSpy.mockRestore();
     }
+  });
+
+  it("muestra página 404 en rutas desconocidas y permite volver al inicio", async () => {
+    window.history.replaceState(null, "", "/ruta-que-no-existe");
+    render(<App fetchFn={respuestaOk} />);
+    expect(screen.getByRole("heading", { name: /404/ })).toBeInTheDocument();
+    expect(screen.getByText(/Error 404 · Ruta no encontrada/)).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("link", { name: /Volver a League of Legends/ }));
+    expect(window.location.pathname).toBe("/");
+    expect(await screen.findByRole("heading", { name: "Amigos" })).toBeInTheDocument();
   });
 });

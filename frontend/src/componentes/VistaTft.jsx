@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { formatearWinrate, isoAMs } from "../logica/formato.js";
 import { ordenarAmigosTft, textoRangoTft } from "../logica/tft.js";
-import { HASH_TFT } from "../rutas/hash.js";
+import { rutaDeJuego } from "../rutas/hash.js";
 import { EsqueletoPagina } from "./Esqueleto.jsx";
 import { ErrorCarga, EstadoVacio } from "./Estados.jsx";
 import { FilaAmigoTft, FilaAmigoTftEsqueleto } from "./FilaAmigoTft.jsx";
@@ -107,7 +107,7 @@ export function VistaTft({ datos, datosLol = null, error, ahora, abiertos, alter
           onElegir={handleElegirRanking}
           idTitulo="titulo-tft-ranking"
           detalle={detalleTft}
-          hrefDe={() => HASH_TFT}
+          hrefDe={() => rutaDeJuego("tft")}
           criterio="Orden: rango de Ranked; sin rango, % de top 4."
         />
 

@@ -7,7 +7,7 @@
 
 ## 1. Estado actual
 
-- **Versión vigente en `main`:** `v1.0.0` (repositorio público `JCarvajalLab/LOLSapo`, sitio activo en `https://jcarvajallab.github.io/LOLSapo/`).
+- **Versión vigente en `main`:** `v1.1.0` (PR #89: Estado de conexión unificado LoL+TFT, cronómetro `MM:SS`, íconos SVG, URL sin `#/` y datos en vivo de TFT). Sitio activo en `https://jcarvajallab.github.io/LOLSapo/`.
 - **Ramas en GitHub:**
   - `main`: producción (dispara deploy a GitHub Pages vía `.github/workflows/publicar.yml`).
   - `develop`: rama de integración y pruebas antes de abrir PR a `main`.
@@ -36,9 +36,9 @@
 
 ## 3. Próximo a realizar
 
-- **En `develop` (pendiente de cierre de fase / PR a `main`):**
-  - Mejorado **Estado de conexión** (LoL y TFT): presencia unificada LoL + TFT, cronómetro incremental `MM:SS`, tramos de inactividad con íconos SVG (`Conectado`, `Inactivo` <1d, `Sin conexión` 1–7d, `Desaparecido` 7–30d, `Muerto (Dead)` ≥30d), tooltips separados para última conexión y detalle de última partida, URL limpia sin `#/` y corrección de scroll al volver de TFT a LoL.
-  - En vivo de TFT (`tft.py` + `validacion_tft.py`): extracción de `profileIconId` y consulta de rango Ranked TFT para los rivales en sala.
+- **En `develop` (listo para PR a `main`):**
+  - **Rutas limpias sin `#` (`History API`):** `/LOLSapo/`, `/LOLSapo/tft` y `/LOLSapo/amigo/<slug>` (en local `/`, `/tft`, `/amigo/<slug>`), con `BASE_URL` en assets/JSONs, generación automática de `dist/tft/index.html` y `dist/404.html` en `vite.config.js` y compatibilidad con enlaces `#/` previos.
+  - **Página 404 animada (`PaginaNoEncontrada.jsx`):** diseño de fantasmas animados adaptado a la paleta oscura de LOLSapo (`sapo` `#f5b83d` + `ranked` `#5ab4e6`), sin estilos inline por CSP.
 - **Siguiente:** Definir e implementar la fase de mejoras de **TFT** aprovechando `RIOT_API_KEY_TFT` (detalle de partida de 8 jugadores, estadísticas de unidades/rasgos, métricas anuales), prototipando primero en `localhost`.
 
 ---
@@ -57,4 +57,5 @@
 | `v0.8.0` | 2026-10-30 | **Fase 8:** Modal de detalle de partida (curva de oro/daño), estadísticas de campeones/roles (OP.GG), récords, comparador, calendario y mejoras de TFT. |
 | `v0.9.0` | 2026-11-29 | **Datos vivos y premades:** Lectura en vivo desde rama `datos`, separación de jobs `build`/`deploy` en Pages y detección de premades mixtas en vivo (ARAM Caos). |
 | `v1.0.0` | 2026-12-01 | **Cierre bloque anual y UX:** Estado de conexión, Rotacao con ruleta, estadísticas anuales (*Campeón maldito*, *Modo PvE*, *Ladrón de kills* con último campeón), títulos *Mejor/Peor KDA* con modal de detalle bajo demanda y parches de seguridad (`cross-spawn`, `minimatch`, `ws`). |
-| *(en curso)* | 2026-12-22 | **Estandarización de flujo:** Habilitada `RIOT_API_KEY_TFT` en producción, limpieza de 30 ramas antiguas, creación de `develop`, tags históricos `v0.1.0`–`v1.0.0`, `AGENTS.md` y `docs/HISTORIAL.md`. |
+| `v1.1.0` | 2026-12-22 | **Estado de conexión y TFT en vivo:** Estandarización `develop` + `HISTORIAL.md`, `RIOT_API_KEY_TFT` activa, presencia unificada LoL+TFT con cronómetro `MM:SS` e íconos SVG, tooltips separados y extracción de íconos/rango en vivo de TFT. |
+| *(en curso)* | 2026-12-22 | **Rutas limpias y 404:** Migración a `History API` sin `#` (`BASE_URL`, `404.html`, `tft/index.html`) y página 404 animada con paleta LOLSapo. |
