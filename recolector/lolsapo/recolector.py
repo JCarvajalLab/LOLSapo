@@ -255,6 +255,20 @@ def procesar_amigo(
         jugando = datos["jugando"]
         if jugando is not None and ahora_ms:
             registro["ultima_actividad"] = ahora_ms
+            modo_vivo = mapa.obtener(jugando.get("queue_id"))
+            campeon_id_vivo = next(
+                (
+                    j.get("campeon_id")
+                    for j in jugando.get("participantes", [])
+                    if j.get("puuid") == puuid
+                ),
+                None,
+            )
+            registro["ultima_en_vivo"] = {
+                "modo": modo_vivo.nombre,
+                "campeon_id": campeon_id_vivo,
+                "fecha": ahora_ms,
+            }
         nuevas = agregar_partidas(registro, datos["resumenes"])
         if datos["relleno_completo"]:
             registro["relleno_90_dias"] = True
@@ -312,6 +326,14 @@ def _entrada(
         else 0
     )
     ultima_conexion = max(ultima_partida, ultima_act) or None
+    ultima_en_vivo = registro.get("ultima_en_vivo")
+    if (
+        not isinstance(ultima_en_vivo, dict)
+        or not isinstance(ultima_en_vivo.get("fecha"), int)
+        or isinstance(ultima_en_vivo.get("fecha"), bool)
+        or ultima_en_vivo["fecha"] <= ultima_partida
+    ):
+        ultima_en_vivo = None
 
     return {
         "riot_id": amigo.riot_id,
@@ -325,6 +347,7 @@ def _entrada(
         "rangos": registro["rangos"] or {"solo": None, "flex": None},
         "jugando": jugando,
         "ultima_conexion": ultima_conexion,
+        "ultima_en_vivo": ultima_en_vivo,
         "estadisticas": calcular_estadisticas(registro["partidas"].values(), mapa),
         "actividad": resumir_actividad_diaria(
             registro["partidas"].values(), limite_dias=120, ahora_ms=ahora_ms
