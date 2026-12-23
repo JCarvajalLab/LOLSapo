@@ -14,6 +14,7 @@ from .config import Amigo
 from .destacados import calcular_destacados, construir_detalles_destacados
 from .modos import MapaModos
 from .ranking import calcular_ranking
+from .recap import calcular_recap_anual
 from .records import calcular_records
 from .registro import (
     agregar_partidas,
@@ -1016,6 +1017,16 @@ def ejecutar(
     en_vivo = _partidas_en_vivo(activas, mapa, slug_por_puuid, rangos, maestrias, premades)
 
     detalles_destacados = construir_detalles_destacados(destacados, registradas, mapa)
+    try:
+        datos_recap = calcular_recap_anual(
+            registradas,
+            ahora_ms,
+            campeones=estadisticas_campeones,
+            sinergia=sinergia,
+        )
+    except (TypeError, KeyError, AttributeError, ValueError) as error:
+        log.error("No se pudo calcular el recap anual (%s)", type(error).__name__)
+        datos_recap = None
 
     salida = {
         "version": VERSION_SALIDA,
@@ -1036,6 +1047,7 @@ def ejecutar(
         "sinergia": sinergia,
         "campeones": estadisticas_campeones,
         "records": datos_records,
+        "recap": datos_recap,
         "amigos": entradas,
         "ranking": calcular_ranking(entradas),
     }
