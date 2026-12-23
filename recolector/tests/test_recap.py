@@ -124,3 +124,10 @@ def test_corte_anual_recap_se_libera_el_20_de_diciembre():
     recap_desde = calcular_recap_anual(registradas, desde_corte)
     assert recap_desde["anio_actual"] == 2027
     assert recap_desde["anios"] == [2027, 2026]
+
+
+def test_calcular_recap_anual_acepta_listas_como_en_recolector():
+    dia_2026 = int(datetime(2026, 7, 30, 18, 0, tzinfo=UTC).timestamp() * 1000)
+    registradas = {"johnadis-las": [_partida("m1", dia_2026, "victoria")]}
+    recap = calcular_recap_anual(registradas, AHORA_MS)
+    assert recap["por_anio"]["2026"]["johnadis-las"]["partidas"] == 1
