@@ -61,3 +61,4 @@
 | *(en curso)* | 2026-12-22 | **Frecuencia de actualización:** Ajuste de `disparador/` a cada 4 min (`*/4`) y refresco del frontend a 1 min (`60s`). |
 | `v1.3.0` | 2026-12-23 | **Card Recap anual ("Mi 2026"):** Bloque `recap` en `recolector/lolsapo/recap.py` (corte anual cada 20 de diciembre) y modal `ModalRecapJugador.jsx` al presionar en **Estado de conexión**. |
 | *(en curso)* | 2026-12-23 | **Fix `recap.py`:** Soporte para `registradas` en formato `list[dict]` que entrega `recolector.py`. |
+| *(en curso)* | 2026-12-23 | **Compactación Card Recap:** Ajuste vertical de `ModalRecapJugador.jsx` (formato 1 columna compacto, `max-w-md` y filas de una línea) para encajar completo en pantalla. |
