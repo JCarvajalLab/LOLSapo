@@ -74,13 +74,15 @@ function datosFallback(amigo, datos) {
 
 function FilaDato({ etiqueta, valor, detalle = null, claseValor = "text-texto" }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 border-b border-white/8 py-2 last:border-b-0">
-      <span className="text-[11px] font-semibold tracking-wider text-texto-suave uppercase">
+    <div className="flex items-baseline justify-between gap-2 border-b border-white/8 py-1 last:border-b-0">
+      <span className="shrink-0 text-[10px] font-semibold tracking-wider text-texto-suave uppercase">
         {etiqueta}
       </span>
-      <div className="text-right">
-        <span className={`cifras text-sm font-bold ${claseValor}`}>{valor}</span>
-        {detalle && <p className="cifras text-[11px] text-texto-suave">{detalle}</p>}
+      <div className="min-w-0 text-right">
+        <span className={`cifras text-xs font-bold ${claseValor}`}>{valor}</span>
+        {detalle && (
+          <span className="cifras ml-1.5 text-[10px] text-texto-suave">({detalle})</span>
+        )}
       </div>
     </div>
   );
@@ -146,8 +148,8 @@ export function ModalRecapJugador({
     : null;
 
   return (
-    <Dialogo idTitulo="titulo-recap-jugador" anchoMax="max-w-lg" sinMarco onCerrar={onCerrar}>
-      <div className="relative flex min-h-[43rem] flex-col justify-between overflow-hidden rounded-xl border border-sapo/35 bg-fondo shadow-2xl shadow-black/70">
+    <Dialogo idTitulo="titulo-recap-jugador" anchoMax="max-w-md" sinMarco onCerrar={onCerrar}>
+      <div className="relative flex max-h-[90vh] flex-col justify-between overflow-y-auto rounded-xl border border-sapo/35 bg-fondo shadow-2xl shadow-black/70">
         {/* Fondo completo con Splash Art del campeón más jugado */}
         {splashUrl && (
           <img
@@ -164,23 +166,23 @@ export function ModalRecapJugador({
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-fondo/35 via-fondo/75 to-fondo/95"
         />
 
-        <div className="relative flex flex-1 flex-col justify-between p-5 sm:p-6">
+        <div className="relative flex flex-1 flex-col justify-between p-4 sm:p-5">
           <div>
             {/* Cabecera */}
             <div className="flex items-start justify-between gap-3">
-              <div className="flex min-w-0 items-center gap-3">
+              <div className="flex min-w-0 items-center gap-2.5">
                 <div className="rounded-full ring-2 ring-sapo ring-offset-2 ring-offset-fondo">
                   <ImagenDD
                     src={urlIconoPerfil(ddragon, amigo.perfil?.icono)}
                     alt=""
                     respaldo={amigo.riot_id}
-                    tamaño={48}
+                    tamaño={40}
                     redonda
                   />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold tracking-widest text-sapo uppercase">
+                    <span className="text-[11px] font-bold tracking-widest text-sapo uppercase">
                       MI {anioSeleccionado}
                     </span>
                     {anios.length > 1 && (
@@ -200,11 +202,11 @@ export function ModalRecapJugador({
                   </div>
                   <h2
                     id="titulo-recap-jugador"
-                    className="truncate font-titulo text-2xl font-extrabold text-texto"
+                    className="truncate font-titulo text-xl font-extrabold text-texto"
                   >
                     {nombre}
                   </h2>
-                  <p className="truncate text-xs text-texto-suave">{amigo.riot_id}</p>
+                  <p className="truncate text-[11px] text-texto-suave">{amigo.riot_id}</p>
                 </div>
               </div>
 
@@ -212,29 +214,29 @@ export function ModalRecapJugador({
                 type="button"
                 onClick={onCerrar}
                 aria-label="Cerrar"
-                className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-borde/90 bg-superficie-alta/80 text-sm text-texto-suave transition-all hover:border-sapo/60 hover:text-texto focus-visible:ring-2 focus-visible:ring-sapo focus-visible:outline-none"
+                className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-borde/90 bg-superficie-alta/80 text-xs text-texto-suave transition-all hover:border-sapo/60 hover:text-texto focus-visible:ring-2 focus-visible:ring-sapo focus-visible:outline-none"
               >
                 <span aria-hidden="true">✕</span>
               </button>
             </div>
 
           {/* Ranking y Liga */}
-          <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-2 border-b border-white/10 pb-2.5">
             <div>
-              <p className="text-[11px] font-bold tracking-widest text-sapo uppercase">
+              <p className="text-[10px] font-bold tracking-widest text-sapo uppercase">
                 Grupo LOLSapo {anioSeleccionado}
               </p>
-              <div className="mt-1 flex items-baseline gap-3">
+              <div className="mt-0.5 flex items-baseline gap-2.5">
                 {posicionRanking !== null && (
-                  <span className="cifras font-titulo text-5xl leading-none font-black text-sapo">
+                  <span className="cifras font-titulo text-4xl leading-none font-black text-sapo">
                     #{posicionRanking}
                   </span>
                 )}
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   {urlEmblema && (
-                    <img src={urlEmblema} alt="" className="size-8 object-contain" />
+                    <img src={urlEmblema} alt="" className="size-7 object-contain" />
                   )}
-                  <span className="text-base font-bold text-texto">
+                  <span className="text-sm font-bold text-texto">
                     {textoRango
                       ? `${textoRango}${esNumero(rango?.lp) ? ` · ${rango.lp} LP` : ""}`
                       : "Sin clasificar"}
@@ -243,7 +245,7 @@ export function ModalRecapJugador({
               </div>
             </div>
             {infoAnio.rol_principal && (
-              <span className="rounded-full border border-sapo/35 bg-sapo-fondo/70 px-3 py-1 text-xs font-semibold text-sapo">
+              <span className="rounded-full border border-sapo/35 bg-sapo-fondo/70 px-2.5 py-0.5 text-[11px] font-semibold text-sapo">
                 Rol: {NOMBRES_LINEA[infoAnio.rol_principal.linea] ?? infoAnio.rol_principal.linea} (
                 {infoAnio.rol_principal.porcentaje}%)
               </span>
@@ -251,7 +253,7 @@ export function ModalRecapJugador({
           </div>
 
           {/* Métricas principales */}
-          <div className="mt-3">
+          <div className="mt-2">
             <FilaDato
               etiqueta="Partidas"
               valor={`${formatearEntero(infoAnio.partidas)} · ${formatearWinrate(infoAnio.winrate)} victorias`}
@@ -327,24 +329,24 @@ export function ModalRecapJugador({
           {/* Campeón más jugado, mejor winrate y acción */}
           <div>
             {(estrella || mejorWr) && (
-            <div className="mt-4 space-y-2">
+            <div className="mt-3 space-y-1.5">
               {estrella && (
-                <div className="flex items-center gap-3 rounded-lg border border-sapo/35 bg-superficie/75 p-3">
+                <div className="flex items-center gap-2.5 rounded-lg border border-sapo/35 bg-superficie/75 p-2.5">
                   {estrellaIcono && (
                     <img
                       src={estrellaIcono}
                       alt=""
-                      className="size-12 shrink-0 rounded-md border border-sapo/50 object-cover"
+                      className="size-10 shrink-0 rounded-md border border-sapo/50 object-cover"
                     />
                   )}
                   <div className="min-w-0 flex-1">
                     <p className="text-[10px] font-bold tracking-widest text-sapo uppercase">
                       Tu campeón (más jugado)
                     </p>
-                    <p className="truncate font-titulo text-lg font-bold text-texto">
+                    <p className="truncate font-titulo text-base font-bold text-texto">
                       {nombreCampeon(ddragon, estrella.campeon_id, estrella.campeon)}
                     </p>
-                    <p className="cifras text-xs text-texto-suave">
+                    <p className="cifras text-[11px] text-texto-suave">
                       {formatearEntero(estrella.partidas)} partidas ·{" "}
                       <span className={claseWinrate(estrella.winrate)}>
                         {formatearWinrate(estrella.winrate)} ganadas
@@ -356,21 +358,21 @@ export function ModalRecapJugador({
               )}
 
               {mejorWr ? (
-                <div className="flex items-center gap-3 rounded-lg border border-borde bg-superficie/55 px-3 py-2">
+                <div className="flex items-center gap-2.5 rounded-lg border border-borde bg-superficie/55 px-2.5 py-1.5">
                   {mejorWrIcono && (
                     <img
                       src={mejorWrIcono}
                       alt=""
-                      className="size-9 shrink-0 rounded-md border border-borde object-cover"
+                      className="size-8 shrink-0 rounded-md border border-borde object-cover"
                     />
                   )}
                   <div className="min-w-0 flex-1">
                     <p className="text-[10px] font-bold tracking-widest text-victoria uppercase">
                       Mejor winrate (mín. 10 partidas)
                     </p>
-                    <p className="truncate text-sm font-semibold text-texto">
+                    <p className="truncate text-xs font-semibold text-texto">
                       {nombreCampeon(ddragon, mejorWr.campeon_id, mejorWr.campeon)}{" "}
-                      <span className="cifras text-xs font-normal text-texto-suave">
+                      <span className="cifras text-[11px] font-normal text-texto-suave">
                         · {formatearEntero(mejorWr.partidas)} p ·{" "}
                         <span className="font-semibold text-victoria">
                           {formatearWinrate(mejorWr.winrate)}
@@ -380,12 +382,12 @@ export function ModalRecapJugador({
                   </div>
                 </div>
               ) : (
-                <div className="flex items-center gap-3 rounded-lg border border-borde/70 bg-superficie/40 px-3 py-2.5">
+                <div className="flex items-center gap-2.5 rounded-lg border border-borde/70 bg-superficie/40 px-2.5 py-2">
                   <div className="min-w-0 flex-1">
                     <p className="text-[10px] font-bold tracking-widest text-texto-suave uppercase">
                       Mejor winrate (mín. 10 partidas)
                     </p>
-                    <p className="text-xs text-texto-suave">
+                    <p className="text-[11px] text-texto-suave">
                       Ninguno aún ({nombre} no alcanza 10 partidas con un campeón)
                     </p>
                   </div>
@@ -396,11 +398,11 @@ export function ModalRecapJugador({
 
             {/* Acción inferior */}
             {onVerPartidas && (
-              <div className="mt-5 flex justify-end">
+              <div className="mt-3 flex justify-end">
                 <button
                   type="button"
                   onClick={() => onVerPartidas(amigo.slug)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-sapo px-4 py-2 text-xs font-bold text-fondo transition hover:brightness-110"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-sapo px-3.5 py-1.5 text-xs font-bold text-fondo transition hover:brightness-110"
                 >
                   Ver últimas partidas →
                 </button>
