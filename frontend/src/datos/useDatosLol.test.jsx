@@ -35,11 +35,11 @@ describe("actualización automática", () => {
     vi.restoreAllMocks();
   });
 
-  it("dura 2 minutos el intervalo", () => {
-    expect(DOS_MIN).toBe(120000);
+  it("dura 1 minuto el intervalo", () => {
+    expect(DOS_MIN).toBe(60000);
   });
 
-  it("pide de nuevo a los 2 minutos y sin caché", async () => {
+  it("pide de nuevo al minuto y sin caché", async () => {
     const fetchFn = vi.fn(() => respuestaOk(crearDatos()));
     const { result } = renderHook(() => useDatosLol(fetchFn));
     await avanzar(0);

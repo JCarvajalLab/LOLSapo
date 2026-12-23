@@ -8,10 +8,10 @@
   "workers_dev": false,
   "preview_urls": false,
   "triggers": {
-    // Cada 5 minutos (hora UTC). Para cambiar el intervalo, edita esta línea y vuelve a
-    // publicar. Menos de 5 no conviene: cada publicación tarda ~3 min y la key de Riot
+    // Cada 4 minutos (hora UTC). Para cambiar el intervalo, edita esta línea y vuelve a
+    // publicar. Menos de 3-4 no conviene: cada publicación tarda ~1m30s y la key de Riot
     // tiene un límite de consultas.
-    "crons": ["*/5 * * * *"]
+    "crons": ["*/4 * * * *"]
   },
   // Variables públicas (no son secretas). El token va aparte: npx wrangler secret put GH_TOKEN
   "vars": {

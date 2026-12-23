@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export const INTERVALO_ACTUALIZACION_MS = 2 * 60 * 1000;
+export const INTERVALO_ACTUALIZACION_MS = 60 * 1000;
 
 function pestañaVisible() {
   return typeof document === "undefined" || document.visibilityState !== "hidden";
 }
 
 /**
- * Carga un JSON de datos con `cargador(fetchFn)` y lo vuelve a pedir cada 2 minutos,
+ * Carga un JSON de datos con `cargador(fetchFn)` y lo vuelve a pedir cada 1 minuto,
  * solo mientras la pestaña del navegador está visible. Al volver a la pestaña, si ya
  * pasó el intervalo, lo pide de inmediato.
  * Con `activo` en false no pide nada (por ejemplo, mientras se mira otro juego);
