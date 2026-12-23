@@ -59,4 +59,5 @@
 | `v0.9.0` | 2026-11-29 | **Datos vivos y premades:** Lectura en vivo desde rama `datos`, separación de jobs `build`/`deploy` en Pages y detección de premades mixtas en vivo (ARAM Caos). |
 | `v1.0.0` | 2026-12-01 | **Cierre bloque anual y UX:** Estado de conexión, Rotacao con ruleta, estadísticas anuales (*Campeón maldito*, *Modo PvE*, *Ladrón de kills* con último campeón), títulos *Mejor/Peor KDA* con modal de detalle bajo demanda y parches de seguridad (`cross-spawn`, `minimatch`, `ws`). |
 | `v1.1.0` | 2026-12-22 | **Estado de conexión y TFT en vivo:** Estandarización `develop` + `HISTORIAL.md`, `RIOT_API_KEY_TFT` activa, presencia unificada LoL+TFT con cronómetro `MM:SS` e íconos SVG, tooltips separados y extracción de íconos/rango en vivo de TFT. |
-| *(en curso)* | 2026-12-22 | **Rutas limpias y 404:** Migración a `History API` sin `#` (`BASE_URL`, `404.html`, `tft/index.html`) y página 404 animada con paleta LOLSapo. |
+| `v1.2.0` | 2026-12-22 | **Rutas limpias, 404 y fix Estado de conexión:** Migración a `History API` sin `#`, página 404 animada con paleta LOLSapo, lectura real de `resultado` (`Victoria`/`Derrota`) y `ultima_en_vivo` para modos no indexados como ARAM Caos. |
+| *(en curso)* | 2026-12-22 | **Frecuencia de actualización:** Ajuste de `disparador/` a cada 4 min (`*/4`) y refresco del frontend a 1 min (`60s`). |
