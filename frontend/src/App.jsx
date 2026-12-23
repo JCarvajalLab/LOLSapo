@@ -12,6 +12,7 @@ import { EsqueletoPagina } from "./componentes/Esqueleto.jsx";
 import { ErrorCarga, EstadoVacio } from "./componentes/Estados.jsx";
 import { FilaAmigo, idBotonAmigo } from "./componentes/FilaAmigo.jsx";
 import { ModalCampeones } from "./componentes/ModalCampeones.jsx";
+import { ModalRecapJugador } from "./componentes/ModalRecapJugador.jsx";
 import { ModalRecords } from "./componentes/ModalRecords.jsx";
 import { ModalRotacao } from "./componentes/ModalRotacao.jsx";
 import { ModalSinergia } from "./componentes/ModalSinergia.jsx";
@@ -128,6 +129,7 @@ function VistaLol({ datos, error, datosTft, ahora, abiertos, alternar, abrir, en
   const [configModalCampeones, setConfigModalCampeones] = useState(null);
   const [configModalRecords, setConfigModalRecords] = useState(null);
   const [rotacaoAbierta, setRotacaoAbierta] = useState(false);
+  const [recapDe, setRecapDe] = useState(null);
   const refBotonCampeones = useRef(null);
   const refBotonRecords = useRef(null);
   const refBotonRotacao = useRef(null);
@@ -142,6 +144,15 @@ function VistaLol({ datos, error, datosTft, ahora, abiertos, alternar, abrir, en
     abrir(slug);
     document.getElementById(idBotonAmigo(slug))?.focus({ preventScroll: true });
   };
+  const abrirRecap = (slug) => {
+    setRecapDe({ slug, origen: document.activeElement });
+  };
+  const cerrarRecap = () => {
+    const origen = recapDe?.origen;
+    setRecapDe(null);
+    origen?.focus?.();
+  };
+  const amigoRecap = recapDe && datos.amigos.find((a) => a.slug === recapDe.slug);
 
   // Sin sinergia en el JSON (archivo viejo), el ranking abre las partidas como antes.
   const alElegirRanking = (slug, origen) => {
@@ -181,7 +192,7 @@ function VistaLol({ datos, error, datosTft, ahora, abiertos, alternar, abrir, en
         actualizadoTftMs={isoAMs(datosTft?.actualizado)}
         ddragon={datos.ddragon}
         ahora={ahora}
-        onElegirAmigo={irAAmigo}
+        onElegirAmigo={abrirRecap}
       />
 
       <SeccionEnPartida
@@ -291,6 +302,18 @@ function VistaLol({ datos, error, datosTft, ahora, abiertos, alternar, abrir, en
           ddragon={datos.ddragon}
           campeonesStats={datos.campeones}
           onCerrar={cerrarRotacao}
+        />
+      )}
+      {amigoRecap && (
+        <ModalRecapJugador
+          amigo={amigoRecap}
+          datos={datos}
+          ddragon={datos.ddragon}
+          onCerrar={cerrarRecap}
+          onVerPartidas={(slug) => {
+            setRecapDe(null);
+            irAAmigo(slug);
+          }}
         />
       )}
     </div>
