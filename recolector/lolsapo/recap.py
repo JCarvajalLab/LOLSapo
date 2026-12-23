@@ -274,8 +274,9 @@ def calcular_recap_anual(
 
     anios_encontrados: set[int] = {anio_actual}
     por_anio_slug: dict[int, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
-    for slug, mapa_partidas in registradas.items():
-        for p in mapa_partidas.values():
+    for slug, partidas_amigo in registradas.items():
+        lista = partidas_amigo.values() if isinstance(partidas_amigo, dict) else partidas_amigo
+        for p in lista:
             fecha = p.get("fecha")
             if isinstance(fecha, int) and not isinstance(fecha, bool) and fecha > 0:
                 anio = _anio_de(fecha)
