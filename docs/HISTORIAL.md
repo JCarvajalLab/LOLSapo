@@ -59,4 +59,5 @@
 | `v1.1.0` | 2026-12-22 | **Estado de conexión y TFT en vivo:** Estandarización `develop` + `HISTORIAL.md`, `RIOT_API_KEY_TFT` activa, presencia unificada LoL+TFT con cronómetro `MM:SS` e íconos SVG, tooltips separados y extracción de íconos/rango en vivo de TFT. |
 | `v1.2.0` | 2026-12-22 | **Rutas limpias, 404 y fix Estado de conexión:** Migración a `History API` sin `#`, página 404 animada con paleta LOLSapo, lectura real de `resultado` (`Victoria`/`Derrota`) y `ultima_en_vivo` para modos no indexados como ARAM Caos. |
 | *(en curso)* | 2026-12-22 | **Frecuencia de actualización:** Ajuste de `disparador/` a cada 4 min (`*/4`) y refresco del frontend a 1 min (`60s`). |
-| *(en curso)* | 2026-12-23 | **Card Recap anual ("Mi 2026"):** Bloque `recap` en `recolector/lolsapo/recap.py` (corte anual cada 20 de diciembre) y modal `ModalRecapJugador.jsx` al presionar en **Estado de conexión**. |
+| `v1.3.0` | 2026-12-23 | **Card Recap anual ("Mi 2026"):** Bloque `recap` en `recolector/lolsapo/recap.py` (corte anual cada 20 de diciembre) y modal `ModalRecapJugador.jsx` al presionar en **Estado de conexión**. |
+| *(en curso)* | 2026-12-23 | **Fix `recap.py`:** Soporte para `registradas` en formato `list[dict]` que entrega `recolector.py`. |
