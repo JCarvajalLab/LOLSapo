@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-23T00:01:13Z",
+  "actualizado": "2026-12-23T00:06:18Z",
   "amigos": [
     {
       "actividad": {
@@ -381,7 +381,15 @@
         }
       },
       "estado": "ok",
-      "jugando": null,
+      "jugando": {
+        "campeon_id": 22,
+        "categoria": "normal",
+        "duracion": 0,
+        "inicio": 1797984322906,
+        "modo": "Normal (Reclutamiento)",
+        "partida_id": 1646357053,
+        "queue_id": 400
+      },
       "nombre": "Johnadis",
       "partidas": [
         {
@@ -7196,11 +7204,11 @@
       "seguimiento_desde": 1790972179529,
       "slug": "johnadis-las",
       "tag": "LAS",
-      "ultima_conexion": 1797982591638,
+      "ultima_conexion": 1797984378177,
       "ultima_en_vivo": {
-        "campeon_id": 910,
-        "fecha": 1797982591638,
-        "modo": "ARAM Caos"
+        "campeon_id": 22,
+        "fecha": 1797984378177,
+        "modo": "Normal (Reclutamiento)"
       }
     },
     {
@@ -7590,7 +7598,15 @@
         }
       },
       "estado": "ok",
-      "jugando": null,
+      "jugando": {
+        "campeon_id": 126,
+        "categoria": "normal",
+        "duracion": 0,
+        "inicio": 1797984322906,
+        "modo": "Normal (Reclutamiento)",
+        "partida_id": 1646357053,
+        "queue_id": 400
+      },
       "nombre": "ISkrat",
       "partidas": [
         {
@@ -14385,8 +14401,12 @@
       "seguimiento_desde": 1790972179529,
       "slug": "iskrat-las",
       "tag": "LAS",
-      "ultima_conexion": 1797983866296,
-      "ultima_en_vivo": null
+      "ultima_conexion": 1797984378177,
+      "ultima_en_vivo": {
+        "campeon_id": 126,
+        "fecha": 1797984378177,
+        "modo": "Normal (Reclutamiento)"
+      }
     },
     {
       "actividad": {
@@ -117501,7 +117521,328 @@
       "peor_jugador_semana": []
     }
   },
-  "en_vivo": [],
+  "en_vivo": [
+    {
+      "amigos": [
+        "iskrat-las",
+        "johnadis-las"
+      ],
+      "categoria": "normal",
+      "duracion": 0,
+      "equipos": [
+        {
+          "bloqueos": [
+            119,
+            233,
+            25,
+            62,
+            238
+          ],
+          "equipo": 100,
+          "jugadores": [
+            {
+              "amigo": null,
+              "campeon_id": 86,
+              "equipo": 100,
+              "hechizos": [
+                14,
+                4
+              ],
+              "maestria": {
+                "nivel": 19,
+                "puntos": 181273
+              },
+              "nombre": "estebanelpp#LAS",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 53,
+                "division": "III",
+                "lp": 8,
+                "racha": true,
+                "tier": "GOLD",
+                "victorias": 47,
+                "winrate": 47.0
+              },
+              "runas": {
+                "principal": 8230,
+                "secundaria": 8000
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 8,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                12
+              ],
+              "maestria": {
+                "nivel": 9,
+                "puntos": 71260
+              },
+              "nombre": "MaximoKirchner#669",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 44,
+                "division": "II",
+                "lp": 28,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 51,
+                "winrate": 53.7
+              },
+              "runas": {
+                "principal": 8230,
+                "secundaria": 8000
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 950,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                14
+              ],
+              "maestria": {
+                "nivel": 3,
+                "puntos": 8804
+              },
+              "nombre": "CristinaKirchner#9470",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 82,
+                "division": "III",
+                "lp": 65,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 76,
+                "winrate": 48.1
+              },
+              "runas": {
+                "principal": 8112,
+                "secundaria": 8000
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 60,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                3
+              ],
+              "maestria": {
+                "nivel": 2,
+                "puntos": 2737
+              },
+              "nombre": "Seven Kaynn#LAS",
+              "premade": 1,
+              "premade_partidas": 2,
+              "rango": {
+                "derrotas": 71,
+                "division": "III",
+                "lp": 71,
+                "racha": false,
+                "tier": "EMERALD",
+                "victorias": 78,
+                "winrate": 52.3
+              },
+              "runas": {
+                "principal": 8112,
+                "secundaria": 8200
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 517,
+              "equipo": 100,
+              "hechizos": [
+                11,
+                4
+              ],
+              "maestria": {
+                "nivel": 2,
+                "puntos": 4156
+              },
+              "nombre": "VivaPeron#3465",
+              "premade": 1,
+              "premade_partidas": 2,
+              "rango": {
+                "derrotas": 80,
+                "division": "IV",
+                "lp": 25,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 58,
+                "winrate": 42.0
+              },
+              "runas": {
+                "principal": 8010,
+                "secundaria": 8300
+              }
+            }
+          ]
+        },
+        {
+          "bloqueos": [
+            805,
+            266,
+            64,
+            48,
+            238
+          ],
+          "equipo": 200,
+          "jugadores": [
+            {
+              "amigo": "johnadis-las",
+              "campeon_id": 22,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                1
+              ],
+              "maestria": {
+                "nivel": 10,
+                "puntos": 78959
+              },
+              "nombre": "Johnadis#LAS",
+              "premade": 2,
+              "premade_partidas": 7,
+              "rango": {
+                "derrotas": 11,
+                "division": "II",
+                "lp": 85,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 13,
+                "winrate": 54.2
+              },
+              "runas": {
+                "principal": 8008,
+                "secundaria": 8300
+              }
+            },
+            {
+              "amigo": "iskrat-las",
+              "campeon_id": 126,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                14
+              ],
+              "maestria": {
+                "nivel": 3,
+                "puntos": 8323
+              },
+              "nombre": "ISkrat#LAS",
+              "premade": 2,
+              "premade_partidas": 7,
+              "rango": {
+                "derrotas": 25,
+                "division": "II",
+                "lp": 43,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 22,
+                "winrate": 46.8
+              },
+              "runas": {
+                "principal": 8230,
+                "secundaria": 8300
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 84,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                14
+              ],
+              "maestria": {
+                "nivel": 7,
+                "puntos": 49399
+              },
+              "nombre": "BEN Porito#LAS",
+              "premade": 2,
+              "premade_partidas": 7,
+              "rango": {
+                "derrotas": 4,
+                "division": "I",
+                "lp": 60,
+                "racha": false,
+                "tier": "SILVER",
+                "victorias": 1,
+                "winrate": 20.0
+              },
+              "runas": {
+                "principal": 8112,
+                "secundaria": 8200
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 14,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                11
+              ],
+              "maestria": {
+                "nivel": 2,
+                "puntos": 2646
+              },
+              "nombre": "horadric cube#LAS",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 244,
+                "division": null,
+                "lp": 9,
+                "racha": false,
+                "tier": "MASTER",
+                "victorias": 277,
+                "winrate": 53.2
+              },
+              "runas": {
+                "principal": 8437,
+                "secundaria": 8000
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 16,
+              "equipo": 200,
+              "hechizos": [
+                7,
+                4
+              ],
+              "maestria": {
+                "nivel": 0,
+                "puntos": 0
+              },
+              "nombre": "V4n33121#9369",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": null,
+              "runas": {
+                "principal": 8214,
+                "secundaria": 8400
+              }
+            }
+          ]
+        }
+      ],
+      "id": 1646357053,
+      "inicio": 1797984322906,
+      "modo": "Normal (Reclutamiento)",
+      "queue_id": 400
+    }
+  ],
   "ranking": [
     {
       "criterio": "rango",
