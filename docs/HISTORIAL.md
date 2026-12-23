@@ -37,9 +37,7 @@
 ## 3. Próximo a realizar
 
 - **En `develop` (listo para PR a `main`):**
-  - **Rutas limpias sin `#` (`History API`):** `/LOLSapo/`, `/LOLSapo/tft` y `/LOLSapo/amigo/<slug>` (en local `/`, `/tft`, `/amigo/<slug>`), con `BASE_URL` en assets/JSONs, generación automática de `dist/tft/index.html` y `dist/404.html` en `vite.config.js` y compatibilidad con enlaces `#/` previos.
-  - **Página 404 animada (`PaginaNoEncontrada.jsx`):** diseño de fantasmas animados adaptado a la paleta oscura de LOLSapo (`sapo` `#f5b83d` + `ranked` `#5ab4e6`), sin estilos inline por CSP.
-  - **Estado de conexión (`recolector.py` + `SeccionConexion.jsx`):** lectura correcta de `resultado` (`victoria`/`derrota`/`remake`) y persistencia de `ultima_en_vivo` para mostrar el último modo/campeón visto en vivo (como ARAM Caos, no indexado por Riot en `match-v5`).
+  - **Card Recap anual ("Mi 2026"):** al hacer clic en cualquier jugador de **Estado de conexión**, se abre un modal sin marco externo doble (`sinMarco` en `Dialogo.jsx`) con el Splash Art de su campeón más jugado de fondo, puesto `#1`–`#5`, liga/LP, partidas, KDA medio, horas en partida, mejor día, **peor día** (en rojo), mejor racha, récord de daño, promedios, multikills, mejor dúo, *Tu campeón (más jugado)*, *Mejor winrate (mín. 10 partidas)* y botón *"Ver últimas partidas"*. La nueva edición anual se libera automáticamente cada **20 de diciembre** (`America/Santiago`), manteniendo las ediciones previas en el selector.
 - **Siguiente:** Definir e implementar la fase de mejoras de **TFT** aprovechando `RIOT_API_KEY_TFT` (detalle de partida de 8 jugadores, estadísticas de unidades/rasgos, métricas anuales), prototipando primero en `localhost`.
 
 ---
@@ -61,3 +59,4 @@
 | `v1.1.0` | 2026-12-22 | **Estado de conexión y TFT en vivo:** Estandarización `develop` + `HISTORIAL.md`, `RIOT_API_KEY_TFT` activa, presencia unificada LoL+TFT con cronómetro `MM:SS` e íconos SVG, tooltips separados y extracción de íconos/rango en vivo de TFT. |
 | `v1.2.0` | 2026-12-22 | **Rutas limpias, 404 y fix Estado de conexión:** Migración a `History API` sin `#`, página 404 animada con paleta LOLSapo, lectura real de `resultado` (`Victoria`/`Derrota`) y `ultima_en_vivo` para modos no indexados como ARAM Caos. |
 | *(en curso)* | 2026-12-22 | **Frecuencia de actualización:** Ajuste de `disparador/` a cada 4 min (`*/4`) y refresco del frontend a 1 min (`60s`). |
+| *(en curso)* | 2026-12-23 | **Card Recap anual ("Mi 2026"):** Bloque `recap` en `recolector/lolsapo/recap.py` (corte anual cada 20 de diciembre) y modal `ModalRecapJugador.jsx` al presionar en **Estado de conexión**. |
