@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-22T23:56:13Z",
+  "actualizado": "2026-12-23T00:01:13Z",
   "amigos": [
     {
       "actividad": {
@@ -7498,6 +7498,13 @@
           "partidas": 1,
           "remakes": 0,
           "victorias": 1
+        },
+        "2026-12-22": {
+          "derrotas": 0,
+          "duracion": 672,
+          "partidas": 1,
+          "remakes": 0,
+          "victorias": 1
         }
       },
       "error": null,
@@ -7512,10 +7519,10 @@
           },
           "normal": {
             "derrotas": 156,
-            "partidas": 326,
+            "partidas": 327,
             "remakes": 9,
-            "victorias": 161,
-            "winrate": 50.8
+            "victorias": 162,
+            "winrate": 50.9
           },
           "otros": {
             "derrotas": 23,
@@ -7537,11 +7544,11 @@
             "categoria": "normal",
             "derrotas": 156,
             "nombre": "Normal (Reclutamiento)",
-            "partidas": 326,
+            "partidas": 327,
             "queue_id": 400,
             "remakes": 9,
-            "victorias": 161,
-            "winrate": 50.8
+            "victorias": 162,
+            "winrate": 50.9
           },
           {
             "categoria": "otros",
@@ -7576,24 +7583,678 @@
         ],
         "total": {
           "derrotas": 214,
-          "partidas": 450,
+          "partidas": 451,
           "remakes": 11,
-          "victorias": 225,
-          "winrate": 51.3
+          "victorias": 226,
+          "winrate": 51.4
         }
       },
       "estado": "ok",
-      "jugando": {
-        "campeon_id": 79,
-        "categoria": "normal",
-        "duracion": 461,
-        "inicio": 1797983164021,
-        "modo": "Normal (Reclutamiento)",
-        "partida_id": 1646350569,
-        "queue_id": 400
-      },
+      "jugando": null,
       "nombre": "ISkrat",
       "partidas": [
+        {
+          "asesinatos": 1,
+          "asistencias": 1,
+          "campeon": "Gragas",
+          "campeon_id": 79,
+          "categoria": "normal",
+          "cs": 65,
+          "curva_oro": [
+            0,
+            -5,
+            6,
+            -275,
+            199,
+            164,
+            697,
+            661,
+            361,
+            -933,
+            -611,
+            -134,
+            -102
+          ],
+          "danio": 5121,
+          "danio_objetivos": 627,
+          "danio_recibido": 5416,
+          "doblekills": 0,
+          "duracion": 672,
+          "equipo": 100,
+          "equipos": {
+            "100": {
+              "baneos": [
+                805,
+                266,
+                31,
+                51,
+                111
+              ],
+              "barones": 0,
+              "dragones": 1,
+              "heraldos": 0,
+              "inhibidores": 0,
+              "larvas": 1,
+              "torres": 0,
+              "victoria": true
+            },
+            "200": {
+              "baneos": [
+                19,
+                875,
+                555,
+                157,
+                51
+              ],
+              "barones": 0,
+              "dragones": 0,
+              "heraldos": 0,
+              "inhibidores": 0,
+              "larvas": 2,
+              "torres": 0,
+              "victoria": false
+            }
+          },
+          "fecha": 1797983866296,
+          "hechizos": [
+            4,
+            14
+          ],
+          "id": "LA2_1646350569",
+          "items": [
+            1056,
+            3802,
+            3145,
+            0,
+            0,
+            0,
+            3340
+          ],
+          "modo": "Normal (Reclutamiento)",
+          "muertes": 2,
+          "nivel": 8,
+          "oro": 3372,
+          "participacion": 22,
+          "participantes": [
+            {
+              "amigo": "iskrat-las",
+              "asesinatos": 1,
+              "asistencias": 1,
+              "campeon_id": 79,
+              "cs": 65,
+              "danio": 5121,
+              "danio_objetivos": 627,
+              "danio_recibido": 5416,
+              "doblekills": 0,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                14
+              ],
+              "items": [
+                1056,
+                3802,
+                3145,
+                0,
+                0,
+                0,
+                3340
+              ],
+              "muertes": 2,
+              "nivel": 8,
+              "nombre": "ISkrat#LAS",
+              "oro": 3372,
+              "pentakills": 0,
+              "posicion": "TOP",
+              "quadrakills": 0,
+              "racha_asesinatos": 0,
+              "runas": {
+                "fragmentos": [
+                  5008,
+                  5008,
+                  5001
+                ],
+                "primarias": [
+                  8112,
+                  8143,
+                  8140,
+                  8106
+                ],
+                "principal": 8112,
+                "secundaria": 8200,
+                "secundarias": [
+                  8226,
+                  8237
+                ]
+              },
+              "tiempo_vivo": 438,
+              "triplekills": 0,
+              "vision": 7
+            },
+            {
+              "amigo": null,
+              "asesinatos": 5,
+              "asistencias": 2,
+              "campeon_id": 122,
+              "cs": 70,
+              "danio": 3857,
+              "danio_objetivos": 9461,
+              "danio_recibido": 8433,
+              "doblekills": 1,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                11
+              ],
+              "items": [
+                3142,
+                1102,
+                0,
+                0,
+                3009,
+                0,
+                3340
+              ],
+              "muertes": 1,
+              "nivel": 8,
+              "nombre": "Sofovych#TOP",
+              "oro": 5350,
+              "pentakills": 0,
+              "posicion": "JUNGLE",
+              "quadrakills": 0,
+              "racha_asesinatos": 5,
+              "runas": {
+                "fragmentos": [
+                  5005,
+                  5008,
+                  5001
+                ],
+                "primarias": [
+                  8230,
+                  8275,
+                  8234,
+                  8232
+                ],
+                "principal": 8230,
+                "secundaria": 8000,
+                "secundarias": [
+                  9104,
+                  9111
+                ]
+              },
+              "tiempo_vivo": 512,
+              "triplekills": 0,
+              "vision": 9
+            },
+            {
+              "amigo": null,
+              "asesinatos": 1,
+              "asistencias": 0,
+              "campeon_id": 84,
+              "cs": 63,
+              "danio": 4589,
+              "danio_objetivos": 0,
+              "danio_recibido": 3789,
+              "doblekills": 0,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                14
+              ],
+              "items": [
+                3145,
+                1053,
+                0,
+                0,
+                0,
+                0,
+                3340
+              ],
+              "muertes": 0,
+              "nivel": 9,
+              "nombre": "BEN Porito#LAS",
+              "oro": 3274,
+              "pentakills": 0,
+              "posicion": "MIDDLE",
+              "quadrakills": 0,
+              "racha_asesinatos": 0,
+              "runas": {
+                "fragmentos": [
+                  5008,
+                  5008,
+                  5001
+                ],
+                "primarias": [
+                  8112,
+                  8143,
+                  8140,
+                  8106
+                ],
+                "principal": 8112,
+                "secundaria": 8200,
+                "secundarias": [
+                  8275,
+                  8237
+                ]
+              },
+              "tiempo_vivo": 0,
+              "triplekills": 0,
+              "vision": 2
+            },
+            {
+              "amigo": null,
+              "asesinatos": 2,
+              "asistencias": 3,
+              "campeon_id": 202,
+              "cs": 81,
+              "danio": 3697,
+              "danio_objetivos": 3180,
+              "danio_recibido": 3582,
+              "doblekills": 1,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                21
+              ],
+              "items": [
+                6697,
+                0,
+                2031,
+                2055,
+                1120,
+                1001,
+                3340
+              ],
+              "muertes": 1,
+              "nivel": 8,
+              "nombre": "WTD foll4abuel4s#LAS",
+              "oro": 4552,
+              "pentakills": 0,
+              "posicion": "BOTTOM",
+              "quadrakills": 0,
+              "racha_asesinatos": 2,
+              "runas": {
+                "fragmentos": [
+                  5008,
+                  5008,
+                  5011
+                ],
+                "primarias": [
+                  8021,
+                  8009,
+                  9103,
+                  8017
+                ],
+                "principal": 8021,
+                "secundaria": 8300,
+                "secundarias": [
+                  8321,
+                  8347
+                ]
+              },
+              "tiempo_vivo": 394,
+              "triplekills": 0,
+              "vision": 1
+            },
+            {
+              "amigo": null,
+              "asesinatos": 0,
+              "asistencias": 3,
+              "campeon_id": 78,
+              "cs": 19,
+              "danio": 2362,
+              "danio_objetivos": 91,
+              "danio_recibido": 4536,
+              "doblekills": 0,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                14
+              ],
+              "items": [
+                3866,
+                2003,
+                3066,
+                1031,
+                0,
+                0,
+                3364
+              ],
+              "muertes": 2,
+              "nivel": 6,
+              "nombre": "1000soluciones#gaga",
+              "oro": 2872,
+              "pentakills": 0,
+              "posicion": "UTILITY",
+              "quadrakills": 0,
+              "racha_asesinatos": 0,
+              "runas": {
+                "fragmentos": [
+                  5008,
+                  5008,
+                  5001
+                ],
+                "primarias": [
+                  8439,
+                  8463,
+                  8473,
+                  8242
+                ],
+                "principal": 8439,
+                "secundaria": 8300,
+                "secundarias": [
+                  8347,
+                  8306
+                ]
+              },
+              "tiempo_vivo": 386,
+              "triplekills": 0,
+              "vision": 19
+            },
+            {
+              "amigo": null,
+              "asesinatos": 3,
+              "asistencias": 0,
+              "campeon_id": 39,
+              "cs": 95,
+              "danio": 5453,
+              "danio_objetivos": 0,
+              "danio_recibido": 7995,
+              "doblekills": 1,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                12
+              ],
+              "items": [
+                1055,
+                3153,
+                0,
+                0,
+                1001,
+                0,
+                3340
+              ],
+              "muertes": 2,
+              "nivel": 9,
+              "nombre": "Veldanava#LAS",
+              "oro": 4974,
+              "pentakills": 0,
+              "posicion": "TOP",
+              "quadrakills": 0,
+              "racha_asesinatos": 2,
+              "runas": {
+                "fragmentos": [
+                  5005,
+                  5008,
+                  5013
+                ],
+                "primarias": [
+                  8010,
+                  9111,
+                  9104,
+                  8299
+                ],
+                "principal": 8010,
+                "secundaria": 8400,
+                "secundarias": [
+                  8451,
+                  8444
+                ]
+              },
+              "tiempo_vivo": 322,
+              "triplekills": 0,
+              "vision": 1
+            },
+            {
+              "amigo": null,
+              "asesinatos": 0,
+              "asistencias": 3,
+              "campeon_id": 246,
+              "cs": 76,
+              "danio": 2207,
+              "danio_objetivos": 2559,
+              "danio_recibido": 6582,
+              "doblekills": 0,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                11
+              ],
+              "items": [
+                6699,
+                2022,
+                1102,
+                0,
+                2422,
+                0,
+                3340
+              ],
+              "muertes": 1,
+              "nivel": 8,
+              "nombre": "Desayuno#ICE",
+              "oro": 3920,
+              "pentakills": 0,
+              "posicion": "JUNGLE",
+              "quadrakills": 0,
+              "racha_asesinatos": 0,
+              "runas": {
+                "fragmentos": [
+                  5008,
+                  5008,
+                  5001
+                ],
+                "primarias": [
+                  8369,
+                  8304,
+                  8313,
+                  8347
+                ],
+                "principal": 8369,
+                "secundaria": 8100,
+                "secundarias": [
+                  8143,
+                  8106
+                ]
+              },
+              "tiempo_vivo": 412,
+              "triplekills": 0,
+              "vision": 11
+            },
+            {
+              "amigo": null,
+              "asesinatos": 0,
+              "asistencias": 2,
+              "campeon_id": 8,
+              "cs": 100,
+              "danio": 3889,
+              "danio_objetivos": 984,
+              "danio_recibido": 5531,
+              "doblekills": 0,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                6
+              ],
+              "items": [
+                1056,
+                0,
+                4646,
+                0,
+                0,
+                1001,
+                3340
+              ],
+              "muertes": 1,
+              "nivel": 9,
+              "nombre": "Maykiii12#0001",
+              "oro": 3893,
+              "pentakills": 0,
+              "posicion": "MIDDLE",
+              "quadrakills": 0,
+              "racha_asesinatos": 0,
+              "runas": {
+                "fragmentos": [
+                  5007,
+                  5008,
+                  5001
+                ],
+                "primarias": [
+                  8230,
+                  8275,
+                  8210,
+                  8236
+                ],
+                "principal": 8230,
+                "secundaria": 8000,
+                "secundarias": [
+                  8299,
+                  9105
+                ]
+              },
+              "tiempo_vivo": 643,
+              "triplekills": 0,
+              "vision": 6
+            },
+            {
+              "amigo": null,
+              "asesinatos": 2,
+              "asistencias": 1,
+              "campeon_id": 110,
+              "cs": 53,
+              "danio": 3904,
+              "danio_objetivos": 0,
+              "danio_recibido": 3916,
+              "doblekills": 0,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                21
+              ],
+              "items": [
+                1055,
+                3006,
+                1053,
+                1043,
+                0,
+                0,
+                3340
+              ],
+              "muertes": 3,
+              "nivel": 6,
+              "nombre": "JOVO32#JOVO",
+              "oro": 3563,
+              "pentakills": 0,
+              "posicion": "BOTTOM",
+              "quadrakills": 0,
+              "racha_asesinatos": 0,
+              "runas": {
+                "fragmentos": [
+                  5005,
+                  5008,
+                  5001
+                ],
+                "primarias": [
+                  8005,
+                  9111,
+                  9104,
+                  8014
+                ],
+                "principal": 8005,
+                "secundaria": 8100,
+                "secundarias": [
+                  8139,
+                  8135
+                ]
+              },
+              "tiempo_vivo": 223,
+              "triplekills": 0,
+              "vision": 4
+            },
+            {
+              "amigo": null,
+              "asesinatos": 1,
+              "asistencias": 2,
+              "campeon_id": 147,
+              "cs": 20,
+              "danio": 3358,
+              "danio_objetivos": 0,
+              "danio_recibido": 3166,
+              "doblekills": 0,
+              "equipo": 200,
+              "hechizos": [
+                3,
+                4
+              ],
+              "items": [
+                3866,
+                2508,
+                1052,
+                1028,
+                1001,
+                0,
+                3364
+              ],
+              "muertes": 2,
+              "nivel": 6,
+              "nombre": "Seonghwa#NAMI",
+              "oro": 3172,
+              "pentakills": 0,
+              "posicion": "UTILITY",
+              "quadrakills": 0,
+              "racha_asesinatos": 0,
+              "runas": {
+                "fragmentos": [
+                  5007,
+                  5010,
+                  5001
+                ],
+                "primarias": [
+                  8112,
+                  8126,
+                  8140,
+                  8106
+                ],
+                "principal": 8112,
+                "secundaria": 8200,
+                "secundarias": [
+                  8224,
+                  8237
+                ]
+              },
+              "tiempo_vivo": 394,
+              "triplekills": 0,
+              "vision": 18
+            }
+          ],
+          "pentakills": 0,
+          "quadrakills": 0,
+          "queue_id": 400,
+          "racha_asesinatos": 0,
+          "resultado": "victoria",
+          "runas": {
+            "fragmentos": [
+              5008,
+              5008,
+              5001
+            ],
+            "primarias": [
+              8112,
+              8143,
+              8140,
+              8106
+            ],
+            "principal": 8112,
+            "secundaria": 8200,
+            "secundarias": [
+              8226,
+              8237
+            ]
+          },
+          "tiempo_vivo": 438,
+          "triplekills": 0,
+          "vision": 7
+        },
         {
           "asesinatos": 9,
           "asistencias": 19,
@@ -13696,688 +14357,6 @@
           "tiempo_vivo": 0,
           "triplekills": 0,
           "vision": 10
-        },
-        {
-          "asesinatos": 10,
-          "asistencias": 15,
-          "campeon": "Ziggs",
-          "campeon_id": 115,
-          "categoria": "normal",
-          "cs": 199,
-          "curva_oro": [
-            0,
-            0,
-            -12,
-            648,
-            -27,
-            -460,
-            -227,
-            -326,
-            -655,
-            -346,
-            -1177,
-            -787,
-            -411,
-            -1834,
-            -1087,
-            -1747,
-            -3181,
-            -4262,
-            -5400,
-            -6522,
-            -3539,
-            -4598,
-            -4693,
-            -4867,
-            -4947,
-            -6030,
-            -7292,
-            -8080,
-            -7845,
-            -7690,
-            -7798,
-            -7827,
-            -8626,
-            -9933
-          ],
-          "danio": 53844,
-          "danio_objetivos": 19951,
-          "danio_recibido": 13617,
-          "doblekills": 1,
-          "duracion": 1974,
-          "equipo": 200,
-          "equipos": {
-            "100": {
-              "baneos": [
-                64,
-                238,
-                117,
-                161
-              ],
-              "barones": 0,
-              "dragones": 3,
-              "heraldos": 0,
-              "inhibidores": 0,
-              "larvas": 0,
-              "torres": 2,
-              "victoria": false
-            },
-            "200": {
-              "baneos": [
-                31,
-                805,
-                904,
-                145,
-                51
-              ],
-              "barones": 1,
-              "dragones": 2,
-              "heraldos": 1,
-              "inhibidores": 3,
-              "larvas": 3,
-              "torres": 9,
-              "victoria": true
-            }
-          },
-          "fecha": 1793422672466,
-          "hechizos": [
-            4,
-            12
-          ],
-          "id": "LA2_1634340196",
-          "items": [
-            3089,
-            4645,
-            6655,
-            4646,
-            1052,
-            0,
-            3340
-          ],
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 2,
-          "nivel": 16,
-          "oro": 15341,
-          "participacion": 69,
-          "participantes": [
-            {
-              "amigo": null,
-              "asesinatos": 0,
-              "asistencias": 6,
-              "campeon_id": 14,
-              "cs": 163,
-              "danio": 12891,
-              "danio_objetivos": 5657,
-              "danio_recibido": 63629,
-              "doblekills": 0,
-              "equipo": 100,
-              "hechizos": [
-                21,
-                4
-              ],
-              "items": [
-                6657,
-                3121,
-                3009,
-                8020,
-                3070,
-                0,
-                3340
-              ],
-              "muertes": 8,
-              "nivel": 17,
-              "nombre": "Noc Peronista#peron",
-              "oro": 9633,
-              "pentakills": 0,
-              "posicion": "TOP",
-              "quadrakills": 0,
-              "racha_asesinatos": 0,
-              "runas": {
-                "fragmentos": [
-                  5007,
-                  5010,
-                  5011
-                ],
-                "primarias": [
-                  8437,
-                  8401,
-                  8444,
-                  8451
-                ],
-                "principal": 8437,
-                "secundaria": 8300,
-                "secundarias": [
-                  8321,
-                  8347
-                ]
-              },
-              "tiempo_vivo": 405,
-              "triplekills": 0,
-              "vision": 36
-            },
-            {
-              "amigo": null,
-              "asesinatos": 7,
-              "asistencias": 6,
-              "campeon_id": 28,
-              "cs": 168,
-              "danio": 16427,
-              "danio_objetivos": 23539,
-              "danio_recibido": 34974,
-              "doblekills": 0,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                11
-              ],
-              "items": [
-                3100,
-                3089,
-                4645,
-                0,
-                1082,
-                3020,
-                3364
-              ],
-              "muertes": 8,
-              "nivel": 15,
-              "nombre": "kNuXo#knuxo",
-              "oro": 12025,
-              "pentakills": 0,
-              "posicion": "JUNGLE",
-              "quadrakills": 0,
-              "racha_asesinatos": 3,
-              "runas": {
-                "fragmentos": [
-                  5008,
-                  5008,
-                  5001
-                ],
-                "primarias": [
-                  8128,
-                  8143,
-                  8140,
-                  8105
-                ],
-                "principal": 8128,
-                "secundaria": 8200,
-                "secundarias": [
-                  8233,
-                  8236
-                ]
-              },
-              "tiempo_vivo": 572,
-              "triplekills": 0,
-              "vision": 16
-            },
-            {
-              "amigo": null,
-              "asesinatos": 5,
-              "asistencias": 4,
-              "campeon_id": 112,
-              "cs": 244,
-              "danio": 27394,
-              "danio_objetivos": 6384,
-              "danio_recibido": 31220,
-              "doblekills": 0,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                12
-              ],
-              "items": [
-                1058,
-                2421,
-                3175,
-                4646,
-                8010,
-                2503,
-                3363
-              ],
-              "muertes": 8,
-              "nivel": 16,
-              "nombre": "skirk#912",
-              "oro": 13296,
-              "pentakills": 0,
-              "posicion": "MIDDLE",
-              "quadrakills": 0,
-              "racha_asesinatos": 2,
-              "runas": {
-                "fragmentos": [
-                  5005,
-                  5008,
-                  5011
-                ],
-                "primarias": [
-                  8992,
-                  8226,
-                  8234,
-                  8237
-                ],
-                "principal": 8992,
-                "secundaria": 8000,
-                "secundarias": [
-                  8017,
-                  9105
-                ]
-              },
-              "tiempo_vivo": 331,
-              "triplekills": 0,
-              "vision": 33
-            },
-            {
-              "amigo": null,
-              "asesinatos": 4,
-              "asistencias": 2,
-              "campeon_id": 236,
-              "cs": 270,
-              "danio": 14573,
-              "danio_objetivos": 4791,
-              "danio_recibido": 24276,
-              "doblekills": 0,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                21
-              ],
-              "items": [
-                1086,
-                3508,
-                6675,
-                3031,
-                1018,
-                3035,
-                3340
-              ],
-              "muertes": 4,
-              "nivel": 15,
-              "nombre": "Venti#GK1",
-              "oro": 13272,
-              "pentakills": 0,
-              "posicion": "BOTTOM",
-              "quadrakills": 0,
-              "racha_asesinatos": 2,
-              "runas": {
-                "fragmentos": [
-                  5005,
-                  5008,
-                  5001
-                ],
-                "primarias": [
-                  8005,
-                  8009,
-                  9103,
-                  8014
-                ],
-                "principal": 8005,
-                "secundaria": 8300,
-                "secundarias": [
-                  8345,
-                  8304
-                ]
-              },
-              "tiempo_vivo": 754,
-              "triplekills": 0,
-              "vision": 11
-            },
-            {
-              "amigo": null,
-              "asesinatos": 0,
-              "asistencias": 8,
-              "campeon_id": 902,
-              "cs": 32,
-              "danio": 3788,
-              "danio_objetivos": 686,
-              "danio_recibido": 23547,
-              "doblekills": 0,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                7
-              ],
-              "items": [
-                3870,
-                3504,
-                6617,
-                3158,
-                3114,
-                3114,
-                3364
-              ],
-              "muertes": 8,
-              "nivel": 13,
-              "nombre": "Arlecchino#CARP",
-              "oro": 7633,
-              "pentakills": 0,
-              "posicion": "UTILITY",
-              "quadrakills": 0,
-              "racha_asesinatos": 0,
-              "runas": {
-                "fragmentos": [
-                  5007,
-                  5008,
-                  5001
-                ],
-                "primarias": [
-                  8214,
-                  8226,
-                  8210,
-                  8237
-                ],
-                "principal": 8214,
-                "secundaria": 8400,
-                "secundarias": [
-                  8473,
-                  8453
-                ]
-              },
-              "tiempo_vivo": 399,
-              "triplekills": 0,
-              "vision": 87
-            },
-            {
-              "amigo": "johnadis-las",
-              "asesinatos": 2,
-              "asistencias": 7,
-              "campeon_id": 799,
-              "cs": 165,
-              "danio": 21842,
-              "danio_objetivos": 13460,
-              "danio_recibido": 25251,
-              "doblekills": 0,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                12
-              ],
-              "items": [
-                6692,
-                3047,
-                3067,
-                1036,
-                3161,
-                1028,
-                3363
-              ],
-              "muertes": 4,
-              "nivel": 17,
-              "nombre": "Johnadis#LAS",
-              "oro": 10508,
-              "pentakills": 0,
-              "posicion": "TOP",
-              "quadrakills": 0,
-              "racha_asesinatos": 2,
-              "runas": {
-                "fragmentos": [
-                  5008,
-                  5008,
-                  5011
-                ],
-                "primarias": [
-                  8437,
-                  8401,
-                  8444,
-                  8451
-                ],
-                "principal": 8437,
-                "secundaria": 8100,
-                "secundarias": [
-                  8143,
-                  8106
-                ]
-              },
-              "tiempo_vivo": 472,
-              "triplekills": 0,
-              "vision": 42
-            },
-            {
-              "amigo": "big-gato-las",
-              "asesinatos": 16,
-              "asistencias": 4,
-              "campeon_id": 60,
-              "cs": 229,
-              "danio": 37652,
-              "danio_objetivos": 45782,
-              "danio_recibido": 26475,
-              "doblekills": 0,
-              "equipo": 200,
-              "hechizos": [
-                11,
-                4
-              ],
-              "items": [
-                4646,
-                3100,
-                1058,
-                3020,
-                4645,
-                3157,
-                3364
-              ],
-              "muertes": 1,
-              "nivel": 18,
-              "nombre": "Big Gato#LAS",
-              "oro": 16758,
-              "pentakills": 0,
-              "posicion": "JUNGLE",
-              "quadrakills": 0,
-              "racha_asesinatos": 8,
-              "runas": {
-                "fragmentos": [
-                  5005,
-                  5008,
-                  5001
-                ],
-                "primarias": [
-                  8128,
-                  8126,
-                  8140,
-                  8105
-                ],
-                "principal": 8128,
-                "secundaria": 8000,
-                "secundarias": [
-                  8014,
-                  9111
-                ]
-              },
-              "tiempo_vivo": 1160,
-              "triplekills": 0,
-              "vision": 29
-            },
-            {
-              "amigo": "nic-las",
-              "asesinatos": 6,
-              "asistencias": 11,
-              "campeon_id": 90,
-              "cs": 239,
-              "danio": 29352,
-              "danio_objetivos": 6569,
-              "danio_recibido": 19667,
-              "doblekills": 1,
-              "equipo": 200,
-              "hechizos": [
-                12,
-                4
-              ],
-              "items": [
-                1056,
-                2503,
-                3116,
-                3175,
-                3089,
-                1052,
-                3340
-              ],
-              "muertes": 6,
-              "nivel": 17,
-              "nombre": "Nicø#LAS",
-              "oro": 13199,
-              "pentakills": 0,
-              "posicion": "MIDDLE",
-              "quadrakills": 0,
-              "racha_asesinatos": 3,
-              "runas": {
-                "fragmentos": [
-                  5008,
-                  5008,
-                  5001
-                ],
-                "primarias": [
-                  8992,
-                  8226,
-                  8210,
-                  8236
-                ],
-                "principal": 8992,
-                "secundaria": 8300,
-                "secundarias": [
-                  8304,
-                  8347
-                ]
-              },
-              "tiempo_vivo": 483,
-              "triplekills": 0,
-              "vision": 30
-            },
-            {
-              "amigo": "iskrat-las",
-              "asesinatos": 10,
-              "asistencias": 15,
-              "campeon_id": 115,
-              "cs": 199,
-              "danio": 53844,
-              "danio_objetivos": 19951,
-              "danio_recibido": 13617,
-              "doblekills": 1,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                12
-              ],
-              "items": [
-                3089,
-                4645,
-                6655,
-                4646,
-                1052,
-                0,
-                3340
-              ],
-              "muertes": 2,
-              "nivel": 16,
-              "nombre": "ISkrat#LAS",
-              "oro": 15341,
-              "pentakills": 0,
-              "posicion": "BOTTOM",
-              "quadrakills": 0,
-              "racha_asesinatos": 4,
-              "runas": {
-                "fragmentos": [
-                  5008,
-                  5008,
-                  5001
-                ],
-                "primarias": [
-                  8229,
-                  8226,
-                  8210,
-                  8237
-                ],
-                "principal": 8229,
-                "secundaria": 8000,
-                "secundarias": [
-                  8014,
-                  8009
-                ]
-              },
-              "tiempo_vivo": 1167,
-              "triplekills": 0,
-              "vision": 40
-            },
-            {
-              "amigo": "gralmogeko-las",
-              "asesinatos": 2,
-              "asistencias": 14,
-              "campeon_id": 111,
-              "cs": 52,
-              "danio": 13302,
-              "danio_objetivos": 3966,
-              "danio_recibido": 17680,
-              "doblekills": 0,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                14
-              ],
-              "items": [
-                1057,
-                3190,
-                3876,
-                3158,
-                3070,
-                4005,
-                3364
-              ],
-              "muertes": 3,
-              "nivel": 14,
-              "nombre": "GralMogeko#LAS",
-              "oro": 9986,
-              "pentakills": 0,
-              "posicion": "UTILITY",
-              "quadrakills": 0,
-              "racha_asesinatos": 0,
-              "runas": {
-                "fragmentos": [
-                  5007,
-                  5001,
-                  5001
-                ],
-                "primarias": [
-                  8439,
-                  8401,
-                  8473,
-                  8242
-                ],
-                "principal": 8439,
-                "secundaria": 8300,
-                "secundarias": [
-                  8347,
-                  8306
-                ]
-              },
-              "tiempo_vivo": 869,
-              "triplekills": 0,
-              "vision": 94
-            }
-          ],
-          "pentakills": 0,
-          "quadrakills": 0,
-          "queue_id": 400,
-          "racha_asesinatos": 4,
-          "resultado": "victoria",
-          "runas": {
-            "fragmentos": [
-              5008,
-              5008,
-              5001
-            ],
-            "primarias": [
-              8229,
-              8226,
-              8210,
-              8237
-            ],
-            "principal": 8229,
-            "secundaria": 8000,
-            "secundarias": [
-              8014,
-              8009
-            ]
-          },
-          "tiempo_vivo": 1167,
-          "triplekills": 0,
-          "vision": 40
         }
       ],
       "perfil": {
@@ -14406,12 +14385,8 @@
       "seguimiento_desde": 1790972179529,
       "slug": "iskrat-las",
       "tag": "LAS",
-      "ultima_conexion": 1797983773606,
-      "ultima_en_vivo": {
-        "campeon_id": 79,
-        "fecha": 1797983773606,
-        "modo": "Normal (Reclutamiento)"
-      }
+      "ultima_conexion": 1797983866296,
+      "ultima_en_vivo": null
     },
     {
       "actividad": {
@@ -35959,7 +35934,7 @@
             "amigo_principal": "iskrat-las",
             "amigos": [
               {
-                "partidas": 37,
+                "partidas": 38,
                 "slug": "iskrat-las"
               },
               {
@@ -35973,20 +35948,20 @@
             ],
             "campeon": "Gragas",
             "campeon_id": 79,
-            "cs": 7990,
+            "cs": 8055,
             "cs_minuto": 5.9,
-            "cs_promedio": 170.0,
-            "danio_promedio": 21500,
+            "cs_promedio": 167.8,
+            "danio_promedio": 21159,
             "derrotas": 23,
-            "kda": 2.41,
-            "partidas": 47,
+            "kda": 2.4,
+            "partidas": 48,
             "promedio_kda": {
-              "asesinatos": 4.9,
-              "asistencias": 6.7,
-              "muertes": 4.8
+              "asesinatos": 4.8,
+              "asistencias": 6.6,
+              "muertes": 4.7
             },
-            "victorias": 24,
-            "winrate": 51.1
+            "victorias": 25,
+            "winrate": 52.1
           },
           {
             "amigo_principal": "gralmogeko-las",
@@ -43991,7 +43966,7 @@
               "amigo_principal": "iskrat-las",
               "amigos": [
                 {
-                  "partidas": 35,
+                  "partidas": 36,
                   "slug": "iskrat-las"
                 },
                 {
@@ -44005,20 +43980,20 @@
               ],
               "campeon": "Gragas",
               "campeon_id": 79,
-              "cs": 6896,
+              "cs": 6961,
               "cs_minuto": 6.0,
-              "cs_promedio": 168.2,
-              "danio_promedio": 20294,
+              "cs_promedio": 165.7,
+              "danio_promedio": 19932,
               "derrotas": 20,
-              "kda": 2.39,
-              "partidas": 41,
+              "kda": 2.37,
+              "partidas": 42,
               "promedio_kda": {
-                "asesinatos": 4.6,
-                "asistencias": 6.0,
-                "muertes": 4.5
+                "asesinatos": 4.5,
+                "asistencias": 5.9,
+                "muertes": 4.4
               },
-              "victorias": 21,
-              "winrate": 51.2
+              "victorias": 22,
+              "winrate": 52.4
             },
             {
               "amigo_principal": "iskrat-las",
@@ -46593,11 +46568,11 @@
           },
           "TOP": {
             "derrotas": 181,
-            "partidas": 393,
+            "partidas": 394,
             "porcentaje": 26.6,
             "posicion": "TOP",
-            "victorias": 212,
-            "winrate": 53.9
+            "victorias": 213,
+            "winrate": 54.1
           },
           "UTILITY": {
             "derrotas": 102,
@@ -46609,17 +46584,69 @@
           }
         },
         "total_derrotas": 719,
-        "total_partidas": 1495,
-        "total_victorias": 776,
+        "total_partidas": 1496,
+        "total_victorias": 777,
         "winrate": 51.9
       },
       "dias_30": {
-        "campeones": [],
+        "campeones": [
+          {
+            "amigo_principal": "iskrat-las",
+            "amigos": [
+              {
+                "partidas": 1,
+                "slug": "iskrat-las"
+              }
+            ],
+            "campeon": "Gragas",
+            "campeon_id": 79,
+            "cs": 65,
+            "cs_minuto": 5.8,
+            "cs_promedio": 65.0,
+            "danio_promedio": 5121,
+            "derrotas": 0,
+            "kda": 1.0,
+            "partidas": 1,
+            "promedio_kda": {
+              "asesinatos": 1.0,
+              "asistencias": 1.0,
+              "muertes": 2.0
+            },
+            "victorias": 1,
+            "winrate": 100.0
+          }
+        ],
         "por_linea": {
           "BOTTOM": [],
           "JUNGLE": [],
           "MIDDLE": [],
-          "TOP": [],
+          "TOP": [
+            {
+              "amigo_principal": "iskrat-las",
+              "amigos": [
+                {
+                  "partidas": 1,
+                  "slug": "iskrat-las"
+                }
+              ],
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "cs": 65,
+              "cs_minuto": 5.8,
+              "cs_promedio": 65.0,
+              "danio_promedio": 5121,
+              "derrotas": 0,
+              "kda": 1.0,
+              "partidas": 1,
+              "promedio_kda": {
+                "asesinatos": 1.0,
+                "asistencias": 1.0,
+                "muertes": 2.0
+              },
+              "victorias": 1,
+              "winrate": 100.0
+            }
+          ],
           "UTILITY": []
         },
         "resumen_lineas": {
@@ -46649,11 +46676,11 @@
           },
           "TOP": {
             "derrotas": 0,
-            "partidas": 0,
-            "porcentaje": 0.0,
+            "partidas": 1,
+            "porcentaje": 100.0,
             "posicion": "TOP",
-            "victorias": 0,
-            "winrate": null
+            "victorias": 1,
+            "winrate": 100.0
           },
           "UTILITY": {
             "derrotas": 0,
@@ -46665,9 +46692,9 @@
           }
         },
         "total_derrotas": 0,
-        "total_partidas": 0,
-        "total_victorias": 0,
-        "winrate": null
+        "total_partidas": 1,
+        "total_victorias": 1,
+        "winrate": 100.0
       },
       "dias_90": {
         "campeones": [
@@ -46888,6 +46915,39 @@
             "winrate": 37.5
           },
           {
+            "amigo_principal": "iskrat-las",
+            "amigos": [
+              {
+                "partidas": 5,
+                "slug": "iskrat-las"
+              },
+              {
+                "partidas": 2,
+                "slug": "johnadis-las"
+              },
+              {
+                "partidas": 1,
+                "slug": "gralmogeko-las"
+              }
+            ],
+            "campeon": "Gragas",
+            "campeon_id": 79,
+            "cs": 1245,
+            "cs_minuto": 6.1,
+            "cs_promedio": 155.6,
+            "danio_promedio": 17763,
+            "derrotas": 6,
+            "kda": 2.03,
+            "partidas": 8,
+            "promedio_kda": {
+              "asesinatos": 3.4,
+              "asistencias": 5.2,
+              "muertes": 4.2
+            },
+            "victorias": 2,
+            "winrate": 25.0
+          },
+          {
             "amigo_principal": "gralmogeko-las",
             "amigos": [
               {
@@ -46998,39 +47058,6 @@
             },
             "victorias": 2,
             "winrate": 28.6
-          },
-          {
-            "amigo_principal": "iskrat-las",
-            "amigos": [
-              {
-                "partidas": 4,
-                "slug": "iskrat-las"
-              },
-              {
-                "partidas": 2,
-                "slug": "johnadis-las"
-              },
-              {
-                "partidas": 1,
-                "slug": "gralmogeko-las"
-              }
-            ],
-            "campeon": "Gragas",
-            "campeon_id": 79,
-            "cs": 1180,
-            "cs_minuto": 6.1,
-            "cs_promedio": 168.6,
-            "danio_promedio": 19569,
-            "derrotas": 6,
-            "kda": 2.09,
-            "partidas": 7,
-            "promedio_kda": {
-              "asesinatos": 3.7,
-              "asistencias": 5.9,
-              "muertes": 4.6
-            },
-            "victorias": 1,
-            "winrate": 14.3
           },
           {
             "amigo_principal": "johnadis-las",
@@ -51623,7 +51650,7 @@
               "amigo_principal": "iskrat-las",
               "amigos": [
                 {
-                  "partidas": 3,
+                  "partidas": 4,
                   "slug": "iskrat-las"
                 },
                 {
@@ -51633,20 +51660,20 @@
               ],
               "campeon": "Gragas",
               "campeon_id": 79,
-              "cs": 738,
+              "cs": 803,
               "cs_minuto": 5.8,
-              "cs_promedio": 147.6,
-              "danio_promedio": 14770,
+              "cs_promedio": 133.8,
+              "danio_promedio": 13162,
               "derrotas": 5,
-              "kda": 1.85,
-              "partidas": 5,
+              "kda": 1.77,
+              "partidas": 6,
               "promedio_kda": {
-                "asesinatos": 3.0,
-                "asistencias": 4.4,
-                "muertes": 4.0
+                "asesinatos": 2.7,
+                "asistencias": 3.8,
+                "muertes": 3.7
               },
-              "victorias": 0,
-              "winrate": 0.0
+              "victorias": 1,
+              "winrate": 16.7
             },
             {
               "amigo_principal": "nic-las",
@@ -53280,7 +53307,7 @@
           "JUNGLE": {
             "derrotas": 37,
             "partidas": 69,
-            "porcentaje": 18.7,
+            "porcentaje": 18.6,
             "posicion": "JUNGLE",
             "victorias": 32,
             "winrate": 46.4
@@ -53288,18 +53315,18 @@
           "MIDDLE": {
             "derrotas": 45,
             "partidas": 86,
-            "porcentaje": 23.3,
+            "porcentaje": 23.2,
             "posicion": "MIDDLE",
             "victorias": 41,
             "winrate": 47.7
           },
           "TOP": {
             "derrotas": 35,
-            "partidas": 71,
-            "porcentaje": 19.2,
+            "partidas": 72,
+            "porcentaje": 19.5,
             "posicion": "TOP",
-            "victorias": 36,
-            "winrate": 50.7
+            "victorias": 37,
+            "winrate": 51.4
           },
           "UTILITY": {
             "derrotas": 30,
@@ -53311,9 +53338,9 @@
           }
         },
         "total_derrotas": 187,
-        "total_partidas": 369,
-        "total_victorias": 182,
-        "winrate": 49.3
+        "total_partidas": 370,
+        "total_victorias": 183,
+        "winrate": 49.5
       },
       "todo": {
         "campeones": [
@@ -53478,7 +53505,7 @@
             "amigo_principal": "iskrat-las",
             "amigos": [
               {
-                "partidas": 37,
+                "partidas": 38,
                 "slug": "iskrat-las"
               },
               {
@@ -53492,20 +53519,20 @@
             ],
             "campeon": "Gragas",
             "campeon_id": 79,
-            "cs": 7990,
+            "cs": 8055,
             "cs_minuto": 5.9,
-            "cs_promedio": 170.0,
-            "danio_promedio": 21500,
+            "cs_promedio": 167.8,
+            "danio_promedio": 21159,
             "derrotas": 23,
-            "kda": 2.41,
-            "partidas": 47,
+            "kda": 2.4,
+            "partidas": 48,
             "promedio_kda": {
-              "asesinatos": 4.9,
-              "asistencias": 6.7,
-              "muertes": 4.8
+              "asesinatos": 4.8,
+              "asistencias": 6.6,
+              "muertes": 4.7
             },
-            "victorias": 24,
-            "winrate": 51.1
+            "victorias": 25,
+            "winrate": 52.1
           },
           {
             "amigo_principal": "gralmogeko-las",
@@ -61510,7 +61537,7 @@
               "amigo_principal": "iskrat-las",
               "amigos": [
                 {
-                  "partidas": 35,
+                  "partidas": 36,
                   "slug": "iskrat-las"
                 },
                 {
@@ -61524,20 +61551,20 @@
               ],
               "campeon": "Gragas",
               "campeon_id": 79,
-              "cs": 6896,
+              "cs": 6961,
               "cs_minuto": 6.0,
-              "cs_promedio": 168.2,
-              "danio_promedio": 20294,
+              "cs_promedio": 165.7,
+              "danio_promedio": 19932,
               "derrotas": 20,
-              "kda": 2.39,
-              "partidas": 41,
+              "kda": 2.37,
+              "partidas": 42,
               "promedio_kda": {
-                "asesinatos": 4.6,
-                "asistencias": 6.0,
-                "muertes": 4.5
+                "asesinatos": 4.5,
+                "asistencias": 5.9,
+                "muertes": 4.4
               },
-              "victorias": 21,
-              "winrate": 51.2
+              "victorias": 22,
+              "winrate": 52.4
             },
             {
               "amigo_principal": "iskrat-las",
@@ -64112,11 +64139,11 @@
           },
           "TOP": {
             "derrotas": 181,
-            "partidas": 393,
+            "partidas": 394,
             "porcentaje": 26.6,
             "posicion": "TOP",
-            "victorias": 212,
-            "winrate": 53.9
+            "victorias": 213,
+            "winrate": 54.1
           },
           "UTILITY": {
             "derrotas": 102,
@@ -64128,8 +64155,8 @@
           }
         },
         "total_derrotas": 719,
-        "total_partidas": 1495,
-        "total_victorias": 776,
+        "total_partidas": 1496,
+        "total_victorias": 777,
         "winrate": 51.9
       }
     },
@@ -81929,26 +81956,26 @@
               "amigo_principal": "iskrat-las",
               "amigos": [
                 {
-                  "partidas": 37,
+                  "partidas": 38,
                   "slug": "iskrat-las"
                 }
               ],
               "campeon": "Gragas",
               "campeon_id": 79,
-              "cs": 5941,
+              "cs": 6006,
               "cs_minuto": 5.8,
-              "cs_promedio": 160.6,
-              "danio_promedio": 18850,
+              "cs_promedio": 158.1,
+              "danio_promedio": 18489,
               "derrotas": 17,
-              "kda": 2.38,
-              "partidas": 37,
+              "kda": 2.36,
+              "partidas": 38,
               "promedio_kda": {
-                "asesinatos": 4.2,
-                "asistencias": 6.5,
-                "muertes": 4.5
+                "asesinatos": 4.1,
+                "asistencias": 6.4,
+                "muertes": 4.4
               },
-              "victorias": 20,
-              "winrate": 54.1
+              "victorias": 21,
+              "winrate": 55.3
             },
             {
               "amigo_principal": "iskrat-las",
@@ -84388,26 +84415,26 @@
                 "amigo_principal": "iskrat-las",
                 "amigos": [
                   {
-                    "partidas": 35,
+                    "partidas": 36,
                     "slug": "iskrat-las"
                   }
                 ],
                 "campeon": "Gragas",
                 "campeon_id": 79,
-                "cs": 5616,
+                "cs": 5681,
                 "cs_minuto": 5.9,
-                "cs_promedio": 160.5,
-                "danio_promedio": 18140,
+                "cs_promedio": 157.8,
+                "danio_promedio": 17779,
                 "derrotas": 16,
-                "kda": 2.37,
-                "partidas": 35,
+                "kda": 2.36,
+                "partidas": 36,
                 "promedio_kda": {
-                  "asesinatos": 4.2,
-                  "asistencias": 6.0,
-                  "muertes": 4.3
+                  "asesinatos": 4.1,
+                  "asistencias": 5.9,
+                  "muertes": 4.2
                 },
-                "victorias": 19,
-                "winrate": 54.3
+                "victorias": 20,
+                "winrate": 55.6
               },
               {
                 "amigo_principal": "iskrat-las",
@@ -85133,40 +85160,92 @@
             "MIDDLE": {
               "derrotas": 69,
               "partidas": 136,
-              "porcentaje": 35.0,
+              "porcentaje": 34.9,
               "posicion": "MIDDLE",
               "victorias": 67,
               "winrate": 49.3
             },
             "TOP": {
               "derrotas": 65,
-              "partidas": 138,
-              "porcentaje": 35.5,
+              "partidas": 139,
+              "porcentaje": 35.6,
               "posicion": "TOP",
-              "victorias": 73,
-              "winrate": 52.9
+              "victorias": 74,
+              "winrate": 53.2
             },
             "UTILITY": {
               "derrotas": 8,
               "partidas": 15,
-              "porcentaje": 3.9,
+              "porcentaje": 3.8,
               "posicion": "UTILITY",
               "victorias": 7,
               "winrate": 46.7
             }
           },
           "total_derrotas": 191,
-          "total_partidas": 389,
-          "total_victorias": 198,
-          "winrate": 50.9
+          "total_partidas": 390,
+          "total_victorias": 199,
+          "winrate": 51.0
         },
         "dias_30": {
-          "campeones": [],
+          "campeones": [
+            {
+              "amigo_principal": "iskrat-las",
+              "amigos": [
+                {
+                  "partidas": 1,
+                  "slug": "iskrat-las"
+                }
+              ],
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "cs": 65,
+              "cs_minuto": 5.8,
+              "cs_promedio": 65.0,
+              "danio_promedio": 5121,
+              "derrotas": 0,
+              "kda": 1.0,
+              "partidas": 1,
+              "promedio_kda": {
+                "asesinatos": 1.0,
+                "asistencias": 1.0,
+                "muertes": 2.0
+              },
+              "victorias": 1,
+              "winrate": 100.0
+            }
+          ],
           "por_linea": {
             "BOTTOM": [],
             "JUNGLE": [],
             "MIDDLE": [],
-            "TOP": [],
+            "TOP": [
+              {
+                "amigo_principal": "iskrat-las",
+                "amigos": [
+                  {
+                    "partidas": 1,
+                    "slug": "iskrat-las"
+                  }
+                ],
+                "campeon": "Gragas",
+                "campeon_id": 79,
+                "cs": 65,
+                "cs_minuto": 5.8,
+                "cs_promedio": 65.0,
+                "danio_promedio": 5121,
+                "derrotas": 0,
+                "kda": 1.0,
+                "partidas": 1,
+                "promedio_kda": {
+                  "asesinatos": 1.0,
+                  "asistencias": 1.0,
+                  "muertes": 2.0
+                },
+                "victorias": 1,
+                "winrate": 100.0
+              }
+            ],
             "UTILITY": []
           },
           "resumen_lineas": {
@@ -85196,11 +85275,11 @@
             },
             "TOP": {
               "derrotas": 0,
-              "partidas": 0,
-              "porcentaje": 0.0,
+              "partidas": 1,
+              "porcentaje": 100.0,
               "posicion": "TOP",
-              "victorias": 0,
-              "winrate": null
+              "victorias": 1,
+              "winrate": 100.0
             },
             "UTILITY": {
               "derrotas": 0,
@@ -85212,9 +85291,9 @@
             }
           },
           "total_derrotas": 0,
-          "total_partidas": 0,
-          "total_victorias": 0,
-          "winrate": null
+          "total_partidas": 1,
+          "total_victorias": 1,
+          "winrate": 100.0
         },
         "dias_90": {
           "campeones": [
@@ -85326,6 +85405,31 @@
                   "slug": "iskrat-las"
                 }
               ],
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "cs": 734,
+              "cs_minuto": 5.9,
+              "cs_promedio": 146.8,
+              "danio_promedio": 18254,
+              "derrotas": 4,
+              "kda": 1.73,
+              "partidas": 5,
+              "promedio_kda": {
+                "asesinatos": 2.4,
+                "asistencias": 5.2,
+                "muertes": 4.4
+              },
+              "victorias": 1,
+              "winrate": 20.0
+            },
+            {
+              "amigo_principal": "iskrat-las",
+              "amigos": [
+                {
+                  "partidas": 5,
+                  "slug": "iskrat-las"
+                }
+              ],
               "campeon": "MissFortune",
               "campeon_id": 21,
               "cs": 1088,
@@ -85367,31 +85471,6 @@
               },
               "victorias": 1,
               "winrate": 20.0
-            },
-            {
-              "amigo_principal": "iskrat-las",
-              "amigos": [
-                {
-                  "partidas": 4,
-                  "slug": "iskrat-las"
-                }
-              ],
-              "campeon": "Gragas",
-              "campeon_id": 79,
-              "cs": 669,
-              "cs_minuto": 5.9,
-              "cs_promedio": 167.2,
-              "danio_promedio": 21537,
-              "derrotas": 4,
-              "kda": 1.8,
-              "partidas": 4,
-              "promedio_kda": {
-                "asesinatos": 2.8,
-                "asistencias": 6.2,
-                "muertes": 5.0
-              },
-              "victorias": 0,
-              "winrate": 0.0
             },
             {
               "amigo_principal": "iskrat-las",
@@ -86431,26 +86510,26 @@
                 "amigo_principal": "iskrat-las",
                 "amigos": [
                   {
-                    "partidas": 3,
+                    "partidas": 4,
                     "slug": "iskrat-las"
                   }
                 ],
                 "campeon": "Gragas",
                 "campeon_id": 79,
-                "cs": 403,
+                "cs": 468,
                 "cs_minuto": 5.6,
-                "cs_promedio": 134.3,
-                "danio_promedio": 13504,
+                "cs_promedio": 117.0,
+                "danio_promedio": 11408,
                 "derrotas": 3,
-                "kda": 1.5,
-                "partidas": 3,
+                "kda": 1.43,
+                "partidas": 4,
                 "promedio_kda": {
-                  "asesinatos": 1.7,
-                  "asistencias": 4.3,
-                  "muertes": 4.0
+                  "asesinatos": 1.5,
+                  "asistencias": 3.5,
+                  "muertes": 3.5
                 },
-                "victorias": 0,
-                "winrate": 0.0
+                "victorias": 1,
+                "winrate": 25.0
               },
               {
                 "amigo_principal": "iskrat-las",
@@ -86835,7 +86914,7 @@
             "BOTTOM": {
               "derrotas": 21,
               "partidas": 44,
-              "porcentaje": 48.9,
+              "porcentaje": 48.4,
               "posicion": "BOTTOM",
               "victorias": 23,
               "winrate": 52.3
@@ -86843,7 +86922,7 @@
             "JUNGLE": {
               "derrotas": 6,
               "partidas": 10,
-              "porcentaje": 11.1,
+              "porcentaje": 11.0,
               "posicion": "JUNGLE",
               "victorias": 4,
               "winrate": 40.0
@@ -86851,32 +86930,32 @@
             "MIDDLE": {
               "derrotas": 6,
               "partidas": 11,
-              "porcentaje": 12.2,
+              "porcentaje": 12.1,
               "posicion": "MIDDLE",
               "victorias": 5,
               "winrate": 45.5
             },
             "TOP": {
               "derrotas": 10,
-              "partidas": 17,
-              "porcentaje": 18.9,
+              "partidas": 18,
+              "porcentaje": 19.8,
               "posicion": "TOP",
-              "victorias": 7,
-              "winrate": 41.2
+              "victorias": 8,
+              "winrate": 44.4
             },
             "UTILITY": {
               "derrotas": 4,
               "partidas": 8,
-              "porcentaje": 8.9,
+              "porcentaje": 8.8,
               "posicion": "UTILITY",
               "victorias": 4,
               "winrate": 50.0
             }
           },
           "total_derrotas": 47,
-          "total_partidas": 90,
-          "total_victorias": 43,
-          "winrate": 47.8
+          "total_partidas": 91,
+          "total_victorias": 44,
+          "winrate": 48.4
         },
         "todo": {
           "campeones": [
@@ -86909,26 +86988,26 @@
               "amigo_principal": "iskrat-las",
               "amigos": [
                 {
-                  "partidas": 37,
+                  "partidas": 38,
                   "slug": "iskrat-las"
                 }
               ],
               "campeon": "Gragas",
               "campeon_id": 79,
-              "cs": 5941,
+              "cs": 6006,
               "cs_minuto": 5.8,
-              "cs_promedio": 160.6,
-              "danio_promedio": 18850,
+              "cs_promedio": 158.1,
+              "danio_promedio": 18489,
               "derrotas": 17,
-              "kda": 2.38,
-              "partidas": 37,
+              "kda": 2.36,
+              "partidas": 38,
               "promedio_kda": {
-                "asesinatos": 4.2,
-                "asistencias": 6.5,
-                "muertes": 4.5
+                "asesinatos": 4.1,
+                "asistencias": 6.4,
+                "muertes": 4.4
               },
-              "victorias": 20,
-              "winrate": 54.1
+              "victorias": 21,
+              "winrate": 55.3
             },
             {
               "amigo_principal": "iskrat-las",
@@ -89368,26 +89447,26 @@
                 "amigo_principal": "iskrat-las",
                 "amigos": [
                   {
-                    "partidas": 35,
+                    "partidas": 36,
                     "slug": "iskrat-las"
                   }
                 ],
                 "campeon": "Gragas",
                 "campeon_id": 79,
-                "cs": 5616,
+                "cs": 5681,
                 "cs_minuto": 5.9,
-                "cs_promedio": 160.5,
-                "danio_promedio": 18140,
+                "cs_promedio": 157.8,
+                "danio_promedio": 17779,
                 "derrotas": 16,
-                "kda": 2.37,
-                "partidas": 35,
+                "kda": 2.36,
+                "partidas": 36,
                 "promedio_kda": {
-                  "asesinatos": 4.2,
-                  "asistencias": 6.0,
-                  "muertes": 4.3
+                  "asesinatos": 4.1,
+                  "asistencias": 5.9,
+                  "muertes": 4.2
                 },
-                "victorias": 19,
-                "winrate": 54.3
+                "victorias": 20,
+                "winrate": 55.6
               },
               {
                 "amigo_principal": "iskrat-las",
@@ -90113,32 +90192,32 @@
             "MIDDLE": {
               "derrotas": 69,
               "partidas": 136,
-              "porcentaje": 35.0,
+              "porcentaje": 34.9,
               "posicion": "MIDDLE",
               "victorias": 67,
               "winrate": 49.3
             },
             "TOP": {
               "derrotas": 65,
-              "partidas": 138,
-              "porcentaje": 35.5,
+              "partidas": 139,
+              "porcentaje": 35.6,
               "posicion": "TOP",
-              "victorias": 73,
-              "winrate": 52.9
+              "victorias": 74,
+              "winrate": 53.2
             },
             "UTILITY": {
               "derrotas": 8,
               "partidas": 15,
-              "porcentaje": 3.9,
+              "porcentaje": 3.8,
               "posicion": "UTILITY",
               "victorias": 7,
               "winrate": 46.7
             }
           },
           "total_derrotas": 191,
-          "total_partidas": 389,
-          "total_victorias": 198,
-          "winrate": 50.9
+          "total_partidas": 390,
+          "total_victorias": 199,
+          "winrate": 51.0
         }
       },
       "johnadis-las": {
@@ -117422,327 +117501,7 @@
       "peor_jugador_semana": []
     }
   },
-  "en_vivo": [
-    {
-      "amigos": [
-        "iskrat-las"
-      ],
-      "categoria": "normal",
-      "duracion": 461,
-      "equipos": [
-        {
-          "bloqueos": [
-            805,
-            266,
-            31,
-            51,
-            111
-          ],
-          "equipo": 100,
-          "jugadores": [
-            {
-              "amigo": null,
-              "campeon_id": 122,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                11
-              ],
-              "maestria": {
-                "nivel": 31,
-                "puntos": 316298
-              },
-              "nombre": "Sofovych#TOP",
-              "premade": 1,
-              "premade_partidas": 2,
-              "rango": {
-                "derrotas": 169,
-                "division": "III",
-                "lp": 34,
-                "racha": false,
-                "tier": "EMERALD",
-                "victorias": 170,
-                "winrate": 50.1
-              },
-              "runas": {
-                "principal": 8230,
-                "secundaria": 8000
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 78,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                14
-              ],
-              "maestria": {
-                "nivel": 3,
-                "puntos": 10727
-              },
-              "nombre": "1000soluciones#gaga",
-              "premade": 1,
-              "premade_partidas": 2,
-              "rango": {
-                "derrotas": 32,
-                "division": "III",
-                "lp": 77,
-                "racha": false,
-                "tier": "SILVER",
-                "victorias": 26,
-                "winrate": 44.8
-              },
-              "runas": {
-                "principal": 8439,
-                "secundaria": 8300
-              }
-            },
-            {
-              "amigo": "iskrat-las",
-              "campeon_id": 79,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                14
-              ],
-              "maestria": {
-                "nivel": 11,
-                "puntos": 95514
-              },
-              "nombre": "ISkrat#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 25,
-                "division": "II",
-                "lp": 43,
-                "racha": false,
-                "tier": "PLATINUM",
-                "victorias": 22,
-                "winrate": 46.8
-              },
-              "runas": {
-                "principal": 8112,
-                "secundaria": 8200
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 84,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                14
-              ],
-              "maestria": {
-                "nivel": 7,
-                "puntos": 48784
-              },
-              "nombre": "BEN Porito#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 4,
-                "division": "I",
-                "lp": 60,
-                "racha": false,
-                "tier": "SILVER",
-                "victorias": 1,
-                "winrate": 20.0
-              },
-              "runas": {
-                "principal": 8112,
-                "secundaria": 8200
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 202,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                21
-              ],
-              "maestria": {
-                "nivel": 5,
-                "puntos": 27970
-              },
-              "nombre": "WTD foll4abuel4s#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": null,
-              "runas": {
-                "principal": 8021,
-                "secundaria": 8300
-              }
-            }
-          ]
-        },
-        {
-          "bloqueos": [
-            19,
-            875,
-            555,
-            157,
-            51
-          ],
-          "equipo": 200,
-          "jugadores": [
-            {
-              "amigo": null,
-              "campeon_id": 147,
-              "equipo": 200,
-              "hechizos": [
-                3,
-                4
-              ],
-              "maestria": {
-                "nivel": 31,
-                "puntos": 311509
-              },
-              "nombre": "Seonghwa#NAMI",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 34,
-                "division": "II",
-                "lp": 20,
-                "racha": false,
-                "tier": "GOLD",
-                "victorias": 45,
-                "winrate": 57.0
-              },
-              "runas": {
-                "principal": 8112,
-                "secundaria": 8200
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 110,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                21
-              ],
-              "maestria": {
-                "nivel": 10,
-                "puntos": 76523
-              },
-              "nombre": "JOVO32#JOVO",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 33,
-                "division": "IV",
-                "lp": 0,
-                "racha": false,
-                "tier": "PLATINUM",
-                "victorias": 27,
-                "winrate": 45.0
-              },
-              "runas": {
-                "principal": 8005,
-                "secundaria": 8100
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 246,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                11
-              ],
-              "maestria": {
-                "nivel": 5,
-                "puntos": 28660
-              },
-              "nombre": "Desayuno#ICE",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 88,
-                "division": "II",
-                "lp": 55,
-                "racha": false,
-                "tier": "EMERALD",
-                "victorias": 98,
-                "winrate": 52.7
-              },
-              "runas": {
-                "principal": 8369,
-                "secundaria": 8100
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 8,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                6
-              ],
-              "maestria": {
-                "nivel": 8,
-                "puntos": 59166
-              },
-              "nombre": "Maykiii12#0001",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 74,
-                "division": "IV",
-                "lp": 0,
-                "racha": false,
-                "tier": "PLATINUM",
-                "victorias": 73,
-                "winrate": 49.7
-              },
-              "runas": {
-                "principal": 8230,
-                "secundaria": 8000
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 39,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                12
-              ],
-              "maestria": {
-                "nivel": 23,
-                "puntos": 267536
-              },
-              "nombre": "Veldanava#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 33,
-                "division": "III",
-                "lp": 62,
-                "racha": false,
-                "tier": "PLATINUM",
-                "victorias": 29,
-                "winrate": 46.8
-              },
-              "runas": {
-                "principal": 8010,
-                "secundaria": 8400
-              }
-            }
-          ]
-        }
-      ],
-      "id": 1646350569,
-      "inicio": 1797983164021,
-      "modo": "Normal (Reclutamiento)",
-      "queue_id": 400
-    }
-  ],
+  "en_vivo": [],
   "ranking": [
     {
       "criterio": "rango",
@@ -118039,7 +117798,216 @@
           }
         }
       },
-      "dias_30": {},
+      "dias_30": {
+        "basicos": {
+          "asesinatos": {
+            "amigo_nombre": "ISkrat",
+            "amigo_slug": "iskrat-las",
+            "campeon": "Gragas",
+            "campeon_id": 79,
+            "duracion": 672,
+            "fecha": 1797983866296,
+            "modo": "Normal (Reclutamiento)",
+            "partida_id": "LA2_1646350569",
+            "resultado": "victoria",
+            "valor": 1,
+            "valor_raw": 1
+          },
+          "asistencias": {
+            "amigo_nombre": "ISkrat",
+            "amigo_slug": "iskrat-las",
+            "campeon": "Gragas",
+            "campeon_id": 79,
+            "duracion": 672,
+            "fecha": 1797983866296,
+            "modo": "Normal (Reclutamiento)",
+            "partida_id": "LA2_1646350569",
+            "resultado": "victoria",
+            "valor": 1,
+            "valor_raw": 1
+          },
+          "cs": {
+            "amigo_nombre": "ISkrat",
+            "amigo_slug": "iskrat-las",
+            "campeon": "Gragas",
+            "campeon_id": 79,
+            "duracion": 672,
+            "fecha": 1797983866296,
+            "modo": "Normal (Reclutamiento)",
+            "partida_id": "LA2_1646350569",
+            "resultado": "victoria",
+            "valor": 65,
+            "valor_raw": 65
+          },
+          "cs_minuto": {
+            "amigo_nombre": "ISkrat",
+            "amigo_slug": "iskrat-las",
+            "campeon": "Gragas",
+            "campeon_id": 79,
+            "duracion": 672,
+            "fecha": 1797983866296,
+            "modo": "Normal (Reclutamiento)",
+            "partida_id": "LA2_1646350569",
+            "resultado": "victoria",
+            "valor": "5.8",
+            "valor_raw": 5.8
+          },
+          "kda": {
+            "amigo_nombre": "ISkrat",
+            "amigo_slug": "iskrat-las",
+            "campeon": "Gragas",
+            "campeon_id": 79,
+            "duracion": 672,
+            "fecha": 1797983866296,
+            "modo": "Normal (Reclutamiento)",
+            "partida_id": "LA2_1646350569",
+            "resultado": "victoria",
+            "valor": "1.00",
+            "valor_raw": 1.0
+          },
+          "muertes": {
+            "amigo_nombre": "ISkrat",
+            "amigo_slug": "iskrat-las",
+            "campeon": "Gragas",
+            "campeon_id": 79,
+            "duracion": 672,
+            "fecha": 1797983866296,
+            "modo": "Normal (Reclutamiento)",
+            "partida_id": "LA2_1646350569",
+            "resultado": "victoria",
+            "valor": 2,
+            "valor_raw": 2
+          },
+          "oro": {
+            "amigo_nombre": "ISkrat",
+            "amigo_slug": "iskrat-las",
+            "campeon": "Gragas",
+            "campeon_id": 79,
+            "duracion": 672,
+            "fecha": 1797983866296,
+            "modo": "Normal (Reclutamiento)",
+            "partida_id": "LA2_1646350569",
+            "resultado": "victoria",
+            "valor": "3,372",
+            "valor_raw": 3372
+          }
+        },
+        "duracion": {
+          "partida_mas_larga": {
+            "amigo_nombre": "ISkrat",
+            "amigo_slug": "iskrat-las",
+            "campeon": "Gragas",
+            "campeon_id": 79,
+            "duracion": 672,
+            "fecha": 1797983866296,
+            "modo": "Normal (Reclutamiento)",
+            "partida_id": "LA2_1646350569",
+            "resultado": "victoria",
+            "valor": "11:12",
+            "valor_raw": 672
+          },
+          "tiempo_vivo": {
+            "amigo_nombre": "ISkrat",
+            "amigo_slug": "iskrat-las",
+            "campeon": "Gragas",
+            "campeon_id": 79,
+            "duracion": 672,
+            "fecha": 1797983866296,
+            "modo": "Normal (Reclutamiento)",
+            "partida_id": "LA2_1646350569",
+            "resultado": "victoria",
+            "valor": "7:18",
+            "valor_raw": 438
+          },
+          "victoria_mas_rapida": {
+            "amigo_nombre": "ISkrat",
+            "amigo_slug": "iskrat-las",
+            "campeon": "Gragas",
+            "campeon_id": 79,
+            "duracion": 672,
+            "fecha": 1797983866296,
+            "modo": "Normal (Reclutamiento)",
+            "partida_id": "LA2_1646350569",
+            "resultado": "victoria",
+            "valor": "11:12",
+            "valor_raw": 672
+          }
+        },
+        "impacto": {
+          "danio": {
+            "amigo_nombre": "ISkrat",
+            "amigo_slug": "iskrat-las",
+            "campeon": "Gragas",
+            "campeon_id": 79,
+            "duracion": 672,
+            "fecha": 1797983866296,
+            "modo": "Normal (Reclutamiento)",
+            "partida_id": "LA2_1646350569",
+            "resultado": "victoria",
+            "valor": "5,121",
+            "valor_raw": 5121
+          },
+          "danio_objetivos": {
+            "amigo_nombre": "ISkrat",
+            "amigo_slug": "iskrat-las",
+            "campeon": "Gragas",
+            "campeon_id": 79,
+            "duracion": 672,
+            "fecha": 1797983866296,
+            "modo": "Normal (Reclutamiento)",
+            "partida_id": "LA2_1646350569",
+            "resultado": "victoria",
+            "valor": "627",
+            "valor_raw": 627
+          },
+          "danio_recibido": {
+            "amigo_nombre": "ISkrat",
+            "amigo_slug": "iskrat-las",
+            "campeon": "Gragas",
+            "campeon_id": 79,
+            "duracion": 672,
+            "fecha": 1797983866296,
+            "modo": "Normal (Reclutamiento)",
+            "partida_id": "LA2_1646350569",
+            "resultado": "victoria",
+            "valor": "5,416",
+            "valor_raw": 5416
+          },
+          "participacion": {
+            "amigo_nombre": "ISkrat",
+            "amigo_slug": "iskrat-las",
+            "campeon": "Gragas",
+            "campeon_id": 79,
+            "duracion": 672,
+            "fecha": 1797983866296,
+            "modo": "Normal (Reclutamiento)",
+            "partida_id": "LA2_1646350569",
+            "resultado": "victoria",
+            "valor": "22%",
+            "valor_raw": 22
+          },
+          "vision": {
+            "amigo_nombre": "ISkrat",
+            "amigo_slug": "iskrat-las",
+            "campeon": "Gragas",
+            "campeon_id": 79,
+            "duracion": 672,
+            "fecha": 1797983866296,
+            "modo": "Normal (Reclutamiento)",
+            "partida_id": "LA2_1646350569",
+            "resultado": "victoria",
+            "valor": 7,
+            "valor_raw": 7
+          }
+        },
+        "multikills": {
+          "doblekills": null,
+          "pentakills": null,
+          "quadrakills": null,
+          "racha_asesinatos": null,
+          "triplekills": null
+        }
+      },
       "dias_90": {
         "basicos": {
           "asesinatos": {
@@ -120359,7 +120327,216 @@
             }
           }
         },
-        "dias_30": {},
+        "dias_30": {
+          "basicos": {
+            "asesinatos": {
+              "amigo_nombre": "ISkrat",
+              "amigo_slug": "iskrat-las",
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "duracion": 672,
+              "fecha": 1797983866296,
+              "modo": "Normal (Reclutamiento)",
+              "partida_id": "LA2_1646350569",
+              "resultado": "victoria",
+              "valor": 1,
+              "valor_raw": 1
+            },
+            "asistencias": {
+              "amigo_nombre": "ISkrat",
+              "amigo_slug": "iskrat-las",
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "duracion": 672,
+              "fecha": 1797983866296,
+              "modo": "Normal (Reclutamiento)",
+              "partida_id": "LA2_1646350569",
+              "resultado": "victoria",
+              "valor": 1,
+              "valor_raw": 1
+            },
+            "cs": {
+              "amigo_nombre": "ISkrat",
+              "amigo_slug": "iskrat-las",
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "duracion": 672,
+              "fecha": 1797983866296,
+              "modo": "Normal (Reclutamiento)",
+              "partida_id": "LA2_1646350569",
+              "resultado": "victoria",
+              "valor": 65,
+              "valor_raw": 65
+            },
+            "cs_minuto": {
+              "amigo_nombre": "ISkrat",
+              "amigo_slug": "iskrat-las",
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "duracion": 672,
+              "fecha": 1797983866296,
+              "modo": "Normal (Reclutamiento)",
+              "partida_id": "LA2_1646350569",
+              "resultado": "victoria",
+              "valor": "5.8",
+              "valor_raw": 5.8
+            },
+            "kda": {
+              "amigo_nombre": "ISkrat",
+              "amigo_slug": "iskrat-las",
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "duracion": 672,
+              "fecha": 1797983866296,
+              "modo": "Normal (Reclutamiento)",
+              "partida_id": "LA2_1646350569",
+              "resultado": "victoria",
+              "valor": "1.00",
+              "valor_raw": 1.0
+            },
+            "muertes": {
+              "amigo_nombre": "ISkrat",
+              "amigo_slug": "iskrat-las",
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "duracion": 672,
+              "fecha": 1797983866296,
+              "modo": "Normal (Reclutamiento)",
+              "partida_id": "LA2_1646350569",
+              "resultado": "victoria",
+              "valor": 2,
+              "valor_raw": 2
+            },
+            "oro": {
+              "amigo_nombre": "ISkrat",
+              "amigo_slug": "iskrat-las",
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "duracion": 672,
+              "fecha": 1797983866296,
+              "modo": "Normal (Reclutamiento)",
+              "partida_id": "LA2_1646350569",
+              "resultado": "victoria",
+              "valor": "3,372",
+              "valor_raw": 3372
+            }
+          },
+          "duracion": {
+            "partida_mas_larga": {
+              "amigo_nombre": "ISkrat",
+              "amigo_slug": "iskrat-las",
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "duracion": 672,
+              "fecha": 1797983866296,
+              "modo": "Normal (Reclutamiento)",
+              "partida_id": "LA2_1646350569",
+              "resultado": "victoria",
+              "valor": "11:12",
+              "valor_raw": 672
+            },
+            "tiempo_vivo": {
+              "amigo_nombre": "ISkrat",
+              "amigo_slug": "iskrat-las",
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "duracion": 672,
+              "fecha": 1797983866296,
+              "modo": "Normal (Reclutamiento)",
+              "partida_id": "LA2_1646350569",
+              "resultado": "victoria",
+              "valor": "7:18",
+              "valor_raw": 438
+            },
+            "victoria_mas_rapida": {
+              "amigo_nombre": "ISkrat",
+              "amigo_slug": "iskrat-las",
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "duracion": 672,
+              "fecha": 1797983866296,
+              "modo": "Normal (Reclutamiento)",
+              "partida_id": "LA2_1646350569",
+              "resultado": "victoria",
+              "valor": "11:12",
+              "valor_raw": 672
+            }
+          },
+          "impacto": {
+            "danio": {
+              "amigo_nombre": "ISkrat",
+              "amigo_slug": "iskrat-las",
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "duracion": 672,
+              "fecha": 1797983866296,
+              "modo": "Normal (Reclutamiento)",
+              "partida_id": "LA2_1646350569",
+              "resultado": "victoria",
+              "valor": "5,121",
+              "valor_raw": 5121
+            },
+            "danio_objetivos": {
+              "amigo_nombre": "ISkrat",
+              "amigo_slug": "iskrat-las",
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "duracion": 672,
+              "fecha": 1797983866296,
+              "modo": "Normal (Reclutamiento)",
+              "partida_id": "LA2_1646350569",
+              "resultado": "victoria",
+              "valor": "627",
+              "valor_raw": 627
+            },
+            "danio_recibido": {
+              "amigo_nombre": "ISkrat",
+              "amigo_slug": "iskrat-las",
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "duracion": 672,
+              "fecha": 1797983866296,
+              "modo": "Normal (Reclutamiento)",
+              "partida_id": "LA2_1646350569",
+              "resultado": "victoria",
+              "valor": "5,416",
+              "valor_raw": 5416
+            },
+            "participacion": {
+              "amigo_nombre": "ISkrat",
+              "amigo_slug": "iskrat-las",
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "duracion": 672,
+              "fecha": 1797983866296,
+              "modo": "Normal (Reclutamiento)",
+              "partida_id": "LA2_1646350569",
+              "resultado": "victoria",
+              "valor": "22%",
+              "valor_raw": 22
+            },
+            "vision": {
+              "amigo_nombre": "ISkrat",
+              "amigo_slug": "iskrat-las",
+              "campeon": "Gragas",
+              "campeon_id": 79,
+              "duracion": 672,
+              "fecha": 1797983866296,
+              "modo": "Normal (Reclutamiento)",
+              "partida_id": "LA2_1646350569",
+              "resultado": "victoria",
+              "valor": 7,
+              "valor_raw": 7
+            }
+          },
+          "multikills": {
+            "doblekills": null,
+            "pentakills": null,
+            "quadrakills": null,
+            "racha_asesinatos": null,
+            "triplekills": null
+          }
+        },
         "dias_90": {
           "basicos": {
             "asesinatos": {
