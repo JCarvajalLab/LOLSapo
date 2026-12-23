@@ -53,6 +53,8 @@ export function validarDatos(json) {
     campeones: json.campeones && typeof json.campeones === "object" ? json.campeones : null,
     // null en archivos anteriores o sin récords.
     records: json.records && typeof json.records === "object" ? json.records : null,
+    // null en archivos anteriores o sin recap anual.
+    recap: json.recap && typeof json.recap === "object" ? json.recap : null,
   };
 }
 

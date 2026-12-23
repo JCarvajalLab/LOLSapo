@@ -14,7 +14,14 @@ let dialogosAbiertos = 0;
  *   le toca a quien la abrió, porque sabe a dónde debe volver.
  * - Mientras está abierta, la página de fondo no hace scroll (clase en <html>).
  */
-export function Dialogo({ idTitulo, titulo, onCerrar, children, anchoMax = "max-w-lg" }) {
+export function Dialogo({
+  idTitulo,
+  titulo,
+  onCerrar,
+  children,
+  anchoMax = "max-w-lg",
+  sinMarco = false,
+}) {
   const ref = useRef(null);
   const presionFuera = useRef(false);
 
@@ -75,19 +82,25 @@ export function Dialogo({ idTitulo, titulo, onCerrar, children, anchoMax = "max-
         aria-labelledby={idTitulo}
         tabIndex={-1}
         onKeyDown={alTeclear}
-        className={`losa dialogo-entra my-auto w-full ${anchoMax} rounded-xl border p-3 shadow-2xl shadow-black/60 focus:outline-none sm:p-5`}
+        className={
+          sinMarco
+            ? `dialogo-entra my-auto w-full ${anchoMax} focus:outline-none`
+            : `losa dialogo-entra my-auto w-full ${anchoMax} rounded-xl border p-3 shadow-2xl shadow-black/60 focus:outline-none sm:p-5`
+        }
       >
-        <div className="mb-4 flex items-start gap-3 border-b border-borde pb-3">
-          <div className="min-w-0 flex-1">{titulo}</div>
-          <button
-            type="button"
-            onClick={onCerrar}
-            aria-label="Cerrar"
-            className="-mt-1 -mr-1 flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-borde/90 bg-superficie-alta/80 text-base text-texto shadow-sm transition-all hover:border-derrota/60 hover:bg-derrota-fondo/80 hover:text-derrota active:scale-95 focus-visible:ring-2 focus-visible:ring-sapo focus-visible:outline-none"
-          >
-            <span aria-hidden="true">✕</span>
-          </button>
-        </div>
+        {!sinMarco && (
+          <div className="mb-4 flex items-start gap-3 border-b border-borde pb-3">
+            <div className="min-w-0 flex-1">{titulo}</div>
+            <button
+              type="button"
+              onClick={onCerrar}
+              aria-label="Cerrar"
+              className="-mt-1 -mr-1 flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-borde/90 bg-superficie-alta/80 text-base text-texto shadow-sm transition-all hover:border-derrota/60 hover:bg-derrota-fondo/80 hover:text-derrota active:scale-95 focus-visible:ring-2 focus-visible:ring-sapo focus-visible:outline-none"
+            >
+              <span aria-hidden="true">✕</span>
+            </button>
+          </div>
+        )}
         {children}
       </div>
     </div>,

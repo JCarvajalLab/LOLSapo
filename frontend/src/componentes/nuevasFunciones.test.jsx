@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SeccionConexion } from "./SeccionConexion.jsx";
+import { ModalRecapJugador } from "./ModalRecapJugador.jsx";
 import { ModalRotacao } from "./ModalRotacao.jsx";
 import { SeccionDestacadosAnual } from "./SeccionDestacadosAnual.jsx";
 import { validarDatos } from "../logica/datos.js";
@@ -119,6 +120,91 @@ describe("SeccionConexion", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe("ModalRecapJugador", () => {
+  it("muestra el resumen anual estilo Mi 2026 y permite ir a las últimas partidas", async () => {
+    const user = userEvent.setup();
+    const onCerrar = vi.fn();
+    const onVerPartidas = vi.fn();
+    const amigo = crearAmigo({
+      slug: "johnadis-las",
+      riot_id: "Johnadis#LAS",
+      nombre: "Johnadis",
+      rangos: { solo: { tier: "PLATINUM", division: "II", lp: 85 } },
+    });
+    const datos = crearDatos({
+      amigos: [amigo],
+      ranking: [{ posicion: 1, slug: "johnadis-las", riot_id: "Johnadis#LAS" }],
+      recap: {
+        anio_actual: 2026,
+        anios: [2026],
+        por_anio: {
+          2026: {
+            "johnadis-las": {
+              partidas: 461,
+              victorias: 234,
+              derrotas: 214,
+              winrate: 52.2,
+              horas_jugadas: 215.4,
+              kda_ratio: 2.94,
+              promedio_kda: { asesinatos: 7.4, muertes: 5.3, asistencias: 8.2 },
+              mejor_dia: { fecha: "2026-07-30", victorias: 6, derrotas: 1, winrate: 85.7 },
+              peor_dia: { fecha: "2026-08-01", victorias: 0, derrotas: 4, winrate: 0 },
+              mejor_racha: 7,
+              multikills: { pentas: 1, quadras: 2, triples: 5, dobles: 20 },
+              record_danio: { danio: 78400, campeon_id: 103, campeon: "Ahri" },
+              danio_promedio: 21340,
+              cs_promedio: 156.4,
+              vision_promedio: 22.1,
+              campeon_estrella: {
+                campeon_id: 103,
+                campeon: "Ahri",
+                partidas: 75,
+                victorias: 42,
+                winrate: 56.0,
+                kda: 3.21,
+              },
+              mejor_campeon_wr: {
+                campeon_id: 32,
+                campeon: "Amumu",
+                partidas: 26,
+                victorias: 20,
+                winrate: 76.9,
+                kda: 4.1,
+              },
+              rol_principal: { linea: "MIDDLE", partidas: 180, porcentaje: 42.1 },
+              mejor_duo: null,
+            },
+          },
+        },
+      },
+    });
+
+    render(
+      <ModalRecapJugador
+        amigo={amigo}
+        datos={datos}
+        ddragon={ddragon}
+        onCerrar={onCerrar}
+        onVerPartidas={onVerPartidas}
+      />,
+    );
+
+    expect(screen.getByText("MI 2026")).toBeInTheDocument();
+    expect(screen.getByText("#1")).toBeInTheDocument();
+    expect(screen.getByText("Platino II · 85 LP")).toBeInTheDocument();
+    expect(screen.getByText(/461 · 52% victorias/)).toBeInTheDocument();
+    expect(screen.getByText("7.4 / 5.3 / 8.2")).toBeInTheDocument();
+    expect(screen.getByText("215,4 horas")).toBeInTheDocument();
+    expect(screen.getByText(/0V - 4D/)).toBeInTheDocument();
+    expect(screen.getByText("7 victorias seguidas")).toBeInTheDocument();
+    expect(screen.getByText("Ahri")).toBeInTheDocument();
+    expect(screen.getByText(/Amumu/)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /Ver últimas partidas/ }));
+    expect(onVerPartidas).toHaveBeenCalledWith("johnadis-las");
   });
 });
 
