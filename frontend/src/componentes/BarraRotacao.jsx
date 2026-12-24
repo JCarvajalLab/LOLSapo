@@ -33,18 +33,26 @@ export function BarraRotacao({ onAbrir, refBoton }) {
         ref={refBoton}
         type="button"
         onClick={onAbrir}
-        className="group relative flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl border-2 border-sapo/70 bg-gradient-to-b from-sapo/20 via-superficie to-fondo px-5 py-4 text-left shadow-[0_12px_30px_-14px_rgba(245,184,61,0.45)] transition-all hover:border-sapo hover:from-sapo/28 hover:shadow-[0_14px_34px_-10px_rgba(245,184,61,0.65)] focus-visible:ring-2 focus-visible:ring-sapo focus-visible:ring-offset-2 focus-visible:ring-offset-fondo focus-visible:outline-none sm:px-6 sm:py-5"
+        className="group relative flex w-full cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-2xl border border-sapo/35 bg-superficie px-5 py-5 text-left transition-[border-color,transform,background-color] duration-200 hover:-translate-y-0.5 hover:border-sapo/70 hover:bg-superficie-alta/90 active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-sapo focus-visible:ring-offset-2 focus-visible:ring-offset-fondo focus-visible:outline-none sm:px-7 sm:py-6"
       >
-        <div className="flex min-w-0 items-center gap-4">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-sapo/60 bg-sapo text-fondo shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:rotate-45">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-12 -bottom-12 size-44 rounded-full bg-sapo/12 blur-3xl transition-opacity duration-300 group-hover:opacity-100"
+        />
+        <div className="relative flex min-w-0 items-center gap-4">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-sapo/10 text-sapo transition-transform duration-300 group-hover:scale-105 group-hover:rotate-45">
             <IconoRuleta className="h-6 w-6" />
           </span>
           <div className="min-w-0">
+            <span className="mb-1.5 inline-flex items-center rounded-full border border-sapo/25 bg-sapo/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-sapo uppercase">
+              Herramienta de grupo
+            </span>
             <span
               id="titulo-rotacao-acceso"
-              className="marcador block text-xl leading-tight text-texto sm:text-2xl"
+              className="block font-titulo text-xl leading-tight font-semibold text-texto sm:text-2xl"
             >
-              Girar Rotacao · Líneas y ruleta de campeones
+              Girar Rotacao ·{" "}
+              <span className="texto-gradiente-calido">Líneas y ruleta</span>
             </span>
             <span className="mt-1 block text-xs text-texto-suave sm:text-sm">
               Sortea las 5 líneas del equipo partida a partida o gira la ruleta de campeones filtrada por rol.
@@ -54,9 +62,9 @@ export function BarraRotacao({ onAbrir, refBoton }) {
 
         <span
           aria-hidden="true"
-          className="hidden shrink-0 rounded-lg bg-sapo px-4 py-2 text-sm font-semibold text-fondo shadow-sm transition-transform group-hover:translate-x-0.5 sm:inline-flex"
+          className="relative hidden shrink-0 items-center gap-1.5 rounded-lg bg-sapo px-4 py-2.5 text-sm font-semibold text-black transition-transform duration-150 group-hover:translate-x-0.5 sm:inline-flex"
         >
-          Entrar
+          Abrir ruleta →
         </span>
       </button>
     </section>

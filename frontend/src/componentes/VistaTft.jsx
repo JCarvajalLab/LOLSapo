@@ -5,6 +5,7 @@ import { rutaDeJuego } from "../rutas/hash.js";
 import { EsqueletoPagina } from "./Esqueleto.jsx";
 import { ErrorCarga, EstadoVacio } from "./Estados.jsx";
 import { FilaAmigoTft, FilaAmigoTftEsqueleto } from "./FilaAmigoTft.jsx";
+import { HeroDashboard } from "./HeroDashboard.jsx";
 import { ModalStatsAmigoTft } from "./ModalStatsAmigoTft.jsx";
 import { Ranking } from "./Ranking.jsx";
 import { SeccionConexion } from "./SeccionConexion.jsx";
@@ -61,6 +62,8 @@ export function VistaTft({ datos, datosLol = null, error, ahora, abiertos, alter
           {datos.error}
         </p>
       )}
+
+      <HeroDashboard datos={datosLol} datosTft={datos} modo="tft" />
 
       <SeccionConexion
         amigos={datosLol?.amigos ?? datos.amigos}
