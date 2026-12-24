@@ -65,7 +65,7 @@ export function Dialogo({
   return createPortal(
     <div
       data-fondo-dialogo
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-fondo/85 px-2 py-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-fondo/80 px-2 py-4 backdrop-blur-[3px] sm:p-6"
       onMouseDown={(e) => {
         presionFuera.current = e.target === e.currentTarget;
       }}
@@ -85,7 +85,7 @@ export function Dialogo({
         className={
           sinMarco
             ? `dialogo-entra my-auto w-full ${anchoMax} focus:outline-none`
-            : `losa dialogo-entra my-auto w-full ${anchoMax} rounded-xl border p-3 shadow-2xl shadow-black/60 focus:outline-none sm:p-5`
+            : `losa dialogo-entra my-auto w-full ${anchoMax} rounded-2xl border border-borde p-3 shadow-[0_24px_60px_-16px_rgb(0_0_0/0.9),0_0_0_1px_rgb(255_255_255/0.04)] focus:outline-none sm:p-5`
         }
       >
         {!sinMarco && (

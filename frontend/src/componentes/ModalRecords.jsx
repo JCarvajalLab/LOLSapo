@@ -236,10 +236,10 @@ export function ModalRecords({
           /* Pestaña: Comparador Cara a Cara */
           <div className="space-y-6">
             {/* Cabecera Versus Cinemática (Arena Face-Off) */}
-            <div className="relative overflow-hidden rounded-2xl border border-borde/70 bg-gradient-to-b from-[#0e1628] to-[#070b14] p-4 sm:p-5 shadow-xl">
+            <div className="relative overflow-hidden rounded-2xl border border-borde bg-gradient-to-b from-superficie to-fondo p-4 sm:p-5 shadow-xl">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-center relative z-10">
                 {/* Tarjeta Jugador A */}
-                <div className="relative overflow-hidden rounded-xl border border-sky-500/40 bg-gradient-to-r from-sky-950/70 via-sky-900/30 to-[#0a1120] p-3.5 sm:p-4 shadow-[0_0_20px_rgba(56,189,248,0.12)]">
+                <div className="relative overflow-hidden rounded-xl border border-sky-500/40 bg-gradient-to-r from-sky-950/60 via-sky-900/25 to-superficie p-3.5 sm:p-4 shadow-[0_0_20px_rgba(56,189,248,0.12)]">
                   {fondoBannerA && (
                     <img
                       src={fondoBannerA}
@@ -260,7 +260,7 @@ export function ModalRecords({
                         id="select-jugador-a"
                         value={slugA}
                         onChange={(e) => setSlugA(e.target.value)}
-                        className="w-full rounded-lg border border-sky-500/50 bg-[#091322] px-2.5 py-1 text-xs font-bold text-white focus:border-sky-400 focus:outline-none cursor-pointer truncate shadow-inner"
+                        className="w-full rounded-lg border border-sky-500/50 bg-fondo/90 px-2.5 py-1 text-xs font-bold text-white focus:border-sky-400 focus:outline-none cursor-pointer truncate shadow-inner"
                       >
                         {listaAmigos.map((a) => (
                           <option key={a.slug} value={a.slug} disabled={a.slug === slugB}>
@@ -335,7 +335,7 @@ export function ModalRecords({
                 </div>
 
                 {/* Tarjeta Jugador B */}
-                <div className="relative overflow-hidden rounded-xl border border-fuchsia-500/40 bg-gradient-to-l from-fuchsia-950/70 via-fuchsia-900/30 to-[#120a1c] p-3.5 sm:p-4 shadow-[0_0_20px_rgba(217,70,239,0.12)]">
+                <div className="relative overflow-hidden rounded-xl border border-fuchsia-500/40 bg-gradient-to-l from-fuchsia-950/60 via-fuchsia-900/25 to-superficie p-3.5 sm:p-4 shadow-[0_0_20px_rgba(217,70,239,0.12)]">
                   {fondoBannerB && (
                     <img
                       src={fondoBannerB}
@@ -364,7 +364,7 @@ export function ModalRecords({
                         id="select-jugador-b"
                         value={slugB}
                         onChange={(e) => setSlugB(e.target.value)}
-                        className="w-full rounded-lg border border-fuchsia-500/50 bg-[#160b24] px-2.5 py-1 text-xs font-bold text-white focus:border-fuchsia-400 focus:outline-none cursor-pointer truncate text-right shadow-inner"
+                        className="w-full rounded-lg border border-fuchsia-500/50 bg-fondo/90 px-2.5 py-1 text-xs font-bold text-white focus:border-fuchsia-400 focus:outline-none cursor-pointer truncate text-right shadow-inner"
                       >
                         {listaAmigos.map((a) => (
                           <option key={a.slug} value={a.slug} disabled={a.slug === slugA}>
@@ -399,7 +399,7 @@ export function ModalRecords({
                     {/* Cabecera de Categoría con Marcador Parcial */}
                     <div className="flex items-center justify-between border-b border-borde/60 pb-2">
                       <div className="flex items-center gap-2">
-                        <span className="h-2 w-2 rounded-full bg-sapo shadow-[0_0_8px_rgba(56,189,248,0.6)]" />
+                        <span className="h-2 w-2 rounded-full bg-sapo shadow-[0_0_8px_color-mix(in_srgb,var(--color-sapo)_60%,transparent)]" />
                         <h3 className="text-xs font-titulo font-bold tracking-wider uppercase text-texto">
                           {cat.titulo}
                         </h3>
@@ -456,7 +456,7 @@ function TarjetaRecordModal({ metrica, item, ddragon }) {
     <div
       className={`group relative flex flex-col justify-between overflow-hidden rounded-xl border transition-all duration-300 min-h-[195px] p-3 sm:p-3.5 ${
         tieneDato
-          ? "border-sky-950/70 bg-[#0b1220]/90 hover:border-sky-500/80 hover:shadow-[0_0_24px_rgba(56,189,248,0.28)] hover:-translate-y-0.5"
+          ? "border-sky-900/60 bg-superficie/95 hover:border-sky-500/80 hover:shadow-[0_0_24px_rgba(56,189,248,0.28)] hover:-translate-y-0.5"
           : "border-borde/40 bg-superficie/20"
       }`}
     >
@@ -471,7 +471,7 @@ function TarjetaRecordModal({ metrica, item, ddragon }) {
       )}
 
       {/* Gradiente oscuro para contraste y legibilidad perfecta */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#080d19] via-[#080d19]/65 to-[#080d19]/40 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-fondo via-fondo/70 to-fondo/45 pointer-events-none" />
 
       {/* Contenido en primer plano */}
       <div className="relative z-10 flex flex-col justify-between h-full">
@@ -587,12 +587,12 @@ function FilaComparacionDuelo({ comp, ddragon }) {
     <div
       className={`group relative flex items-center justify-between gap-2 sm:gap-4 p-2.5 sm:p-3 rounded-xl border transition-all duration-200 ${
         esGanadorA
-          ? "border-sky-500/35 bg-gradient-to-r from-sky-950/40 via-[#0a0f1d] to-[#0a0f1d] hover:border-sky-500/70"
+          ? "border-sky-500/35 bg-gradient-to-r from-sky-950/35 via-superficie to-superficie hover:border-sky-500/70"
           : esGanadorB
-            ? "border-fuchsia-500/35 bg-gradient-to-l from-fuchsia-950/40 via-[#0a0f1d] to-[#0a0f1d] hover:border-fuchsia-500/70"
+            ? "border-fuchsia-500/35 bg-gradient-to-l from-fuchsia-950/35 via-superficie to-superficie hover:border-fuchsia-500/70"
             : esEmpate
-              ? "border-amber-500/40 bg-gradient-to-r from-amber-950/25 via-[#0d121f] to-amber-950/25 hover:border-amber-400/60 shadow-[0_0_12px_rgba(251,191,36,0.08)]"
-              : "border-borde/40 bg-[#0a0f1d]/70 hover:border-borde"
+              ? "border-amber-500/40 bg-gradient-to-r from-amber-950/25 via-superficie to-amber-950/25 hover:border-amber-400/60 shadow-[0_0_12px_rgba(251,191,36,0.08)]"
+              : "border-borde/60 bg-superficie/80 hover:border-borde"
       }`}
     >
       {/* Lado Jugador A */}

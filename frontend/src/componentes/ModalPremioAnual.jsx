@@ -627,7 +627,7 @@ export function ModalPremioAnual({ tipo, anio, lista = [], porSlug, ddragon, onC
                         claveDetalleRef.current = claveItem;
                         setDetalleActivo(item);
                       }}
-                      className={`group/fila ${estiloBase} cursor-pointer text-left transition-all duration-150 hover:-translate-y-0.5 hover:border-sapo/80 hover:bg-superficie-alta/70 hover:shadow-[0_6px_18px_-8px_rgba(245,184,61,0.35)] active:translate-y-0 motion-reduce:hover:translate-y-0 focus-visible:ring-2 focus-visible:ring-sapo focus-visible:outline-none`}
+                      className={`group/fila ${estiloBase} cursor-pointer text-left transition-all duration-150 hover:-translate-y-0.5 hover:border-sapo/80 hover:bg-superficie-alta/70 hover:shadow-[0_6px_18px_-8px_color-mix(in_srgb,var(--color-sapo)_35%,transparent)] active:translate-y-0 motion-reduce:hover:translate-y-0 focus-visible:ring-2 focus-visible:ring-sapo focus-visible:outline-none`}
                     >
                       {numero}
                       {cuerpo}

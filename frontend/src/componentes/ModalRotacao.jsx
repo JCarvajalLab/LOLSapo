@@ -554,7 +554,7 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-1 left-1/2 z-20 w-[92px] -translate-x-1/2 rounded-md border-2 border-sapo/80 bg-sapo/5 shadow-[0_0_20px_rgba(245,184,61,0.2)]"
+                className="pointer-events-none absolute inset-y-1 left-1/2 z-20 w-[92px] -translate-x-1/2 rounded-md border-2 border-sapo/80 bg-sapo/5 shadow-[0_0_20px_color-mix(in_srgb,var(--color-sapo)_22%,transparent)]"
               />
               <div
                 aria-hidden="true"
