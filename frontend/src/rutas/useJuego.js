@@ -25,6 +25,16 @@ export function useJuego() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!estado.rutaValida) {
+      document.title = "LOLSapo · Página no encontrada";
+    } else if (estado.juego === "tft") {
+      document.title = "LOLSapo · TFT";
+    } else {
+      document.title = "LOLSapo · Estadísticas de LoL y TFT";
+    }
+  }, [estado.juego, estado.rutaValida]);
+
   const cambiar = useCallback((nuevo) => {
     if (nuevo !== "lol" && nuevo !== "tft") return;
     setEstado({ juego: nuevo, rutaValida: true });
