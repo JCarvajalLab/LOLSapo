@@ -8,16 +8,12 @@ export function PaginaNoEncontrada({ onVolverInicio, onIrTft }) {
   return (
     <section
       aria-labelledby="titulo-404"
-      className="relative flex min-h-[calc(100vh-16rem)] items-center justify-center overflow-hidden px-4 py-8 sm:py-12"
+      className="relative flex min-h-[calc(100vh-14rem)] items-center justify-center px-4 py-8 sm:py-12"
     >
-      <div
-        className="pointer-events-none absolute -top-24 left-1/4 -z-10 h-96 w-96 rounded-full bg-ranked/12 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute right-1/4 -bottom-24 -z-10 h-96 w-96 rounded-full bg-sapo/10 blur-3xl"
-        aria-hidden="true"
-      />
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-ranked/10 blur-3xl" />
+        <div className="absolute right-1/4 -bottom-24 h-96 w-96 rounded-full bg-sapo/10 blur-3xl" />
+      </div>
 
       <div className="mx-auto w-full max-w-5xl">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
@@ -276,7 +272,7 @@ export function PaginaNoEncontrada({ onVolverInicio, onIrTft }) {
               id="titulo-404"
               className="mt-4 font-titulo text-6xl font-black tracking-tight text-texto sm:text-7xl lg:text-8xl"
             >
-              4<span className="text-sapo">0</span>4
+              4<span className="texto-gradiente">0</span>4
             </h1>
 
             <h2 className="mt-2 font-titulo text-2xl font-bold tracking-tight text-texto sm:text-3xl">
