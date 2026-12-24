@@ -283,6 +283,20 @@ body {
   border-color: color-mix(in srgb, var(--color-texto-suave) 45%, var(--color-borde));
 }
 
+/* Indicador deslizante del selector League of Legends | TFT (estilo switch físico). */
+.indicador-juego {
+  transition:
+    transform 420ms cubic-bezier(0.34, 1.25, 0.64, 1),
+    width 420ms cubic-bezier(0.34, 1.25, 0.64, 1),
+    opacity 150ms ease;
+  will-change: transform, width;
+}
+@media (prefers-reduced-motion: reduce) {
+  .indicador-juego {
+    transition: none;
+  }
+}
+
 /* Chevron de las filas de amigo: gira al abrir (responde al clic). */
 .chevron {
   transition: rotate 160ms ease-out, transform 160ms ease-out;

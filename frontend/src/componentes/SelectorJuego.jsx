@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 export const JUEGOS = [
   { clave: "lol", etiqueta: "League of Legends" },
@@ -9,11 +9,56 @@ export const idPestana = (clave) => `pestana-${clave}`;
 export const idPanelJuego = (clave) => `vista-${clave}`;
 
 /**
- * Pestañas League of Legends | TFT con el patrón accesible de tablist:
- * flechas izquierda y derecha (y Inicio/Fin) mueven el foco y activan la pestaña.
+ * Pestañas League of Legends | TFT con indicador deslizante tipo switch (sliding pill).
+ * Sigue el patrón accesible de tablist: flechas izquierda/derecha e Inicio/Fin cambian de pestaña.
  */
 export function SelectorJuego({ juego, onCambiar }) {
+  const contenedorRef = useRef(null);
+  const indicadorRef = useRef(null);
   const refs = useRef({});
+  const listoRef = useRef(false);
+  const [medido, setMedido] = useState(false);
+
+  useLayoutEffect(() => {
+    const actualizar = (animar) => {
+      const activoEl = refs.current[juego];
+      const ind = indicadorRef.current;
+      if (!activoEl || !ind) return;
+      const ancho = activoEl.offsetWidth;
+      if (ancho <= 0) return;
+
+      if (!animar) {
+        const previa = ind.style.transition;
+        ind.style.transition = "none";
+        ind.style.width = `${ancho}px`;
+        ind.style.transform = `translate3d(${activoEl.offsetLeft}px, 0, 0)`;
+        ind.style.opacity = "1";
+        void ind.offsetWidth;
+        ind.style.transition = previa;
+      } else {
+        ind.style.width = `${ancho}px`;
+        ind.style.transform = `translate3d(${activoEl.offsetLeft}px, 0, 0)`;
+        ind.style.opacity = "1";
+      }
+      setMedido(true);
+    };
+
+    actualizar(listoRef.current);
+    listoRef.current = true;
+
+    const cont = contenedorRef.current;
+    if (!cont || typeof ResizeObserver === "undefined") return undefined;
+    let primeraVez = true;
+    const ro = new ResizeObserver(() => {
+      if (primeraVez) {
+        primeraVez = false;
+        return;
+      }
+      actualizar(false);
+    });
+    ro.observe(cont);
+    return () => ro.disconnect();
+  }, [juego]);
 
   function alTeclear(e) {
     const actual = JUEGOS.findIndex((j) => j.clave === juego);
@@ -31,11 +76,19 @@ export function SelectorJuego({ juego, onCambiar }) {
 
   return (
     <div
+      ref={contenedorRef}
       role="tablist"
       aria-label="Juego"
-      className="inline-flex w-full items-center gap-1 rounded-full border border-borde bg-superficie p-1 shadow-[inset_0_1px_0_0_var(--color-luz)] sm:w-auto"
+      className="relative inline-flex w-full items-center gap-1 rounded-full border border-borde bg-superficie p-1 shadow-[inset_0_1px_0_0_var(--color-luz)] sm:w-auto"
       onKeyDown={alTeclear}
     >
+      {/* Píldora jade que se desliza físicamente entre ambas pestañas */}
+      <span
+        ref={indicadorRef}
+        aria-hidden="true"
+        className="indicador-juego pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-sapo opacity-0 shadow-[0_2px_12px_color-mix(in_srgb,var(--color-sapo)_40%,transparent)]"
+      />
+
       {JUEGOS.map((j) => {
         const activo = j.clave === juego;
         return (
@@ -51,10 +104,12 @@ export function SelectorJuego({ juego, onCambiar }) {
             aria-controls={idPanelJuego(j.clave)}
             tabIndex={activo ? 0 : -1}
             onClick={() => onCambiar(j.clave)}
-            className={`min-h-11 flex-1 cursor-pointer rounded-full px-4 font-titulo text-sm font-bold transition-[background-color,color,transform,box-shadow] duration-150 active:scale-[0.98] sm:flex-initial ${
+            className={`relative z-10 min-h-11 flex-1 cursor-pointer rounded-full px-4 font-titulo text-sm font-bold transition-colors duration-200 active:scale-[0.98] sm:flex-initial ${
               activo
-                ? "bg-sapo text-fondo shadow-[0_2px_10px_color-mix(in_srgb,var(--color-sapo)_35%,transparent)]"
-                : "text-texto-suave hover:bg-superficie-alta/70 hover:text-texto"
+                ? medido
+                  ? "text-black"
+                  : "bg-sapo text-black shadow-[0_2px_12px_color-mix(in_srgb,var(--color-sapo)_40%,transparent)]"
+                : "text-texto-suave hover:text-texto"
             }`}
           >
             {j.etiqueta}
