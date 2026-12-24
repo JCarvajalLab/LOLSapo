@@ -33,6 +33,7 @@ describe("vista de TFT con datos", () => {
   it("muestra Estado de conexión, En partida, ranking y una fila por amigo", () => {
     renderVista(crearDatosTft());
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
+      "Tu grupo de TFT, medido al detalle",
       "Estado de conexión(0/3 en línea)",
       "●En partida",
       "Ranking",

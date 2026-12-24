@@ -411,7 +411,7 @@ export function SeccionConexion({
                 aria-label={`Estado de conexión de ${nombre}: ${ariaEstado}`}
                 className={`flex h-full w-full cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left transition-colors ${
                   conectado
-                    ? "border-emerald-500/40 bg-emerald-950/20 hover:border-emerald-400/60"
+                    ? "border-green-500/40 bg-green-950/20 hover:border-green-400/60"
                     : "losa hover:border-texto-suave/50 hover:bg-superficie-alta/40"
                 }`}
                 title={conectado ? tooltipEstado : undefined}
@@ -427,7 +427,9 @@ export function SeccionConexion({
                   <span
                     aria-hidden="true"
                     className={`absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-superficie ${
-                      conectado ? "bg-emerald-500" : estadoDesc.puntoClase
+                      conectado
+                    ? "bg-green-500 shadow-[0_0_8px_rgb(34_197_94/0.6)]"
+                    : estadoDesc.puntoClase
                     }`}
                   />
                 </div>
@@ -439,7 +441,7 @@ export function SeccionConexion({
                       data-estado-conexion={conectado ? "conectado" : estadoDesc.clave}
                       title={!conectado ? tooltipEstado : undefined}
                       className={`inline-flex shrink-0 items-center gap-1 text-[11px] font-medium ${
-                        conectado ? "text-emerald-400" : estadoDesc.textoClase
+                        conectado ? "text-green-400" : estadoDesc.textoClase
                       }`}
                     >
                       <IconoEstado clave={conectado ? "conectado" : estadoDesc.clave} />
@@ -459,7 +461,7 @@ export function SeccionConexion({
                             />
                           )}
                           {juego === "tft" && (
-                            <span className="rounded bg-emerald-500/20 px-1 py-px text-[10px] font-semibold text-emerald-300">
+                            <span className="rounded bg-green-500/20 px-1 py-px text-[10px] font-semibold text-green-300">
                               TFT
                             </span>
                           )}

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAhora } from "./datos/useAhora.js";
 import { useDatosLol } from "./datos/useDatosLol.js";
 import { useDatosTft } from "./datos/useDatosTft.js";
@@ -7,10 +7,12 @@ import { rutaDeAmigo } from "./rutas/hash.js";
 import { useAmigosAbiertos, useAmigosAbiertosLocal } from "./rutas/useAmigosAbiertos.js";
 import { useJuego } from "./rutas/useJuego.js";
 import { BarraRotacao } from "./componentes/BarraRotacao.jsx";
+import { CursorGlow } from "./componentes/CursorGlow.jsx";
 import { Encabezado } from "./componentes/Encabezado.jsx";
 import { EsqueletoPagina } from "./componentes/Esqueleto.jsx";
 import { ErrorCarga, EstadoVacio } from "./componentes/Estados.jsx";
 import { FilaAmigo, idBotonAmigo } from "./componentes/FilaAmigo.jsx";
+import { HeroDashboard } from "./componentes/HeroDashboard.jsx";
 import { ModalCampeones } from "./componentes/ModalCampeones.jsx";
 import { ModalRecapJugador } from "./componentes/ModalRecapJugador.jsx";
 import { ModalRecords } from "./componentes/ModalRecords.jsx";
@@ -48,14 +50,15 @@ export default function App({ fetchFn }) {
   const actual = juego === "tft" ? tft : { datos, cargando, error };
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="relative flex min-h-screen flex-col">
+      <CursorGlow />
       <a
         href="#contenido"
         onClick={(e) => {
           e.preventDefault();
           document.getElementById("contenido")?.focus();
         }}
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:rounded focus:bg-superficie focus:px-3 focus:py-2"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-superficie focus:px-3 focus:py-2"
       >
         Saltar al contenido
       </a>
@@ -67,7 +70,7 @@ export default function App({ fetchFn }) {
         onCambiarJuego={cambiarJuego}
       />
 
-      <main id="contenido" tabIndex={-1} aria-busy={actual.cargando} className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-12 focus:outline-none sm:pt-8">
+      <main id="contenido" tabIndex={-1} aria-busy={actual.cargando} className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-12 focus:outline-none sm:pt-8">
         {!rutaValida ? (
           <PaginaNoEncontrada
             onVolverInicio={() => cambiarJuego("lol")}
@@ -97,7 +100,7 @@ export default function App({ fetchFn }) {
         )}
       </main>
 
-      <footer className="border-t border-borde">
+      <footer className="relative z-10 border-t border-borde">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs leading-relaxed text-texto-suave sm:flex-row sm:items-start sm:gap-6">
           <p aria-hidden="true" className="marcador shrink-0 text-base leading-none text-texto">
             LOL<span className="text-sapo">Sapo</span>
@@ -109,7 +112,33 @@ export default function App({ fetchFn }) {
           </p>
         </div>
       </footer>
+
+      <BotonSubir />
     </div>
+  );
+}
+
+function BotonSubir() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const alScrollear = () => setVisible(window.scrollY > 420);
+    alScrollear();
+    window.addEventListener("scroll", alScrollear, { passive: true });
+    return () => window.removeEventListener("scroll", alScrollear);
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <button
+      type="button"
+      onClick={() => window.scrollTo?.({ top: 0, behavior: "smooth" })}
+      aria-label="Volver arriba"
+      className="fixed right-5 bottom-5 z-40 flex size-11 cursor-pointer items-center justify-center rounded-full bg-sapo text-lg font-bold text-black shadow-[0_8px_24px_rgb(0_212_170/0.35)] transition-[transform,filter] duration-150 hover:brightness-110 active:scale-95"
+    >
+      <span aria-hidden="true">↑</span>
+    </button>
   );
 }
 
@@ -183,6 +212,8 @@ function VistaLol({ datos, error, datosTft, ahora, abiertos, alternar, abrir, en
 
   return (
     <div className="space-y-8 sm:space-y-10">
+      <HeroDashboard datos={datos} datosTft={datosTft} />
+
       <SeccionConexion
         amigos={datos.amigos}
         amigosTft={datosTft?.amigos}

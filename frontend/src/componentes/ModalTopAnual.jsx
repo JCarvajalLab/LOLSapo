@@ -174,7 +174,7 @@ export function ModalTopAnual({
                   primero ? "border-sapo/60 bg-sapo-fondo" : "border-borde bg-fondo"
                 } ${
                   clicable
-                    ? "hover:-translate-y-0.5 hover:border-sapo/80 hover:bg-superficie-alta/70 hover:shadow-[0_6px_18px_-8px_rgba(245,184,61,0.35)] active:translate-y-0 motion-reduce:hover:translate-y-0"
+                    ? "hover:-translate-y-0.5 hover:border-sapo/80 hover:bg-superficie-alta/70 hover:shadow-[0_6px_18px_-8px_color-mix(in_srgb,var(--color-sapo)_35%,transparent)] active:translate-y-0 motion-reduce:hover:translate-y-0"
                     : ""
                 }`}
               >
