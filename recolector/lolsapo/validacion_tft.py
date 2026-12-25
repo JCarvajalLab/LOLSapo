@@ -108,6 +108,15 @@ def _unidad(datos) -> dict:
     }
 
 
+def _unidades_ordenadas(datos, *, estricto: bool = True) -> list[dict]:
+    """Valida y ordena unidades de tablero (más estrellas y rareza primero)."""
+    cruda = _lista(datos, "units")
+    if estricto and len(cruda) > MAX_UNIDADES:
+        raise DatoInvalido("demasiadas unidades")
+    unidades = [_unidad(u) for u in cruda[:MAX_UNIDADES]]
+    return sorted(unidades, key=lambda u: (-u["estrellas"], -u["rareza"], u["id"]))
+
+
 def _rasgos_activos(rasgos: list) -> list[dict]:
     """Solo los rasgos activos: primero los de varias unidades, del más fuerte al más débil.
 
@@ -152,9 +161,7 @@ def resumir_partida_tft(datos, puuid: str, id_esperado: str | None = None) -> di
     puesto = _entero(jugador.get("placement"), "placement", minimo=1)
     if puesto > MAX_JUGADORES:
         raise DatoInvalido(f"puesto fuera de rango: {puesto}")
-    unidades = [_unidad(u) for u in _lista(jugador.get("units", []), "units")]
-    if len(unidades) > MAX_UNIDADES:
-        raise DatoInvalido("demasiadas unidades")
+    unidades = _unidades_ordenadas(jugador.get("units", []), estricto=True)
     queue_id = info.get("queueId", info.get("queue_id"))
     duracion = info.get("game_length", 0)
     if isinstance(duracion, bool) or not isinstance(duracion, int | float) or duracion < 0:
@@ -172,7 +179,7 @@ def resumir_partida_tft(datos, puuid: str, id_esperado: str | None = None) -> di
         "eliminados": _entero(jugador.get("players_eliminated", 0), "players_eliminated"),
         "danio": _entero(jugador.get("total_damage_to_players", 0), "total_damage_to_players"),
         # Las de más estrellas y más caras primero.
-        "unidades": sorted(unidades, key=lambda u: (-u["estrellas"], -u["rareza"], u["id"])),
+        "unidades": unidades,
         "rasgos": _rasgos_activos(_lista(jugador.get("traits", []), "traits")),
         "participantes": sorted(
             (
@@ -180,6 +187,15 @@ def resumir_partida_tft(datos, puuid: str, id_esperado: str | None = None) -> di
                     "puuid": _puuid_opcional(p.get("puuid")),
                     "nombre": _nombre_visible(p.get("riotIdGameName"), p.get("riotIdTagline")),
                     "puesto": _entero(p.get("placement"), "placement", minimo=1),
+                    "nivel": _entero(p.get("level", 0), "level"),
+                    "ronda": _entero(p.get("last_round", 0), "last_round"),
+                    "eliminados": _entero(p.get("players_eliminated", 0), "players_eliminated"),
+                    "danio": _entero(
+                        p.get("total_damage_to_players", 0), "total_damage_to_players"
+                    ),
+                    "oro": _entero(p.get("gold_left", 0), "gold_left"),
+                    "rasgos": _rasgos_activos(_lista(p.get("traits", []), "traits")),
+                    "unidades": _unidades_ordenadas(p.get("units", []), estricto=p is jugador),
                 }
                 for p in participantes
             ),

@@ -93,9 +93,14 @@ def completa(partida: dict) -> bool:
     """
     if not (isinstance(partida, dict) and "participantes" in partida and "danio" in partida):
         return False
-    # En TFT las partidas traen "puesto" o "unidades", y sus participantes
-    # no llevan items ni asesinatos.
+    # En TFT las partidas traen "puesto" o "unidades"; sus participantes llevan
+    # el tablero de los 8 jugadores ("unidades") en la versión actual del registro.
     if "puesto" in partida or "unidades" in partida:
+        parts = partida.get("participantes")
+        if isinstance(parts, list) and parts:
+            p0 = parts[0]
+            if isinstance(p0, dict) and "unidades" not in p0:
+                return False
         return True
     parts = partida.get("participantes")
     if isinstance(parts, list) and parts:
