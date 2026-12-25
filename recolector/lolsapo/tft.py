@@ -32,6 +32,7 @@ from .registro import (
     ultimas_partidas,
 )
 from .riot_api import ClienteRiot, ErrorAutenticacion, ErrorRiot
+from .rivalidad_tft import calcular_rivalidad_tft
 from .validacion import DatoInvalido, validar_ids_partidas, validar_invocador
 from .validacion_tft import (
     es_partida_tft,
@@ -467,6 +468,12 @@ def ejecutar_tft(
         log.error("No se pudo calcular el recap anual de TFT (%s)", type(error).__name__)
         recap = None
 
+    try:
+        rivalidad = calcular_rivalidad_tft(registradas)
+    except Exception as error:
+        log.error("No se pudo calcular la rivalidad de TFT (%s)", type(error).__name__)
+        rivalidad = None
+
     salida = {
         "version": VERSION_SALIDA_TFT,
         "actualizado": ahora.isoformat(timespec="seconds").replace("+00:00", "Z"),
@@ -480,6 +487,7 @@ def ejecutar_tft(
         "ranking": calcular_ranking_tft(entradas),
         "destacados": destacados,
         "recap": recap,
+        "rivalidad": rivalidad,
     }
 
     # Mismas barreras que lol.json: ninguna key ni PUUID en un archivo que lee la web.
