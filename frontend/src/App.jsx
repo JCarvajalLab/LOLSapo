@@ -183,7 +183,14 @@ function VistaLol({ datos, error, datosTft, ahora, abiertos, alternar, abrir, en
   const refBotonRotacao = useRef(null);
 
   if (error && !datos) return <ErrorCarga error={error} />;
-  if (!datos) return <EsqueletoPagina />;
+  if (!datos) {
+    return (
+      <div className="space-y-8 sm:space-y-10">
+        <HeroDashboard datos={null} datosTft={datosTft} ahora={ahora} />
+        <EsqueletoPagina />
+      </div>
+    );
+  }
 
   const actualizadoMs = isoAMs(datos.actualizado);
   const amigoSinergia = sinergiaDe && datos.amigos.find((a) => a.slug === sinergiaDe.slug);

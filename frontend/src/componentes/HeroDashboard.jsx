@@ -6,9 +6,8 @@ import { esNumero, isoAMs } from "../logica/formato.js";
  * Muestra 3 métricas de grupo concretas y dinámicas con su subetiqueta explicativa.
  */
 export function HeroDashboard({ datos, datosTft, modo = "lol", ahora = null }) {
-  if (!datos && !datosTft) return null;
-
   const esTft = modo === "tft";
+  const cargando = esTft ? !datosTft : !datos;
   const amigosBase = Array.isArray(datos?.amigos)
     ? datos.amigos
     : Array.isArray(datosTft?.amigos)
@@ -90,7 +89,11 @@ export function HeroDashboard({ datos, datosTft, modo = "lol", ahora = null }) {
               En partida
             </dt>
             <dd className="cifras mt-1 font-titulo text-xl font-bold text-sapo sm:text-3xl">
-              {enLinea}/{totalAmigos}
+              {cargando || totalAmigos === 0 ? (
+                <span className="text-texto-suave">—</span>
+              ) : (
+                `${enLinea}/${totalAmigos}`
+              )}
             </dd>
             <dd className="mt-0.5 text-[11px] text-texto-suave">LoL y TFT ahora</dd>
           </div>
@@ -99,7 +102,9 @@ export function HeroDashboard({ datos, datosTft, modo = "lol", ahora = null }) {
               {esTft ? "Semana (TFT)" : "Hoy (grupo)"}
             </dt>
             <dd className="cifras mt-1 font-titulo text-xl font-bold sm:text-3xl">
-              {esTft ? (
+              {cargando ? (
+                <span className="text-texto-suave">—</span>
+              ) : esTft ? (
                 tieneSemTft ? (
                   <span className="texto-gradiente">{balSemTft.top4_pct ?? 0}%</span>
                 ) : (
@@ -112,13 +117,15 @@ export function HeroDashboard({ datos, datosTft, modo = "lol", ahora = null }) {
               )}
             </dd>
             <dd className="mt-0.5 text-[11px] text-texto-suave">
-              {esTft
-                ? tieneSemTft
-                  ? `${balSemTft.partidas} p · Top 4`
-                  : "Sin partidas esta semana"
-                : tieneHoy
-                  ? "Balance del día"
-                  : "Sin partidas hoy"}
+              {cargando
+                ? "Cargando…"
+                : esTft
+                  ? tieneSemTft
+                    ? `${balSemTft.partidas} p · Top 4`
+                    : "Sin partidas esta semana"
+                  : tieneHoy
+                    ? "Balance del día"
+                    : "Sin partidas hoy"}
             </dd>
           </div>
           <div>
@@ -126,7 +133,9 @@ export function HeroDashboard({ datos, datosTft, modo = "lol", ahora = null }) {
               {esTft ? "Mes (TFT)" : "Mes (grupo)"}
             </dt>
             <dd className="cifras mt-1 font-titulo text-xl font-bold sm:text-3xl">
-              {esTft ? (
+              {cargando ? (
+                <span className="text-texto-suave">—</span>
+              ) : esTft ? (
                 tieneMesTft ? (
                   <span className="texto-gradiente-calido">{balMesTft.top4_pct ?? 0}%</span>
                 ) : (
@@ -139,13 +148,15 @@ export function HeroDashboard({ datos, datosTft, modo = "lol", ahora = null }) {
               )}
             </dd>
             <dd className="mt-0.5 text-[11px] text-texto-suave">
-              {esTft
-                ? tieneMesTft
-                  ? `${balMesTft.partidas} p · ${balMesTft.primeros ?? 0} primeros`
-                  : "Sin partidas este mes"
-                : tieneMes
-                  ? "Balance del mes"
-                  : "Sin partidas este mes"}
+              {cargando
+                ? "Cargando…"
+                : esTft
+                  ? tieneMesTft
+                    ? `${balMesTft.partidas} p · ${balMesTft.primeros ?? 0} primeros`
+                    : "Sin partidas este mes"
+                  : tieneMes
+                    ? "Balance del mes"
+                    : "Sin partidas este mes"}
             </dd>
           </div>
         </dl>
