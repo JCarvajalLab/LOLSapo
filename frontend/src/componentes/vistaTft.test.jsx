@@ -693,4 +693,117 @@ describe("destacados de la semana y del mes en TFT", () => {
     renderVista(datos);
     expect(screen.queryByRole("heading", { name: "Destacados de la semana (TFT)" })).not.toBeInTheDocument();
   });
+
+  it("muestra KPIs reales en HeroDashboard TFT, destacados anuales y abre ModalRecapTft", async () => {
+    const datos = crearDatosTft();
+    const primero = datos.amigos[0];
+    datos.destacados = {
+      semana_desde: 1790884800000,
+      balance_semana: {
+        partidas: 4,
+        primeros: 1,
+        top4: 3,
+        top4_pct: 75,
+        promedio: 3.1,
+        amigos: [primero.slug],
+        jugadas: { [primero.slug]: 4 },
+      },
+      balance_mes: {
+        partidas: 10,
+        primeros: 3,
+        top4: 7,
+        top4_pct: 70,
+        promedio: 3.3,
+        amigos: [primero.slug],
+        jugadas: { [primero.slug]: 10 },
+      },
+      mes: {
+        anio: 2026,
+        mes: 12,
+        nombre: "diciembre",
+        desde: 1796094000000,
+        hasta: 1798772400000,
+        cerrado: false,
+      },
+      anual: {
+        anios: [2026],
+        anio_actual: 2026,
+        por_anio: {
+          2026: {
+            mas_primeros: { amigos: [primero.slug], partidas: 12, primeros: 3, top4: 8, top4_pct: 66.7, promedio: 3.2 },
+            mejor_promedio: { amigos: [primero.slug], partidas: 12, primeros: 3, top4: 8, top4_pct: 66.7, promedio: 3.2 },
+            mejor_top4_pct: { amigos: [primero.slug], partidas: 12, primeros: 3, top4: 8, top4_pct: 66.7, promedio: 3.2 },
+            record_danio: { amigos: [primero.slug], danio: 192, puesto: 1, modo: "Clasificatoria" },
+            mas_octavos: { amigos: [primero.slug], partidas: 12, octavos: 2 },
+            peor_promedio: { amigos: [primero.slug], partidas: 12, top4_pct: 66.7, promedio: 4.8 },
+            tops: {
+              mas_primeros: [{ amigos: [primero.slug], partidas: 12, primeros: 3, top4: 8, top4_pct: 66.7, promedio: 3.2 }],
+              mejor_promedio: [{ amigos: [primero.slug], partidas: 12, primeros: 3, top4: 8, top4_pct: 66.7, promedio: 3.2 }],
+              mejor_top4_pct: [{ amigos: [primero.slug], partidas: 12, primeros: 3, top4: 8, top4_pct: 66.7, promedio: 3.2 }],
+              record_danio: [{ amigos: [primero.slug], danio: 192, puesto: 1, modo: "Clasificatoria" }],
+              mas_octavos: [{ amigos: [primero.slug], partidas: 12, octavos: 2 }],
+              peor_promedio: [{ amigos: [primero.slug], partidas: 12, top4_pct: 66.7, promedio: 4.8 }],
+            },
+          },
+        },
+      },
+    };
+    datos.recap = {
+      anio_actual: 2026,
+      anios: [2026],
+      por_anio: {
+        2026: {
+          [primero.slug]: {
+            partidas: 12,
+            primeros: 3,
+            top4: 8,
+            top4_pct: 66.7,
+            primeros_pct: 25,
+            promedio: 3.2,
+            puestos: { 1: 3, 2: 2, 3: 2, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1 },
+            horas_jugadas: 6.4,
+            mejor_dia: { fecha: "2026-10-10", partidas: 3, top4: 3, primeros: 2, promedio: 1.7 },
+            peor_dia: { fecha: "2026-10-12", partidas: 2, top4: 0, abajo: 2, promedio: 7.0 },
+            mejor_racha_top4: 4,
+            record_danio: { danio: 192, puesto: 1, fecha: 1791650000000 },
+            eliminados_total: 21,
+            nivel_promedio: 8.5,
+            unidad_favorita: { id: "TFT19_Ahri", partidas: 7, top4: 5, top4_pct: 71.4, promedio: 3.0 },
+            unidades_top: [{ id: "TFT19_Ahri", partidas: 7, top4: 5, top4_pct: 71.4, promedio: 3.0 }],
+            rasgo_favorito: { id: "TFT19_Mage", partidas: 6, top4: 4, top4_pct: 66.7, promedio: 3.2 },
+            composicion_favorita: {
+              rasgo_id: "TFT19_Mage",
+              carry_id: "TFT19_Ahri",
+              partidas: 6,
+              top4: 4,
+              top4_pct: 66.7,
+              promedio: 3.2,
+            },
+            carries_top: [{ id: "TFT19_Ahri", partidas: 7, top4: 5, top4_pct: 71.4, promedio: 3.0 }],
+          },
+        },
+      },
+    };
+
+    renderVista(datos);
+    const hero = screen.getByRole("region", { name: "Resumen del grupo" });
+    expect(within(hero).getByText("75%")).toBeInTheDocument();
+    expect(within(hero).getByText("70%")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Estadísticas del año/ })).toBeInTheDocument();
+    expect(screen.getByText("Rey del #1")).toBeInTheDocument();
+    expect(screen.getByText("Abonado al 8.º")).toBeInTheDocument();
+    expect(screen.getByText("192")).toBeInTheDocument();
+
+    // Abrir ModalRecapTft desde Estado de conexión
+    const botonConexion = screen.getByRole("button", {
+      name: new RegExp(`Estado de conexión de ${primero.nombre}`),
+    });
+    await userEvent.click(botonConexion);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByText(/MI 2026 · TFT/)).toBeInTheDocument();
+    expect(screen.getByText(/Distribución de puestos/i)).toBeInTheDocument();
+    expect(screen.getByText(/4 seguidas/)).toBeInTheDocument();
+    expect(screen.getByText(/Tu composición más usada/i)).toBeInTheDocument();
+    expect(screen.getByText(/Carry top/i)).toBeInTheDocument();
+  });
 });

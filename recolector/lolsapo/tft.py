@@ -19,6 +19,7 @@ from .config import Amigo
 from .destacados_tft import calcular_destacados_tft
 from .modos import MapaModos
 from .ranking import valor_rango
+from .recap_tft import calcular_recap_tft
 from .recolector import MENSAJE_ERROR, SecretoEnSalida, _resolver_puuids
 from .registro import (
     agregar_partidas,
@@ -337,13 +338,15 @@ def _partidas_en_vivo(
     return list(por_id.values())
 
 
-def _elementos_usados(entradas: list[dict], destacados: dict | None = None) -> dict[str, set[str]]:
+def _elementos_usados(
+    entradas: list[dict], destacados: dict | None = None, recap: dict | None = None
+) -> dict[str, set[str]]:
     usados: dict[str, set[str]] = {"campeones": set(), "rasgos": set(), "items": set()}
 
     def agregar_partida(p: dict):
         for unidad in p.get("unidades", []):
             usados["campeones"].add(unidad["id"])
-            usados["items"].update(unidad["items"])
+            usados["items"].update(unidad.get("items", []))
         usados["rasgos"].update(r["id"] for r in p.get("rasgos", []))
 
     for entrada in entradas:
@@ -363,6 +366,42 @@ def _elementos_usados(entradas: list[dict], destacados: dict | None = None) -> d
         for lista_tops in (destacados.get("tops_global") or {}).values():
             for p in lista_tops:
                 agregar_partida(p)
+        anual = destacados.get("anual")
+        if isinstance(anual, dict):
+            for info_anio in (anual.get("por_anio") or {}).values():
+                if not isinstance(info_anio, dict):
+                    continue
+                rd = info_anio.get("record_danio")
+                if isinstance(rd, dict):
+                    agregar_partida(rd)
+                for lista_anual in (info_anio.get("tops") or {}).values():
+                    if isinstance(lista_anual, list):
+                        for p in lista_anual:
+                            if isinstance(p, dict) and ("unidades" in p or "rasgos" in p):
+                                agregar_partida(p)
+
+    if isinstance(recap, dict):
+        for por_amigo in (recap.get("por_anio") or {}).values():
+            if not isinstance(por_amigo, dict):
+                continue
+            for info in por_amigo.values():
+                if not isinstance(info, dict):
+                    continue
+                uf = info.get("unidad_favorita")
+                if isinstance(uf, dict) and uf.get("id"):
+                    usados["campeones"].add(uf["id"])
+                rf = info.get("rasgo_favorito")
+                if isinstance(rf, dict) and rf.get("id"):
+                    usados["rasgos"].add(rf["id"])
+                cf = info.get("composicion_favorita")
+                if isinstance(cf, dict):
+                    if cf.get("rasgo_id"):
+                        usados["rasgos"].add(cf["rasgo_id"])
+                    if cf.get("carry_id"):
+                        usados["campeones"].add(cf["carry_id"])
+                for carry in info.get("carries_top") or []:
+                    if isinstance(carry, dict) and carry.get("id"):
+                        usados["campeones"].add(carry["id"])
 
     return usados
 
@@ -422,18 +461,25 @@ def ejecutar_tft(
         log.error("No se pudieron calcular los destacados de TFT (%s)", type(error).__name__)
         destacados = None
 
+    try:
+        recap = calcular_recap_tft(registradas, ahora_ms)
+    except Exception as error:
+        log.error("No se pudo calcular el recap anual de TFT (%s)", type(error).__name__)
+        recap = None
+
     salida = {
         "version": VERSION_SALIDA_TFT,
         "actualizado": ahora.isoformat(timespec="seconds").replace("+00:00", "Z"),
         "error": MENSAJE_SIN_ACCESO if sin_acceso else None,
         "en_vivo_disponible": espectador.disponible and not sin_acceso,
-        "ddragon": ddragon_tft.para_salida(ddragon, _elementos_usados(entradas, destacados)),
+        "ddragon": ddragon_tft.para_salida(ddragon, _elementos_usados(entradas, destacados, recap)),
         "en_vivo": _partidas_en_vivo(
             activas, mapa, slug_por_puuid, None if sin_acceso else cliente
         ),
         "amigos": entradas,
         "ranking": calcular_ranking_tft(entradas),
         "destacados": destacados,
+        "recap": recap,
     }
 
     # Mismas barreras que lol.json: ninguna key ni PUUID en un archivo que lee la web.

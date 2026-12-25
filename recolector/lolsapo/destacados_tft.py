@@ -17,13 +17,18 @@ Además, `tops` trae el ranking de cada tarjeta (top 5 por amigo) y `tops_global
 o peores partidas del período de forma global.
 """
 
+from collections import defaultdict
 from collections.abc import Iterable
+from datetime import UTC, datetime
+from zoneinfo import ZoneInfo
 
 from .destacados import inicio_de_la_semana, mes_a_mostrar
 from .modos import MapaModos
 
+ZONA_TFT = ZoneInfo("America/Santiago")
 MINIMO_PARTIDAS_SEMANA = 2
 MINIMO_PARTIDAS_MES = 3
+MINIMO_PARTIDAS_ANUAL = 5
 TOP = 5
 
 # Modos excluidos de destacados de TFT (Tutorial y Personalizada)
@@ -304,12 +309,128 @@ def _top_records_tft(
     return sorted(filas, key=orden)[:TOP]
 
 
+def _anio_tft(fecha_ms: int) -> int:
+    return datetime.fromtimestamp(fecha_ms / 1000, tz=UTC).astimezone(ZONA_TFT).year
+
+
+def calcular_destacados_anual_tft(
+    registradas: dict[str, list[dict]],
+    mapa: MapaModos,
+    ahora_ms: int,
+) -> dict:
+    """Calcula el bloque anual de TFT (6 métricas con top por amigo y selector de año)."""
+    anio_actual = _anio_tft(ahora_ms)
+    por_anio_slug: dict[int, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
+    anios_encontrados: set[int] = {anio_actual}
+
+    for slug, partidas in registradas.items():
+        lista = partidas.values() if isinstance(partidas, dict) else partidas
+        for p in lista:
+            if not _completa_tft(p):
+                continue
+            anio = _anio_tft(p["fecha"])
+            anios_encontrados.add(anio)
+            por_anio_slug[anio][slug].append(p)
+
+    anios = sorted((a for a in anios_encontrados if 2026 <= a <= anio_actual), reverse=True)
+    por_anio = {}
+    for anio in anios:
+        del_anio = por_anio_slug[anio]
+        resumenes = []
+        max_danio_por_amigo = []
+        for slug, ps in del_anio.items():
+            if not ps:
+                continue
+            res = _calcular_resumen_jugador(ps)
+            octavos = sum(1 for p in ps if p["puesto"] == 8)
+            eliminados = sum(p["eliminados"] for p in ps if _entero(p.get("eliminados")))
+            resumenes.append(
+                {
+                    "amigos": [slug],
+                    "partidas": res["partidas"],
+                    "primeros": res["primeros"],
+                    "top4": res["top4"],
+                    "top4_pct": res["top4_pct"],
+                    "promedio": res["promedio"],
+                    "octavos": octavos,
+                    "eliminados": eliminados,
+                }
+            )
+            con_danio = [p for p in ps if _entero(p.get("danio")) and p["danio"] > 0]
+            if con_danio:
+                mejor_d = max(con_danio, key=lambda p: (p["danio"], -p["puesto"], p["fecha"]))
+                max_danio_por_amigo.append(_formatear_partida(slug, mejor_d, mapa))
+
+        con_min = [r for r in resumenes if r["partidas"] >= MINIMO_PARTIDAS_ANUAL]
+        base_prom = con_min if con_min else resumenes
+        top_primeros = sorted(
+            [r for r in resumenes if r["primeros"] > 0],
+            key=lambda r: (-r["primeros"], -r["top4"], r["promedio"] or 9, r["amigos"][0]),
+        )[:TOP]
+        top_promedio = sorted(
+            base_prom,
+            key=lambda r: (
+                r["promedio"] if r["promedio"] is not None else 9,
+                -r["partidas"],
+                r["amigos"][0],
+            ),
+        )[:TOP]
+        top_top4_pct = sorted(
+            base_prom,
+            key=lambda r: (
+                -(r["top4_pct"] if r["top4_pct"] is not None else -1),
+                -r["partidas"],
+                r["promedio"] or 9,
+                r["amigos"][0],
+            ),
+        )[:TOP]
+        top_danio = sorted(
+            max_danio_por_amigo,
+            key=lambda p: (-p["danio"], p["puesto"], -p["fecha"], p["amigos"][0]),
+        )[:TOP]
+        top_octavos = sorted(
+            [r for r in resumenes if r["octavos"] > 0],
+            key=lambda r: (-r["octavos"], -(r["promedio"] or 0), r["amigos"][0]),
+        )[:TOP]
+        top_peor_promedio = sorted(
+            base_prom,
+            key=lambda r: (
+                -(r["promedio"] if r["promedio"] is not None else -1),
+                -r["partidas"],
+                r["amigos"][0],
+            ),
+        )[:TOP]
+
+        por_anio[str(anio)] = {
+            "mas_primeros": top_primeros[0] if top_primeros else None,
+            "mejor_promedio": top_promedio[0] if top_promedio else None,
+            "mejor_top4_pct": top_top4_pct[0] if top_top4_pct else None,
+            "record_danio": top_danio[0] if top_danio else None,
+            "mas_octavos": top_octavos[0] if top_octavos else None,
+            "peor_promedio": top_peor_promedio[0] if top_peor_promedio else None,
+            "tops": {
+                "mas_primeros": top_primeros,
+                "mejor_promedio": top_promedio,
+                "mejor_top4_pct": top_top4_pct,
+                "record_danio": top_danio,
+                "mas_octavos": top_octavos,
+                "peor_promedio": top_peor_promedio,
+            },
+        }
+
+    return {
+        "anios": anios,
+        "anio_actual": anio_actual,
+        "por_anio": por_anio,
+    }
+
+
 def calcular_destacados_tft(
     registradas: dict[str, list[dict]],
     mapa: MapaModos,
     ahora_ms: int,
 ) -> dict:
-    """Calcula el bloque de destacados de la semana y del mes para TFT."""
+    """Calcula el bloque de destacados de la semana, del mes y anuales para TFT."""
     desde_semana = inicio_de_la_semana(ahora_ms)
     mes = mes_a_mostrar(ahora_ms)
 
@@ -335,6 +456,8 @@ def calcular_destacados_tft(
         "mas_partidas_mes": _mas_partidas_tft(del_mes),
         "balance_mes": _balance_tft(del_mes),
         "peor_jugador_mes": _partida_destacada_tft(del_mes, mapa, mejor=False),
+        # Bloque anual
+        "anual": calcular_destacados_anual_tft(registradas, mapa, ahora_ms),
         # Tops
         "tops": {
             "mejor_jugador_semana": _top_partidas_tft(semana, mapa, mejor=True),

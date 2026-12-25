@@ -32,6 +32,12 @@ export function HeroDashboard({ datos, datosTft, modo = "lol" }) {
     ((esNumero(balanceMes.victorias) && balanceMes.victorias > 0) ||
       (esNumero(balanceMes.derrotas) && balanceMes.derrotas > 0));
 
+  const balSemTft = esTft ? datosTft?.destacados?.balance_semana : null;
+  const tieneSemTft = Boolean(balSemTft && esNumero(balSemTft.partidas) && balSemTft.partidas > 0);
+
+  const balMesTft = esTft ? datosTft?.destacados?.balance_mes : null;
+  const tieneMesTft = Boolean(balMesTft && esNumero(balMesTft.partidas) && balMesTft.partidas > 0);
+
   return (
     <section
       aria-label="Resumen del grupo"
@@ -86,7 +92,11 @@ export function HeroDashboard({ datos, datosTft, modo = "lol" }) {
             </dt>
             <dd className="cifras mt-1 font-titulo text-xl font-bold sm:text-3xl">
               {esTft ? (
-                <span className="text-texto-suave">—</span>
+                tieneSemTft ? (
+                  <span className="texto-gradiente">{balSemTft.top4_pct ?? 0}%</span>
+                ) : (
+                  <span className="text-texto-suave">0 p</span>
+                )
               ) : tieneHoy ? (
                 <span className="texto-gradiente">{balanceHoy.victorias}V-{balanceHoy.derrotas}D</span>
               ) : (
@@ -94,7 +104,13 @@ export function HeroDashboard({ datos, datosTft, modo = "lol" }) {
               )}
             </dd>
             <p className="mt-0.5 text-[11px] text-texto-suave">
-              {esTft ? "Próximamente" : tieneHoy ? "Balance del día" : "Sin partidas hoy"}
+              {esTft
+                ? tieneSemTft
+                  ? `${balSemTft.partidas} p · Top 4`
+                  : "Sin partidas esta semana"
+                : tieneHoy
+                  ? "Balance del día"
+                  : "Sin partidas hoy"}
             </p>
           </div>
           <div>
@@ -103,7 +119,11 @@ export function HeroDashboard({ datos, datosTft, modo = "lol" }) {
             </dt>
             <dd className="cifras mt-1 font-titulo text-xl font-bold sm:text-3xl">
               {esTft ? (
-                <span className="text-texto-suave">—</span>
+                tieneMesTft ? (
+                  <span className="texto-gradiente-calido">{balMesTft.top4_pct ?? 0}%</span>
+                ) : (
+                  <span className="text-texto-suave">0 p</span>
+                )
               ) : (
                 <span className="texto-gradiente-calido">
                   {tieneMes ? `${balanceMes.victorias}V-${balanceMes.derrotas}D` : "0-0"}
@@ -111,7 +131,13 @@ export function HeroDashboard({ datos, datosTft, modo = "lol" }) {
               )}
             </dd>
             <p className="mt-0.5 text-[11px] text-texto-suave">
-              {esTft ? "Próximamente" : tieneMes ? "Balance del mes" : "Sin partidas este mes"}
+              {esTft
+                ? tieneMesTft
+                  ? `${balMesTft.partidas} p · ${balMesTft.primeros ?? 0} primeros`
+                  : "Sin partidas este mes"
+                : tieneMes
+                  ? "Balance del mes"
+                  : "Sin partidas este mes"}
             </p>
           </div>
         </dl>

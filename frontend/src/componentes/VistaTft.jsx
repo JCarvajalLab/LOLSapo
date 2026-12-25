@@ -6,9 +6,11 @@ import { EsqueletoPagina } from "./Esqueleto.jsx";
 import { ErrorCarga, EstadoVacio } from "./Estados.jsx";
 import { FilaAmigoTft, FilaAmigoTftEsqueleto } from "./FilaAmigoTft.jsx";
 import { HeroDashboard } from "./HeroDashboard.jsx";
+import { ModalRecapTft } from "./ModalRecapTft.jsx";
 import { ModalStatsAmigoTft } from "./ModalStatsAmigoTft.jsx";
 import { Ranking } from "./Ranking.jsx";
 import { SeccionConexion } from "./SeccionConexion.jsx";
+import { SeccionDestacadosAnualTft } from "./SeccionDestacadosAnualTft.jsx";
 import { SeccionDestacadosMesTft } from "./SeccionDestacadosMesTft.jsx";
 import { SeccionDestacadosSemanaTft } from "./SeccionDestacadosSemanaTft.jsx";
 import { SeccionEnPartidaTft } from "./SeccionEnPartidaTft.jsx";
@@ -20,6 +22,7 @@ import { TituloSeccion } from "./TituloSeccion.jsx";
  */
 export function VistaTft({ datos, datosLol = null, error, ahora, abiertos, alternar, abrir, enfocar }) {
   const [modalAmigo, setModalAmigo] = useState(null);
+  const [recapDe, setRecapDe] = useState(null);
 
   if (error && !datos) {
     if (error.tipo === "sin-datos") {
@@ -52,6 +55,16 @@ export function VistaTft({ datos, datosLol = null, error, ahora, abiertos, alter
     enlace?.focus?.();
   };
 
+  const abrirRecap = (slug) => {
+    setRecapDe({ slug, origen: document.activeElement });
+  };
+  const cerrarRecap = () => {
+    const origen = recapDe?.origen;
+    setRecapDe(null);
+    origen?.focus?.();
+  };
+  const amigoRecap = recapDe && datos.amigos.find((a) => a.slug === recapDe.slug);
+
   return (
     <div className="space-y-8 sm:space-y-10">
       {datos.error && (
@@ -74,7 +87,7 @@ export function VistaTft({ datos, datosLol = null, error, ahora, abiertos, alter
         actualizadoTftMs={actualizadoMs}
         ddragon={datosLol?.ddragon ?? datos.ddragon}
         ahora={ahora}
-        onElegirAmigo={abrir}
+        onElegirAmigo={abrirRecap}
       />
 
       <SeccionEnPartidaTft
@@ -99,6 +112,10 @@ export function VistaTft({ datos, datosLol = null, error, ahora, abiertos, alter
             amigos={datos.amigos}
             ddragon={datos.ddragon}
             ahora={ahora}
+          />
+          <SeccionDestacadosAnualTft
+            destacados={datos.destacados}
+            amigos={datos.amigos}
           />
         </>
       )}
@@ -146,6 +163,20 @@ export function VistaTft({ datos, datosLol = null, error, ahora, abiertos, alter
           posicionRanking={datos.ranking?.find((r) => r.slug === modalAmigo.amigo.slug)?.posicion}
           totalAmigos={datos.ranking?.length ?? datos.amigos?.length}
           onCerrar={handleCerrarModal}
+        />
+      )}
+
+      {amigoRecap && (
+        <ModalRecapTft
+          amigo={amigoRecap}
+          datos={datos}
+          ddragon={datos.ddragon}
+          ddragonPerfil={datosLol?.ddragon ?? null}
+          onCerrar={cerrarRecap}
+          onVerPartidas={(slug) => {
+            cerrarRecap();
+            abrir(slug);
+          }}
         />
       )}
     </div>
