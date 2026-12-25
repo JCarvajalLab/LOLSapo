@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-25T00:13:11Z",
+  "actualizado": "2026-12-25T00:14:26Z",
   "amigos": [
     {
       "error": null,
@@ -8069,6 +8069,824 @@
     "version": "16.24.1"
   },
   "destacados": {
+    "anual": {
+      "anio_actual": 2026,
+      "anios": [
+        2026
+      ],
+      "por_anio": {
+        "2026": {
+          "mas_octavos": {
+            "amigos": [
+              "iskrat-las"
+            ],
+            "eliminados": 230,
+            "octavos": 40,
+            "partidas": 468,
+            "primeros": 39,
+            "promedio": 4.47,
+            "top4": 239,
+            "top4_pct": 51.1
+          },
+          "mas_primeros": {
+            "amigos": [
+              "iskrat-las"
+            ],
+            "eliminados": 230,
+            "octavos": 40,
+            "partidas": 468,
+            "primeros": 39,
+            "promedio": 4.47,
+            "top4": 239,
+            "top4_pct": 51.1
+          },
+          "mejor_promedio": {
+            "amigos": [
+              "gralmogeko-las"
+            ],
+            "eliminados": 42,
+            "octavos": 2,
+            "partidas": 50,
+            "primeros": 18,
+            "promedio": 3.18,
+            "top4": 35,
+            "top4_pct": 70.0
+          },
+          "mejor_top4_pct": {
+            "amigos": [
+              "gralmogeko-las"
+            ],
+            "eliminados": 42,
+            "octavos": 2,
+            "partidas": 50,
+            "primeros": 18,
+            "promedio": 3.18,
+            "top4": 35,
+            "top4_pct": 70.0
+          },
+          "peor_promedio": {
+            "amigos": [
+              "nic-las"
+            ],
+            "eliminados": 48,
+            "octavos": 14,
+            "partidas": 148,
+            "primeros": 13,
+            "promedio": 4.53,
+            "top4": 74,
+            "top4_pct": 50.0
+          },
+          "record_danio": {
+            "amigos": [
+              "iskrat-las"
+            ],
+            "danio": 281,
+            "duracion": 2432,
+            "eliminados": 2,
+            "fecha": 1769308943194,
+            "modo": "Clasificatoria",
+            "nivel": 10,
+            "partida_id": "LA2_1565037766",
+            "puesto": 1,
+            "rasgos": [
+              {
+                "estilo": 4,
+                "id": "TFT16_Zaun",
+                "nivel": 3,
+                "unico": false,
+                "unidades": 7
+              },
+              {
+                "estilo": 2,
+                "id": "TFT16_Rapidfire",
+                "nivel": 3,
+                "unico": false,
+                "unidades": 4
+              },
+              {
+                "estilo": 1,
+                "id": "TFT16_Brawler",
+                "nivel": 1,
+                "unico": false,
+                "unidades": 2
+              },
+              {
+                "estilo": 1,
+                "id": "TFT16_Gunslinger",
+                "nivel": 1,
+                "unico": false,
+                "unidades": 2
+              },
+              {
+                "estilo": 1,
+                "id": "TFT16_Juggernaut",
+                "nivel": 1,
+                "unico": false,
+                "unidades": 2
+              },
+              {
+                "estilo": 1,
+                "id": "TFT16_Longshot",
+                "nivel": 1,
+                "unico": false,
+                "unidades": 2
+              },
+              {
+                "estilo": 3,
+                "id": "TFT16_ShyvanaUnique",
+                "nivel": 1,
+                "unico": true,
+                "unidades": 1
+              }
+            ],
+            "ronda": 41,
+            "unidades": [
+              {
+                "estrellas": 3,
+                "id": "TFT16_DrMundo",
+                "items": [
+                  "TFT_Item_GargoyleStoneplate",
+                  "TFT_Item_Redemption",
+                  "TFT_Item_WarmogsArmor"
+                ],
+                "rareza": 2
+              },
+              {
+                "estrellas": 3,
+                "id": "TFT16_Jinx",
+                "items": [
+                  "TFT_Item_InfinityEdge",
+                  "TFT16_Item_RapidfireEmblemItem",
+                  "TFT_Item_RunaansHurricane"
+                ],
+                "rareza": 2
+              },
+              {
+                "estrellas": 3,
+                "id": "TFT16_Ekko",
+                "items": [
+                  "TFT16_Item_GunslingerEmblemItem",
+                  "TFT_Item_Bloodthirster",
+                  "TFT_Item_RabadonsDeathcap"
+                ],
+                "rareza": 1
+              },
+              {
+                "estrellas": 3,
+                "id": "TFT16_Vi",
+                "items": [],
+                "rareza": 1
+              },
+              {
+                "estrellas": 3,
+                "id": "TFT16_Blitzcrank",
+                "items": [],
+                "rareza": 0
+              },
+              {
+                "estrellas": 2,
+                "id": "TFT16_Shyvana",
+                "items": [
+                  "TFT_Item_Bloodthirster",
+                  "TFT16_Item_BrawlerEmblemItem"
+                ],
+                "rareza": 6
+              },
+              {
+                "estrellas": 2,
+                "id": "TFT16_Warwick",
+                "items": [
+                  "TFT_Item_UnstableConcoction",
+                  "TFT_Item_Bloodthirster",
+                  "TFT_Item_GuardianAngel"
+                ],
+                "rareza": 4
+              },
+              {
+                "estrellas": 1,
+                "id": "TFT16_Ziggs",
+                "items": [
+                  "TFT16_Item_RapidfireEmblemItem"
+                ],
+                "rareza": 6
+              },
+              {
+                "estrellas": 1,
+                "id": "TFT16_Ashe",
+                "items": [],
+                "rareza": 1
+              },
+              {
+                "estrellas": 1,
+                "id": "TFT16_KogMaw",
+                "items": [],
+                "rareza": 0
+              }
+            ]
+          },
+          "tops": {
+            "mas_octavos": [
+              {
+                "amigos": [
+                  "iskrat-las"
+                ],
+                "eliminados": 230,
+                "octavos": 40,
+                "partidas": 468,
+                "primeros": 39,
+                "promedio": 4.47,
+                "top4": 239,
+                "top4_pct": 51.1
+              },
+              {
+                "amigos": [
+                  "nic-las"
+                ],
+                "eliminados": 48,
+                "octavos": 14,
+                "partidas": 148,
+                "primeros": 13,
+                "promedio": 4.53,
+                "top4": 74,
+                "top4_pct": 50.0
+              },
+              {
+                "amigos": [
+                  "gralmogeko-las"
+                ],
+                "eliminados": 42,
+                "octavos": 2,
+                "partidas": 50,
+                "primeros": 18,
+                "promedio": 3.18,
+                "top4": 35,
+                "top4_pct": 70.0
+              }
+            ],
+            "mas_primeros": [
+              {
+                "amigos": [
+                  "iskrat-las"
+                ],
+                "eliminados": 230,
+                "octavos": 40,
+                "partidas": 468,
+                "primeros": 39,
+                "promedio": 4.47,
+                "top4": 239,
+                "top4_pct": 51.1
+              },
+              {
+                "amigos": [
+                  "gralmogeko-las"
+                ],
+                "eliminados": 42,
+                "octavos": 2,
+                "partidas": 50,
+                "primeros": 18,
+                "promedio": 3.18,
+                "top4": 35,
+                "top4_pct": 70.0
+              },
+              {
+                "amigos": [
+                  "nic-las"
+                ],
+                "eliminados": 48,
+                "octavos": 14,
+                "partidas": 148,
+                "primeros": 13,
+                "promedio": 4.53,
+                "top4": 74,
+                "top4_pct": 50.0
+              }
+            ],
+            "mejor_promedio": [
+              {
+                "amigos": [
+                  "gralmogeko-las"
+                ],
+                "eliminados": 42,
+                "octavos": 2,
+                "partidas": 50,
+                "primeros": 18,
+                "promedio": 3.18,
+                "top4": 35,
+                "top4_pct": 70.0
+              },
+              {
+                "amigos": [
+                  "iskrat-las"
+                ],
+                "eliminados": 230,
+                "octavos": 40,
+                "partidas": 468,
+                "primeros": 39,
+                "promedio": 4.47,
+                "top4": 239,
+                "top4_pct": 51.1
+              },
+              {
+                "amigos": [
+                  "nic-las"
+                ],
+                "eliminados": 48,
+                "octavos": 14,
+                "partidas": 148,
+                "primeros": 13,
+                "promedio": 4.53,
+                "top4": 74,
+                "top4_pct": 50.0
+              }
+            ],
+            "mejor_top4_pct": [
+              {
+                "amigos": [
+                  "gralmogeko-las"
+                ],
+                "eliminados": 42,
+                "octavos": 2,
+                "partidas": 50,
+                "primeros": 18,
+                "promedio": 3.18,
+                "top4": 35,
+                "top4_pct": 70.0
+              },
+              {
+                "amigos": [
+                  "iskrat-las"
+                ],
+                "eliminados": 230,
+                "octavos": 40,
+                "partidas": 468,
+                "primeros": 39,
+                "promedio": 4.47,
+                "top4": 239,
+                "top4_pct": 51.1
+              },
+              {
+                "amigos": [
+                  "nic-las"
+                ],
+                "eliminados": 48,
+                "octavos": 14,
+                "partidas": 148,
+                "primeros": 13,
+                "promedio": 4.53,
+                "top4": 74,
+                "top4_pct": 50.0
+              }
+            ],
+            "peor_promedio": [
+              {
+                "amigos": [
+                  "nic-las"
+                ],
+                "eliminados": 48,
+                "octavos": 14,
+                "partidas": 148,
+                "primeros": 13,
+                "promedio": 4.53,
+                "top4": 74,
+                "top4_pct": 50.0
+              },
+              {
+                "amigos": [
+                  "iskrat-las"
+                ],
+                "eliminados": 230,
+                "octavos": 40,
+                "partidas": 468,
+                "primeros": 39,
+                "promedio": 4.47,
+                "top4": 239,
+                "top4_pct": 51.1
+              },
+              {
+                "amigos": [
+                  "gralmogeko-las"
+                ],
+                "eliminados": 42,
+                "octavos": 2,
+                "partidas": 50,
+                "primeros": 18,
+                "promedio": 3.18,
+                "top4": 35,
+                "top4_pct": 70.0
+              }
+            ],
+            "record_danio": [
+              {
+                "amigos": [
+                  "iskrat-las"
+                ],
+                "danio": 281,
+                "duracion": 2432,
+                "eliminados": 2,
+                "fecha": 1769308943194,
+                "modo": "Clasificatoria",
+                "nivel": 10,
+                "partida_id": "LA2_1565037766",
+                "puesto": 1,
+                "rasgos": [
+                  {
+                    "estilo": 4,
+                    "id": "TFT16_Zaun",
+                    "nivel": 3,
+                    "unico": false,
+                    "unidades": 7
+                  },
+                  {
+                    "estilo": 2,
+                    "id": "TFT16_Rapidfire",
+                    "nivel": 3,
+                    "unico": false,
+                    "unidades": 4
+                  },
+                  {
+                    "estilo": 1,
+                    "id": "TFT16_Brawler",
+                    "nivel": 1,
+                    "unico": false,
+                    "unidades": 2
+                  },
+                  {
+                    "estilo": 1,
+                    "id": "TFT16_Gunslinger",
+                    "nivel": 1,
+                    "unico": false,
+                    "unidades": 2
+                  },
+                  {
+                    "estilo": 1,
+                    "id": "TFT16_Juggernaut",
+                    "nivel": 1,
+                    "unico": false,
+                    "unidades": 2
+                  },
+                  {
+                    "estilo": 1,
+                    "id": "TFT16_Longshot",
+                    "nivel": 1,
+                    "unico": false,
+                    "unidades": 2
+                  },
+                  {
+                    "estilo": 3,
+                    "id": "TFT16_ShyvanaUnique",
+                    "nivel": 1,
+                    "unico": true,
+                    "unidades": 1
+                  }
+                ],
+                "ronda": 41,
+                "unidades": [
+                  {
+                    "estrellas": 3,
+                    "id": "TFT16_DrMundo",
+                    "items": [
+                      "TFT_Item_GargoyleStoneplate",
+                      "TFT_Item_Redemption",
+                      "TFT_Item_WarmogsArmor"
+                    ],
+                    "rareza": 2
+                  },
+                  {
+                    "estrellas": 3,
+                    "id": "TFT16_Jinx",
+                    "items": [
+                      "TFT_Item_InfinityEdge",
+                      "TFT16_Item_RapidfireEmblemItem",
+                      "TFT_Item_RunaansHurricane"
+                    ],
+                    "rareza": 2
+                  },
+                  {
+                    "estrellas": 3,
+                    "id": "TFT16_Ekko",
+                    "items": [
+                      "TFT16_Item_GunslingerEmblemItem",
+                      "TFT_Item_Bloodthirster",
+                      "TFT_Item_RabadonsDeathcap"
+                    ],
+                    "rareza": 1
+                  },
+                  {
+                    "estrellas": 3,
+                    "id": "TFT16_Vi",
+                    "items": [],
+                    "rareza": 1
+                  },
+                  {
+                    "estrellas": 3,
+                    "id": "TFT16_Blitzcrank",
+                    "items": [],
+                    "rareza": 0
+                  },
+                  {
+                    "estrellas": 2,
+                    "id": "TFT16_Shyvana",
+                    "items": [
+                      "TFT_Item_Bloodthirster",
+                      "TFT16_Item_BrawlerEmblemItem"
+                    ],
+                    "rareza": 6
+                  },
+                  {
+                    "estrellas": 2,
+                    "id": "TFT16_Warwick",
+                    "items": [
+                      "TFT_Item_UnstableConcoction",
+                      "TFT_Item_Bloodthirster",
+                      "TFT_Item_GuardianAngel"
+                    ],
+                    "rareza": 4
+                  },
+                  {
+                    "estrellas": 1,
+                    "id": "TFT16_Ziggs",
+                    "items": [
+                      "TFT16_Item_RapidfireEmblemItem"
+                    ],
+                    "rareza": 6
+                  },
+                  {
+                    "estrellas": 1,
+                    "id": "TFT16_Ashe",
+                    "items": [],
+                    "rareza": 1
+                  },
+                  {
+                    "estrellas": 1,
+                    "id": "TFT16_KogMaw",
+                    "items": [],
+                    "rareza": 0
+                  }
+                ]
+              },
+              {
+                "amigos": [
+                  "gralmogeko-las"
+                ],
+                "danio": 248,
+                "duracion": 1996,
+                "eliminados": 2,
+                "fecha": 1769547448357,
+                "modo": "Clasificatoria",
+                "nivel": 9,
+                "partida_id": "LA2_1565855531",
+                "puesto": 1,
+                "rasgos": [
+                  {
+                    "estilo": 4,
+                    "id": "TFT16_Yordle",
+                    "nivel": 4,
+                    "unico": false,
+                    "unidades": 8
+                  },
+                  {
+                    "estilo": 1,
+                    "id": "TFT16_Brawler",
+                    "nivel": 1,
+                    "unico": false,
+                    "unidades": 2
+                  },
+                  {
+                    "estilo": 1,
+                    "id": "TFT16_Defender",
+                    "nivel": 1,
+                    "unico": false,
+                    "unidades": 2
+                  },
+                  {
+                    "estilo": 1,
+                    "id": "TFT16_Longshot",
+                    "nivel": 1,
+                    "unico": false,
+                    "unidades": 2
+                  },
+                  {
+                    "estilo": 1,
+                    "id": "TFT16_Sorcerer",
+                    "nivel": 1,
+                    "unico": false,
+                    "unidades": 2
+                  }
+                ],
+                "ronda": 34,
+                "unidades": [
+                  {
+                    "estrellas": 3,
+                    "id": "TFT16_Kennen",
+                    "items": [],
+                    "rareza": 2
+                  },
+                  {
+                    "estrellas": 3,
+                    "id": "TFT16_Kobuko",
+                    "items": [
+                      "TFT_Item_RedBuff",
+                      "TFT_Item_AdaptiveHelm",
+                      "TFT_Item_IonicSpark"
+                    ],
+                    "rareza": 2
+                  },
+                  {
+                    "estrellas": 2,
+                    "id": "TFT16_Volibear",
+                    "items": [],
+                    "rareza": 6
+                  },
+                  {
+                    "estrellas": 2,
+                    "id": "TFT16_Ziggs",
+                    "items": [
+                      "TFT_Item_RapidFireCannon",
+                      "TFT_Item_GuinsoosRageblade",
+                      "TFT_Item_Leviathan"
+                    ],
+                    "rareza": 6
+                  },
+                  {
+                    "estrellas": 2,
+                    "id": "TFT16_Fizz",
+                    "items": [
+                      "TFT_Item_RabadonsDeathcap",
+                      "TFT_Item_JeweledGauntlet",
+                      "TFT_Item_PowerGauntlet"
+                    ],
+                    "rareza": 4
+                  },
+                  {
+                    "estrellas": 2,
+                    "id": "TFT16_Veigar",
+                    "items": [
+                      "TFT_Item_RabadonsDeathcap",
+                      "TFT_Item_HextechGunblade",
+                      "TFT_Item_SpearOfShojin"
+                    ],
+                    "rareza": 4
+                  },
+                  {
+                    "estrellas": 2,
+                    "id": "TFT16_Teemo",
+                    "items": [
+                      "TFT_Item_Morellonomicon"
+                    ],
+                    "rareza": 1
+                  },
+                  {
+                    "estrellas": 2,
+                    "id": "TFT16_Lulu",
+                    "items": [],
+                    "rareza": 0
+                  },
+                  {
+                    "estrellas": 2,
+                    "id": "TFT16_Rumble",
+                    "items": [],
+                    "rareza": 0
+                  }
+                ]
+              },
+              {
+                "amigos": [
+                  "nic-las"
+                ],
+                "danio": 212,
+                "duracion": 2140,
+                "eliminados": 2,
+                "fecha": 1769716290914,
+                "modo": "Modo especial",
+                "nivel": 9,
+                "partida_id": "LA2_1566421260",
+                "puesto": 1,
+                "rasgos": [
+                  {
+                    "estilo": 4,
+                    "id": "TFT4_Duelist",
+                    "nivel": 4,
+                    "unico": false,
+                    "unidades": 8
+                  },
+                  {
+                    "estilo": 4,
+                    "id": "TFT4_Exile",
+                    "nivel": 2,
+                    "unico": false,
+                    "unidades": 2
+                  },
+                  {
+                    "estilo": 2,
+                    "id": "TFT4_Adept",
+                    "nivel": 2,
+                    "unico": false,
+                    "unidades": 3
+                  },
+                  {
+                    "estilo": 1,
+                    "id": "TFT4_Divine",
+                    "nivel": 1,
+                    "unico": false,
+                    "unidades": 3
+                  },
+                  {
+                    "estilo": 1,
+                    "id": "TFT4_Enlightened",
+                    "nivel": 1,
+                    "unico": false,
+                    "unidades": 2
+                  },
+                  {
+                    "estilo": 1,
+                    "id": "TFT4_Ninja",
+                    "nivel": 1,
+                    "unico": false,
+                    "unidades": 1
+                  }
+                ],
+                "ronda": 35,
+                "unidades": [
+                  {
+                    "estrellas": 3,
+                    "id": "TFT4_Yasuo",
+                    "items": [
+                      "TFT4_Item_OrnnDeathsDefiance",
+                      "TFT_Item_GuardianAngel",
+                      "TFT_Item_TitansResolve"
+                    ],
+                    "rareza": 0
+                  },
+                  {
+                    "estrellas": 2,
+                    "id": "TFT4_LeeSin",
+                    "items": [
+                      "TFT_Item_GuardianAngel",
+                      "TFT_Item_Bloodthirster",
+                      "TFT_Item_BlueBuff"
+                    ],
+                    "rareza": 6
+                  },
+                  {
+                    "estrellas": 2,
+                    "id": "TFT4_Yone",
+                    "items": [
+                      "TFT_Item_TitansResolve",
+                      "TFT4_Item_DuelistEmblemItem",
+                      "TFT_Item_UnstableConcoction"
+                    ],
+                    "rareza": 6
+                  },
+                  {
+                    "estrellas": 2,
+                    "id": "TFT4_Irelia",
+                    "items": [],
+                    "rareza": 2
+                  },
+                  {
+                    "estrellas": 2,
+                    "id": "TFT4_Kalista",
+                    "items": [
+                      "TFT_Item_GuinsoosRageblade",
+                      "TFT_Item_GuinsoosRageblade",
+                      "TFT_Item_RunaansHurricane"
+                    ],
+                    "rareza": 2
+                  },
+                  {
+                    "estrellas": 2,
+                    "id": "TFT4_Jax",
+                    "items": [
+                      "TFT_Item_FrozenHeart",
+                      "TFT_Item_NegatronCloak"
+                    ],
+                    "rareza": 1
+                  },
+                  {
+                    "estrellas": 2,
+                    "id": "TFT4_Fiora",
+                    "items": [],
+                    "rareza": 0
+                  },
+                  {
+                    "estrellas": 1,
+                    "id": "TFT4_Shen",
+                    "items": [],
+                    "rareza": 4
+                  },
+                  {
+                    "estrellas": 1,
+                    "id": "TFT4_Tryndamere",
+                    "items": [],
+                    "rareza": 4
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
     "balance_mes": {
       "amigos": [
         "iskrat-las"
@@ -10786,5 +11604,486 @@
       "slug": "johnadis-las"
     }
   ],
+  "recap": {
+    "anio_actual": 2026,
+    "anios": [
+      2026
+    ],
+    "por_anio": {
+      "2026": {
+        "big-gato-las": {
+          "carries_top": [],
+          "composicion_favorita": null,
+          "eliminados_total": 0,
+          "horas_jugadas": 0.0,
+          "mejor_dia": null,
+          "mejor_racha_top4": 0,
+          "nivel_promedio": null,
+          "partidas": 0,
+          "peor_dia": null,
+          "primeros": 0,
+          "primeros_pct": null,
+          "promedio": null,
+          "puestos": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "rasgo_favorito": null,
+          "record_danio": null,
+          "top4": 0,
+          "top4_pct": null,
+          "unidad_favorita": null,
+          "unidades_top": []
+        },
+        "gralmogeko-las": {
+          "carries_top": [
+            {
+              "id": "DA_18_Azir",
+              "partidas": 4,
+              "promedio": 2.25,
+              "top4": 4,
+              "top4_pct": 100.0
+            },
+            {
+              "id": "TFT16_Darius",
+              "partidas": 2,
+              "promedio": 1.0,
+              "top4": 2,
+              "top4_pct": 100.0
+            },
+            {
+              "id": "DA_18_MasterYi_AD",
+              "partidas": 2,
+              "promedio": 1.5,
+              "top4": 2,
+              "top4_pct": 100.0
+            },
+            {
+              "id": "DA_18_Warwick",
+              "partidas": 2,
+              "promedio": 2.0,
+              "top4": 2,
+              "top4_pct": 100.0
+            },
+            {
+              "id": "DA_Cinderling18",
+              "partidas": 2,
+              "promedio": 3.5,
+              "top4": 1,
+              "top4_pct": 50.0
+            }
+          ],
+          "composicion_favorita": {
+            "carry_id": "DA_Cinderling18",
+            "partidas": 7,
+            "promedio": 4.14,
+            "rasgo_id": "DA_Riftbeast18",
+            "top4": 3,
+            "top4_pct": 42.9
+          },
+          "eliminados_total": 42,
+          "horas_jugadas": 31.3,
+          "mejor_dia": {
+            "fecha": "2026-11-02",
+            "partidas": 5,
+            "primeros": 1,
+            "promedio": 3.2,
+            "top4": 4
+          },
+          "mejor_racha_top4": 6,
+          "nivel_promedio": 8.4,
+          "partidas": 50,
+          "peor_dia": {
+            "abajo": 2,
+            "fecha": "2026-10-19",
+            "partidas": 2,
+            "promedio": 7.0,
+            "top4": 0
+          },
+          "primeros": 18,
+          "primeros_pct": 36.0,
+          "promedio": 3.18,
+          "puestos": {
+            "1": 18,
+            "2": 8,
+            "3": 8,
+            "4": 1,
+            "5": 3,
+            "6": 4,
+            "7": 6,
+            "8": 2
+          },
+          "rasgo_favorito": {
+            "id": "TFT16_Sorcerer",
+            "partidas": 12,
+            "promedio": 2.25,
+            "top4": 10,
+            "top4_pct": 83.3
+          },
+          "record_danio": {
+            "danio": 248,
+            "fecha": 1769547448357,
+            "puesto": 1
+          },
+          "top4": 35,
+          "top4_pct": 70.0,
+          "unidad_favorita": {
+            "id": "DA_Krug18",
+            "partidas": 12,
+            "promedio": 3.33,
+            "top4": 7,
+            "top4_pct": 58.3
+          },
+          "unidades_top": [
+            {
+              "id": "DA_Krug18",
+              "partidas": 12,
+              "promedio": 3.33,
+              "top4": 7,
+              "top4_pct": 58.3
+            },
+            {
+              "id": "TFT16_Swain",
+              "partidas": 9,
+              "promedio": 2.33,
+              "top4": 7,
+              "top4_pct": 77.8
+            },
+            {
+              "id": "DA_18_Azir",
+              "partidas": 9,
+              "promedio": 2.89,
+              "top4": 7,
+              "top4_pct": 77.8
+            },
+            {
+              "id": "TFT16_Taric",
+              "partidas": 8,
+              "promedio": 2.88,
+              "top4": 6,
+              "top4_pct": 75.0
+            },
+            {
+              "id": "DA_18_Diana",
+              "partidas": 8,
+              "promedio": 3.62,
+              "top4": 5,
+              "top4_pct": 62.5
+            }
+          ]
+        },
+        "iskrat-las": {
+          "carries_top": [
+            {
+              "id": "DA_18_Kayle",
+              "partidas": 14,
+              "promedio": 3.79,
+              "top4": 8,
+              "top4_pct": 57.1
+            },
+            {
+              "id": "DA_18_Cassiopeia",
+              "partidas": 14,
+              "promedio": 3.86,
+              "top4": 11,
+              "top4_pct": 78.6
+            },
+            {
+              "id": "TFT16_Kennen",
+              "partidas": 12,
+              "promedio": 2.92,
+              "top4": 10,
+              "top4_pct": 83.3
+            },
+            {
+              "id": "TFT16_Gangplank",
+              "partidas": 10,
+              "promedio": 4.4,
+              "top4": 5,
+              "top4_pct": 50.0
+            },
+            {
+              "id": "TFT17_Jax",
+              "partidas": 9,
+              "promedio": 2.56,
+              "top4": 8,
+              "top4_pct": 88.9
+            }
+          ],
+          "composicion_favorita": {
+            "carry_id": "DA_18_Cassiopeia",
+            "partidas": 20,
+            "promedio": 4.7,
+            "rasgo_id": "DA_18_Defender",
+            "top4": 10,
+            "top4_pct": 50.0
+          },
+          "eliminados_total": 230,
+          "horas_jugadas": 292.2,
+          "mejor_dia": {
+            "fecha": "2026-02-01",
+            "partidas": 9,
+            "primeros": 1,
+            "promedio": 4.22,
+            "top4": 7
+          },
+          "mejor_racha_top4": 6,
+          "nivel_promedio": 8.0,
+          "partidas": 468,
+          "peor_dia": {
+            "abajo": 5,
+            "fecha": "2026-01-25",
+            "partidas": 6,
+            "promedio": 5.83,
+            "top4": 1
+          },
+          "primeros": 39,
+          "primeros_pct": 8.3,
+          "promedio": 4.47,
+          "puestos": {
+            "1": 39,
+            "2": 62,
+            "3": 64,
+            "4": 74,
+            "5": 63,
+            "6": 75,
+            "7": 51,
+            "8": 40
+          },
+          "rasgo_favorito": {
+            "id": "DA_18_Defender",
+            "partidas": 53,
+            "promedio": 4.53,
+            "top4": 27,
+            "top4_pct": 50.9
+          },
+          "record_danio": {
+            "danio": 281,
+            "fecha": 1769308943194,
+            "puesto": 1
+          },
+          "top4": 239,
+          "top4_pct": 51.1,
+          "unidad_favorita": {
+            "id": "DA_Fiddlesticks18",
+            "partidas": 42,
+            "promedio": 4.52,
+            "top4": 23,
+            "top4_pct": 54.8
+          },
+          "unidades_top": [
+            {
+              "id": "DA_Fiddlesticks18",
+              "partidas": 42,
+              "promedio": 4.52,
+              "top4": 23,
+              "top4_pct": 54.8
+            },
+            {
+              "id": "TFT16_Swain",
+              "partidas": 38,
+              "promedio": 3.39,
+              "top4": 28,
+              "top4_pct": 73.7
+            },
+            {
+              "id": "DA_18_Diana",
+              "partidas": 38,
+              "promedio": 4.42,
+              "top4": 22,
+              "top4_pct": 57.9
+            },
+            {
+              "id": "DA_Sentinel18",
+              "partidas": 37,
+              "promedio": 4.32,
+              "top4": 20,
+              "top4_pct": 54.1
+            },
+            {
+              "id": "TFT16_Kennen",
+              "partidas": 35,
+              "promedio": 4.91,
+              "top4": 16,
+              "top4_pct": 45.7
+            }
+          ]
+        },
+        "johnadis-las": {
+          "carries_top": [],
+          "composicion_favorita": null,
+          "eliminados_total": 0,
+          "horas_jugadas": 0.0,
+          "mejor_dia": null,
+          "mejor_racha_top4": 0,
+          "nivel_promedio": null,
+          "partidas": 0,
+          "peor_dia": null,
+          "primeros": 0,
+          "primeros_pct": null,
+          "promedio": null,
+          "puestos": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "rasgo_favorito": null,
+          "record_danio": null,
+          "top4": 0,
+          "top4_pct": null,
+          "unidad_favorita": null,
+          "unidades_top": []
+        },
+        "nic-las": {
+          "carries_top": [
+            {
+              "id": "DA_18_MasterYi_AD",
+              "partidas": 8,
+              "promedio": 4.12,
+              "top4": 4,
+              "top4_pct": 50.0
+            },
+            {
+              "id": "DA_18_Kayle",
+              "partidas": 7,
+              "promedio": 5.43,
+              "top4": 3,
+              "top4_pct": 42.9
+            },
+            {
+              "id": "DA_18_Teemo",
+              "partidas": 6,
+              "promedio": 3.5,
+              "top4": 5,
+              "top4_pct": 83.3
+            },
+            {
+              "id": "DA_18_Aphelios",
+              "partidas": 6,
+              "promedio": 4.0,
+              "top4": 5,
+              "top4_pct": 83.3
+            },
+            {
+              "id": "DA_18_Cassiopeia",
+              "partidas": 5,
+              "promedio": 4.4,
+              "top4": 2,
+              "top4_pct": 40.0
+            }
+          ],
+          "composicion_favorita": {
+            "carry_id": "DA_18_Teemo",
+            "partidas": 12,
+            "promedio": 4.33,
+            "rasgo_id": "DA_18_Sprykin",
+            "top4": 8,
+            "top4_pct": 66.7
+          },
+          "eliminados_total": 48,
+          "horas_jugadas": 93.7,
+          "mejor_dia": {
+            "fecha": "2026-09-03",
+            "partidas": 3,
+            "primeros": 1,
+            "promedio": 3.0,
+            "top4": 3
+          },
+          "mejor_racha_top4": 6,
+          "nivel_promedio": 7.8,
+          "partidas": 148,
+          "peor_dia": {
+            "abajo": 6,
+            "fecha": "2026-08-28",
+            "partidas": 8,
+            "promedio": 5.75,
+            "top4": 2
+          },
+          "primeros": 13,
+          "primeros_pct": 8.8,
+          "promedio": 4.53,
+          "puestos": {
+            "1": 13,
+            "2": 24,
+            "3": 19,
+            "4": 18,
+            "5": 14,
+            "6": 23,
+            "7": 23,
+            "8": 14
+          },
+          "rasgo_favorito": {
+            "id": "DA_18_Defender",
+            "partidas": 37,
+            "promedio": 4.65,
+            "top4": 20,
+            "top4_pct": 54.1
+          },
+          "record_danio": {
+            "danio": 212,
+            "fecha": 1769716290914,
+            "puesto": 1
+          },
+          "top4": 74,
+          "top4_pct": 50.0,
+          "unidad_favorita": {
+            "id": "DA_Fiddlesticks18",
+            "partidas": 30,
+            "promedio": 4.47,
+            "top4": 17,
+            "top4_pct": 56.7
+          },
+          "unidades_top": [
+            {
+              "id": "DA_Fiddlesticks18",
+              "partidas": 30,
+              "promedio": 4.47,
+              "top4": 17,
+              "top4_pct": 56.7
+            },
+            {
+              "id": "DA_Vi18",
+              "partidas": 29,
+              "promedio": 4.72,
+              "top4": 14,
+              "top4_pct": 48.3
+            },
+            {
+              "id": "DA_18_Sett",
+              "partidas": 23,
+              "promedio": 4.13,
+              "top4": 15,
+              "top4_pct": 65.2
+            },
+            {
+              "id": "DA_Sentinel18",
+              "partidas": 23,
+              "promedio": 4.39,
+              "top4": 13,
+              "top4_pct": 56.5
+            },
+            {
+              "id": "DA_18_Veigar",
+              "partidas": 22,
+              "promedio": 4.5,
+              "top4": 13,
+              "top4_pct": 59.1
+            }
+          ]
+        }
+      }
+    }
+  },
   "version": 1
 }
