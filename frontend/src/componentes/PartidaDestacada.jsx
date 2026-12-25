@@ -1,12 +1,15 @@
 // Mejor o peor partida de un destacado: la de la tarjeta y la de cada fila del top 5.
-import { useRef } from "react";
+import { lazy, Suspense, useRef } from "react";
 import { nombreCampeon, urlCampeon } from "../logica/ddragon.js";
 import { colorResultado, formatearDanio, formatearKdaDestacado } from "../logica/destacados.js";
 import { esNumero, fechaCompleta, haceCuanto } from "../logica/formato.js";
 import { Dialogo } from "./Dialogo.jsx";
 import { MarcaResultado } from "./Etiquetas.jsx";
 import { ImagenDD } from "./ImagenDD.jsx";
-import { ModalDetallePartida } from "./ModalDetallePartida.jsx";
+
+const ModalDetallePartida = lazy(() =>
+  import("./ModalDetallePartida.jsx").then((m) => ({ default: m.ModalDetallePartida })),
+);
 
 /** "85 / 48 / 60" con las muertes en color derrota, como en las partidas. */
 function Kda({ a, m, asi }) {
@@ -146,13 +149,15 @@ export function PartidaDestacada({
 export function VentanaDetalleDestacado({ detalle, sinDetalle, ddragon, ahora, onCerrar }) {
   if (detalle) {
     return (
-      <ModalDetallePartida
-        partida={detalle.partida}
-        ddragon={ddragon}
-        ahora={ahora}
-        slugPropio={detalle.slugPropio}
-        onCerrar={onCerrar}
-      />
+      <Suspense fallback={null}>
+        <ModalDetallePartida
+          partida={detalle.partida}
+          ddragon={ddragon}
+          ahora={ahora}
+          slugPropio={detalle.slugPropio}
+          onCerrar={onCerrar}
+        />
+      </Suspense>
     );
   }
   if (!sinDetalle) return null;

@@ -155,7 +155,7 @@ describe("vista de TFT con datos", () => {
     renderVista(crearDatosTft());
     const enlaceCroac = screen.getByRole("link", { name: /Croac#LAS/ });
     await userEvent.click(enlaceCroac);
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Croac#LAS", level: 2 })).toBeInTheDocument();
     expect(screen.getByText("Posiciones")).toBeInTheDocument();
 
@@ -798,7 +798,7 @@ describe("destacados de la semana y del mes en TFT", () => {
       name: new RegExp(`Estado de conexión de ${primero.nombre}`),
     });
     await userEvent.click(botonConexion);
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
     expect(screen.getByText(/MI 2026 · TFT/)).toBeInTheDocument();
     expect(screen.getByText(/Distribución de puestos/i)).toBeInTheDocument();
     expect(screen.getByText(/4 seguidas/)).toBeInTheDocument();

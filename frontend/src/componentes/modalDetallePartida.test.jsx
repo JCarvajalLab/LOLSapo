@@ -172,8 +172,9 @@ describe("ModalDetallePartida", () => {
     await user.click(fila);
 
     // Se abre el modal
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(within(screen.getByRole("dialog")).getByText("Johnadis#LAS")).toBeInTheDocument();
+    const dialogo = await screen.findByRole("dialog");
+    expect(dialogo).toBeInTheDocument();
+    expect(within(dialogo).getByText("Johnadis#LAS")).toBeInTheDocument();
 
     // Cerrar con Escape
     await user.keyboard("{Escape}");

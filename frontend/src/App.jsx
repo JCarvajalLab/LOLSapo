@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useAhora } from "./datos/useAhora.js";
 import { useDatosLol } from "./datos/useDatosLol.js";
 import { useDatosTft } from "./datos/useDatosTft.js";
@@ -13,12 +13,6 @@ import { EsqueletoPagina } from "./componentes/Esqueleto.jsx";
 import { ErrorCarga, EstadoVacio } from "./componentes/Estados.jsx";
 import { FilaAmigo, idBotonAmigo } from "./componentes/FilaAmigo.jsx";
 import { HeroDashboard } from "./componentes/HeroDashboard.jsx";
-import { ModalCampeones } from "./componentes/ModalCampeones.jsx";
-import { ModalRecapJugador } from "./componentes/ModalRecapJugador.jsx";
-import { ModalRecords } from "./componentes/ModalRecords.jsx";
-import { ModalRotacao } from "./componentes/ModalRotacao.jsx";
-import { ModalSinergia } from "./componentes/ModalSinergia.jsx";
-import { PaginaNoEncontrada } from "./componentes/PaginaNoEncontrada.jsx";
 import { Ranking } from "./componentes/Ranking.jsx";
 import { SeccionCampeones } from "./componentes/SeccionCampeones.jsx";
 import { SeccionConexion } from "./componentes/SeccionConexion.jsx";
@@ -29,7 +23,28 @@ import { SeccionDestacadosSemana } from "./componentes/SeccionDestacadosSemana.j
 import { SeccionEnPartida } from "./componentes/SeccionEnPartida.jsx";
 import { idPanelJuego, idPestana } from "./componentes/SelectorJuego.jsx";
 import { TituloSeccion } from "./componentes/TituloSeccion.jsx";
-import { VistaTft } from "./componentes/VistaTft.jsx";
+
+const ModalCampeones = lazy(() =>
+  import("./componentes/ModalCampeones.jsx").then((m) => ({ default: m.ModalCampeones })),
+);
+const ModalRecapJugador = lazy(() =>
+  import("./componentes/ModalRecapJugador.jsx").then((m) => ({ default: m.ModalRecapJugador })),
+);
+const ModalRecords = lazy(() =>
+  import("./componentes/ModalRecords.jsx").then((m) => ({ default: m.ModalRecords })),
+);
+const ModalRotacao = lazy(() =>
+  import("./componentes/ModalRotacao.jsx").then((m) => ({ default: m.ModalRotacao })),
+);
+const ModalSinergia = lazy(() =>
+  import("./componentes/ModalSinergia.jsx").then((m) => ({ default: m.ModalSinergia })),
+);
+const PaginaNoEncontrada = lazy(() =>
+  import("./componentes/PaginaNoEncontrada.jsx").then((m) => ({ default: m.PaginaNoEncontrada })),
+);
+const VistaTft = lazy(() =>
+  import("./componentes/VistaTft.jsx").then((m) => ({ default: m.VistaTft })),
+);
 
 export default function App({ fetchFn }) {
   const { datos, cargando, error } = useDatosLol(fetchFn);
@@ -70,12 +85,14 @@ export default function App({ fetchFn }) {
         onCambiarJuego={cambiarJuego}
       />
 
-      <main id="contenido" tabIndex={-1} aria-busy={actual.cargando} className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-12 focus:outline-none sm:pt-8">
+      <main id="contenido" tabIndex={-1} aria-busy={actual.cargando} className="relative z-10 mx-auto w-full max-w-6xl min-h-[80vh] flex-1 px-4 pt-6 pb-12 focus:outline-none sm:pt-8">
         {!rutaValida ? (
-          <PaginaNoEncontrada
-            onVolverInicio={() => cambiarJuego("lol")}
-            onIrTft={() => cambiarJuego("tft")}
-          />
+          <Suspense fallback={null}>
+            <PaginaNoEncontrada
+              onVolverInicio={() => cambiarJuego("lol")}
+              onIrTft={() => cambiarJuego("tft")}
+            />
+          </Suspense>
         ) : (
           <>
             <PanelJuego clave="lol" activo={juego === "lol"}>
@@ -88,13 +105,15 @@ export default function App({ fetchFn }) {
               />
             </PanelJuego>
             <PanelJuego clave="tft" activo={juego === "tft"}>
-              <VistaTft
-                datos={tft.datos}
-                datosLol={datos}
-                error={tft.error}
-                ahora={ahora}
-                {...amigosAbiertosTft}
-              />
+              <Suspense fallback={<EsqueletoPagina etiqueta="Cargando datos de TFT…" />}>
+                <VistaTft
+                  datos={tft.datos}
+                  datosLol={datos}
+                  error={tft.error}
+                  ahora={ahora}
+                  {...amigosAbiertosTft}
+                />
+              </Suspense>
             </PanelJuego>
           </>
         )}
@@ -212,7 +231,7 @@ function VistaLol({ datos, error, datosTft, ahora, abiertos, alternar, abrir, en
 
   return (
     <div className="space-y-8 sm:space-y-10">
-      <HeroDashboard datos={datos} datosTft={datosTft} />
+      <HeroDashboard datos={datos} datosTft={datosTft} ahora={ahora} />
 
       <SeccionConexion
         amigos={datos.amigos}
@@ -292,61 +311,63 @@ function VistaLol({ datos, error, datosTft, ahora, abiertos, alternar, abrir, en
         </section>
       </div>
 
-      {amigoSinergia && (
-        <ModalSinergia
-          amigo={amigoSinergia}
-          sinergia={datos.sinergia}
-          amigos={datos.amigos}
-          ddragon={datos.ddragon}
-          onCerrar={cerrarSinergia}
-          onVerPartidas={verPartidas}
-        />
-      )}
+      <Suspense fallback={null}>
+        {amigoSinergia && (
+          <ModalSinergia
+            amigo={amigoSinergia}
+            sinergia={datos.sinergia}
+            amigos={datos.amigos}
+            ddragon={datos.ddragon}
+            onCerrar={cerrarSinergia}
+            onVerPartidas={verPartidas}
+          />
+        )}
 
-      {configModalCampeones && (
-        <ModalCampeones
-          campeones={datos.campeones}
-          amigos={datos.amigos}
-          ddragon={datos.ddragon}
-          onCerrar={cerrarCampeones}
-          amigoInicial={configModalCampeones.amigo || "global"}
-          periodoInicial={configModalCampeones.periodo || "dias_30"}
-          lineaInicial={configModalCampeones.linea || null}
-        />
-      )}
+        {configModalCampeones && (
+          <ModalCampeones
+            campeones={datos.campeones}
+            amigos={datos.amigos}
+            ddragon={datos.ddragon}
+            onCerrar={cerrarCampeones}
+            amigoInicial={configModalCampeones.amigo || "global"}
+            periodoInicial={configModalCampeones.periodo || "dias_30"}
+            lineaInicial={configModalCampeones.linea || null}
+          />
+        )}
 
-      {configModalRecords && (
-        <ModalRecords
-          records={datos.records}
-          amigos={datos.amigos}
-          ddragon={datos.ddragon}
-          onCerrar={cerrarRecords}
-          amigoInicial={configModalRecords.amigo || ""}
-          periodoInicial={configModalRecords.periodo || "dias_30"}
-          tabInicial={configModalRecords.tab || "records"}
-        />
-      )}
+        {configModalRecords && (
+          <ModalRecords
+            records={datos.records}
+            amigos={datos.amigos}
+            ddragon={datos.ddragon}
+            onCerrar={cerrarRecords}
+            amigoInicial={configModalRecords.amigo || ""}
+            periodoInicial={configModalRecords.periodo || "dias_30"}
+            tabInicial={configModalRecords.tab || "records"}
+          />
+        )}
 
-      {rotacaoAbierta && (
-        <ModalRotacao
-          amigos={datos.amigos}
-          ddragon={datos.ddragon}
-          campeonesStats={datos.campeones}
-          onCerrar={cerrarRotacao}
-        />
-      )}
-      {amigoRecap && (
-        <ModalRecapJugador
-          amigo={amigoRecap}
-          datos={datos}
-          ddragon={datos.ddragon}
-          onCerrar={cerrarRecap}
-          onVerPartidas={(slug) => {
-            setRecapDe(null);
-            irAAmigo(slug);
-          }}
-        />
-      )}
+        {rotacaoAbierta && (
+          <ModalRotacao
+            amigos={datos.amigos}
+            ddragon={datos.ddragon}
+            campeonesStats={datos.campeones}
+            onCerrar={cerrarRotacao}
+          />
+        )}
+        {amigoRecap && (
+          <ModalRecapJugador
+            amigo={amigoRecap}
+            datos={datos}
+            ddragon={datos.ddragon}
+            onCerrar={cerrarRecap}
+            onVerPartidas={(slug) => {
+              setRecapDe(null);
+              irAAmigo(slug);
+            }}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

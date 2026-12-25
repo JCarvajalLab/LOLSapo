@@ -148,14 +148,14 @@ describe("apertura del modal desde las filas de partida TFT", () => {
     expect(fila).toHaveAttribute("aria-haspopup", "dialog");
 
     await userEvent.click(fila);
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("button", { name: "Cerrar" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
     fila.focus();
     await userEvent.keyboard("{Enter}");
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
   });
 
   it("FilaPartidaCompactaTft abre el modal con clic y con Enter", async () => {
@@ -170,14 +170,14 @@ describe("apertura del modal desde las filas de partida TFT", () => {
 
     const fila = screen.getByRole("article");
     await userEvent.click(fila);
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("button", { name: "Cerrar" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
     fila.focus();
     await userEvent.keyboard("{Enter}");
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
   });
 });
 

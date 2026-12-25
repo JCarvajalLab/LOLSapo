@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SeccionConexion } from "./SeccionConexion.jsx";
 import { ModalRecapJugador } from "./ModalRecapJugador.jsx";
@@ -718,8 +718,10 @@ describe("SeccionDestacadosAnual", () => {
       name: "Ver detalles de la partida con Ahri",
     });
     await user.click(btnFilaEnTop);
+    await waitFor(() => {
+      expect(screen.getAllByRole("dialog")).toHaveLength(2);
+    });
     const dialogos = screen.getAllByRole("dialog");
-    expect(dialogos).toHaveLength(2);
     expect(within(dialogos[1]).getByText("Rival")).toBeInTheDocument();
 
     await user.keyboard("{Escape}");

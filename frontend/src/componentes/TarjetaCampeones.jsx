@@ -44,7 +44,7 @@ export function TarjetaCampeones({ campeones, amigos, ddragon, onVerDetalle, ref
               value={periodo}
               onChange={(e) => setPeriodo(e.target.value)}
               aria-label="Filtrar campeones por período"
-              className="rounded border border-borde/70 bg-fondo px-2 py-0.5 text-[11px] font-medium text-texto focus:border-sapo focus:outline-none transition-colors cursor-pointer"
+              className="min-h-8 rounded border border-borde/70 bg-fondo px-2.5 py-1 text-xs font-medium text-texto focus:border-sapo focus:outline-none transition-colors cursor-pointer"
             >
               {periodosCampeones(campeones).map((p) => (
                 <option key={p.clave} value={p.clave}>
