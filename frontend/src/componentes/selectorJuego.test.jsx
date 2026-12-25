@@ -148,7 +148,7 @@ describe("App con pestañas de juego", () => {
   it("muestra página 404 en rutas desconocidas y permite volver al inicio", async () => {
     window.history.replaceState(null, "", "/ruta-que-no-existe");
     render(<App fetchFn={respuestaOk} />);
-    expect(screen.getByRole("heading", { name: /404/ })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /404/ })).toBeInTheDocument();
     expect(screen.getByText(/Error 404 · Ruta no encontrada/)).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("link", { name: /Volver a League of Legends/ }));

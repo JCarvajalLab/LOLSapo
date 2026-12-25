@@ -147,7 +147,7 @@ describe("Modal de sinergia desde el Ranking", () => {
   async function abrirModal(json, nombre = /Rana Azul#LAS/) {
     const ranking = await abrirApp(json);
     await userEvent.click(within(ranking).getByRole("link", { name: nombre }));
-    return screen.getByRole("dialog");
+    return screen.findByRole("dialog");
   }
   const botonPeriodo = (dialogo, nombre) => within(dialogo).getByRole("button", { name: nombre });
   const filasDe = (dialogo) => nombresFilas(within(dialogo).getByRole("table"));
@@ -157,7 +157,7 @@ describe("Modal de sinergia desde el Ranking", () => {
     const enlace = within(ranking).getByRole("link", { name: /Rana Azul#LAS/ });
     await userEvent.click(enlace);
 
-    const dialogo = screen.getByRole("dialog", { name: "Con quién gana más · Rana Azul#LAS" });
+    const dialogo = await screen.findByRole("dialog", { name: "Con quién gana más · Rana Azul#LAS" });
     expect(dialogo).toHaveAttribute("aria-modal", "true");
     expect(dialogo).toHaveFocus();
     expect(document.documentElement).toHaveClass("overflow-hidden");

@@ -57,6 +57,7 @@ export function validarDatosTft(json) {
     ranking: lista(json.ranking),
     destacados: json.destacados && typeof json.destacados === "object" ? json.destacados : null,
     recap: json.recap && typeof json.recap === "object" ? json.recap : null,
+    rivalidad: json.rivalidad && typeof json.rivalidad === "object" ? json.rivalidad : null,
   };
 }
 

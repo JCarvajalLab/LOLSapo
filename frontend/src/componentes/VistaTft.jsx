@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { formatearWinrate, isoAMs } from "../logica/formato.js";
 import { ordenarAmigosTft, textoRangoTft } from "../logica/tft.js";
 import { rutaDeJuego } from "../rutas/hash.js";
@@ -6,15 +6,21 @@ import { EsqueletoPagina } from "./Esqueleto.jsx";
 import { ErrorCarga, EstadoVacio } from "./Estados.jsx";
 import { FilaAmigoTft, FilaAmigoTftEsqueleto } from "./FilaAmigoTft.jsx";
 import { HeroDashboard } from "./HeroDashboard.jsx";
-import { ModalRecapTft } from "./ModalRecapTft.jsx";
-import { ModalStatsAmigoTft } from "./ModalStatsAmigoTft.jsx";
 import { Ranking } from "./Ranking.jsx";
 import { SeccionConexion } from "./SeccionConexion.jsx";
 import { SeccionDestacadosAnualTft } from "./SeccionDestacadosAnualTft.jsx";
 import { SeccionDestacadosMesTft } from "./SeccionDestacadosMesTft.jsx";
 import { SeccionDestacadosSemanaTft } from "./SeccionDestacadosSemanaTft.jsx";
 import { SeccionEnPartidaTft } from "./SeccionEnPartidaTft.jsx";
+import { SeccionRivalidadTft } from "./SeccionRivalidadTft.jsx";
 import { TituloSeccion } from "./TituloSeccion.jsx";
+
+const ModalRecapTft = lazy(() =>
+  import("./ModalRecapTft.jsx").then((m) => ({ default: m.ModalRecapTft })),
+);
+const ModalStatsAmigoTft = lazy(() =>
+  import("./ModalStatsAmigoTft.jsx").then((m) => ({ default: m.ModalStatsAmigoTft })),
+);
 
 /**
  * Vista de Teamfight Tactics (RF-11 a RF-14), con la misma estructura que League:
@@ -76,7 +82,7 @@ export function VistaTft({ datos, datosLol = null, error, ahora, abiertos, alter
         </p>
       )}
 
-      <HeroDashboard datos={datosLol} datosTft={datos} modo="tft" />
+      <HeroDashboard datos={datosLol} datosTft={datos} modo="tft" ahora={ahora} />
 
       <SeccionConexion
         amigos={datosLol?.amigos ?? datos.amigos}
@@ -120,6 +126,12 @@ export function VistaTft({ datos, datosLol = null, error, ahora, abiertos, alter
         </>
       )}
 
+      <SeccionRivalidadTft
+        rivalidad={datos.rivalidad}
+        amigos={datos.amigos}
+        ddragon={datos.ddragon}
+      />
+
       <div className="grid gap-x-8 gap-y-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start">
         <Ranking
           ranking={datos.ranking}
@@ -156,29 +168,31 @@ export function VistaTft({ datos, datosLol = null, error, ahora, abiertos, alter
         </section>
       </div>
 
-      {modalAmigo && (
-        <ModalStatsAmigoTft
-          amigo={modalAmigo.amigo}
-          ddragon={datos.ddragon}
-          posicionRanking={datos.ranking?.find((r) => r.slug === modalAmigo.amigo.slug)?.posicion}
-          totalAmigos={datos.ranking?.length ?? datos.amigos?.length}
-          onCerrar={handleCerrarModal}
-        />
-      )}
+      <Suspense fallback={null}>
+        {modalAmigo && (
+          <ModalStatsAmigoTft
+            amigo={modalAmigo.amigo}
+            ddragon={datos.ddragon}
+            posicionRanking={datos.ranking?.find((r) => r.slug === modalAmigo.amigo.slug)?.posicion}
+            totalAmigos={datos.ranking?.length ?? datos.amigos?.length}
+            onCerrar={handleCerrarModal}
+          />
+        )}
 
-      {amigoRecap && (
-        <ModalRecapTft
-          amigo={amigoRecap}
-          datos={datos}
-          ddragon={datos.ddragon}
-          ddragonPerfil={datosLol?.ddragon ?? null}
-          onCerrar={cerrarRecap}
-          onVerPartidas={(slug) => {
-            cerrarRecap();
-            abrir(slug);
-          }}
-        />
-      )}
+        {amigoRecap && (
+          <ModalRecapTft
+            amigo={amigoRecap}
+            datos={datos}
+            ddragon={datos.ddragon}
+            ddragonPerfil={datosLol?.ddragon ?? null}
+            onCerrar={cerrarRecap}
+            onVerPartidas={(slug) => {
+              cerrarRecap();
+              abrir(slug);
+            }}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

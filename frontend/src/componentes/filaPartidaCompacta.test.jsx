@@ -80,7 +80,7 @@ describe("FilaPartidaCompacta", () => {
     expect(screen.getByRole("img", { name: "Botas de Hechicero" })).toBeInTheDocument();
   });
 
-  it("al hacer clic en la fila se abre el modal de detalle de partida", () => {
+  it("al hacer clic en la fila se abre el modal de detalle de partida", async () => {
     render(
       <FilaPartidaCompacta
         partida={partidaMock}
@@ -94,11 +94,11 @@ describe("FilaPartidaCompacta", () => {
     fireEvent.click(fila);
 
     // Debe abrir el diálogo de detalle
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Cerrar" })).toBeInTheDocument();
   });
 
-  it("al hacer clic en el botón de análisis se abre el modal de detalle de partida", () => {
+  it("al hacer clic en el botón de análisis se abre el modal de detalle de partida", async () => {
     render(
       <FilaPartidaCompacta
         partida={partidaMock}
@@ -111,7 +111,7 @@ describe("FilaPartidaCompacta", () => {
     const boton = screen.getByRole("button", { name: "Ver detalles de la partida con Viktor" });
     fireEvent.click(boton);
 
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Cerrar" })).toBeInTheDocument();
   });
 

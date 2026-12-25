@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import {
   nombreCampeon,
   nombreHechizo,
@@ -12,13 +12,16 @@ import {
 import { csPorMinuto, esNumero, fechaCompleta, formatearDuracion, haceCuanto, ratioKda } from "../logica/formato.js";
 import { datosResultado } from "./Etiquetas.jsx";
 import { ImagenDD } from "./ImagenDD.jsx";
-import { ModalDetallePartida } from "./ModalDetallePartida.jsx";
 import {
   ContenidoTooltipArbolRunas,
   ContenidoTooltipItem,
   ContenidoTooltipRuna,
   ElementoConTooltip,
 } from "./TooltipFlotante.jsx";
+
+const ModalDetallePartida = lazy(() =>
+  import("./ModalDetallePartida.jsx").then((m) => ({ default: m.ModalDetallePartida })),
+);
 
 const RESULTADOS_CONOCIDOS = new Set(["victoria", "derrota", "remake"]);
 
@@ -225,13 +228,15 @@ export function FilaPartidaCompacta({ partida, ddragon, ahora, slugPropio }) {
       </article>
 
       {modalAbierto && (
-        <ModalDetallePartida
-          partida={p}
-          ddragon={ddragon}
-          ahora={ahora}
-          slugPropio={slugPropio}
-          onCerrar={() => setModalAbierto(false)}
-        />
+        <Suspense fallback={null}>
+          <ModalDetallePartida
+            partida={p}
+            ddragon={ddragon}
+            ahora={ahora}
+            slugPropio={slugPropio}
+            onCerrar={() => setModalAbierto(false)}
+          />
+        </Suspense>
       )}
     </>
   );

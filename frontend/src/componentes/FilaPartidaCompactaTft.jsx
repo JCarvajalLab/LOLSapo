@@ -1,9 +1,12 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { esNumero, fechaCompleta, formatearDuracion, haceCuanto } from "../logica/formato.js";
 import { estiloPuesto, rasgosParaMostrar, textoPuesto } from "../logica/tft.js";
 import { EtiquetaModo } from "./Etiquetas.jsx";
-import { ModalDetallePartidaTft } from "./ModalDetallePartidaTft.jsx";
 import { RasgoTft, SlotVacioTft, UnidadTft } from "./PiezasTft.jsx";
+
+const ModalDetallePartidaTft = lazy(() =>
+  import("./ModalDetallePartidaTft.jsx").then((m) => ({ default: m.ModalDetallePartidaTft })),
+);
 
 const numeros = new Intl.NumberFormat("es");
 const MAX_SLOTS_TABLERO = 10;
@@ -150,13 +153,15 @@ export function FilaPartidaCompactaTft({ partida, ddragon, ahora, slugPropio }) 
       </article>
 
       {modalAbierto && (
-        <ModalDetallePartidaTft
-          partida={p}
-          ddragon={ddragon}
-          ahora={ahora}
-          slugPropio={slugPropio}
-          onCerrar={() => setModalAbierto(false)}
-        />
+        <Suspense fallback={null}>
+          <ModalDetallePartidaTft
+            partida={p}
+            ddragon={ddragon}
+            ahora={ahora}
+            slugPropio={slugPropio}
+            onCerrar={() => setModalAbierto(false)}
+          />
+        </Suspense>
       )}
     </>
   );
