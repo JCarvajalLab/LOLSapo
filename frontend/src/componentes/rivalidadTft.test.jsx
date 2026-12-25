@@ -92,4 +92,12 @@ describe("HeroDashboard caducidad", () => {
     expect(screen.getByText("1/3")).toBeInTheDocument();
     expect(screen.getByText("1 de 3 en partida ahora")).toBeInTheDocument();
   });
+
+  it("renderiza el título LCP inmediatamente con placeholders mientras cargan los datos", () => {
+    render(<HeroDashboard datos={null} datosTft={null} modo="lol" ahora={AHORA} />);
+    expect(
+      screen.getByRole("heading", { level: 2, name: /Tu grupo de LoL, medido al detalle/ }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText("—")).toHaveLength(3);
+  });
 });

@@ -42,7 +42,14 @@ export function VistaTft({ datos, datosLol = null, error, ahora, abiertos, alter
     }
     return <ErrorCarga error={error} archivo="datos/tft.json" />;
   }
-  if (!datos) return <EsqueletoPagina FilaEsqueleto={FilaAmigoTftEsqueleto} etiqueta="Cargando datos de TFT…" />;
+  if (!datos) {
+    return (
+      <div className="space-y-8 sm:space-y-10">
+        <HeroDashboard datos={datosLol} datosTft={null} modo="tft" ahora={ahora} />
+        <EsqueletoPagina FilaEsqueleto={FilaAmigoTftEsqueleto} etiqueta="Cargando datos de TFT…" />
+      </div>
+    );
+  }
 
   const actualizadoMs = isoAMs(datos.actualizado);
 
