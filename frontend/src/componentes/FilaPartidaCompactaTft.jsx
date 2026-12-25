@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { esNumero, fechaCompleta, formatearDuracion, haceCuanto } from "../logica/formato.js";
 import { estiloPuesto, rasgosParaMostrar, textoPuesto } from "../logica/tft.js";
 import { EtiquetaModo } from "./Etiquetas.jsx";
+import { ModalDetallePartidaTft } from "./ModalDetallePartidaTft.jsx";
 import { RasgoTft, SlotVacioTft, UnidadTft } from "./PiezasTft.jsx";
 
 const numeros = new Intl.NumberFormat("es");
@@ -12,6 +14,7 @@ const MAX_SLOTS_TABLERO = 10;
  * (unidades + huecos vacíos para completar 10) con columnas fijas y alineadas verticalmente.
  */
 export function FilaPartidaCompactaTft({ partida, ddragon, ahora, slugPropio }) {
+  const [modalAbierto, setModalAbierto] = useState(false);
   const p = partida ?? {};
   const estilo = estiloPuesto(p.puesto);
   const rasgos = rasgosParaMostrar(p.rasgos);
@@ -44,12 +47,28 @@ export function FilaPartidaCompactaTft({ partida, ddragon, ahora, slugPropio }) 
     (part) => part && part.amigo && part.amigo !== slugPropio,
   );
 
+  const alHacerClic = () => {
+    setModalAbierto(true);
+  };
+
+  const alTeclear = (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setModalAbierto(true);
+    }
+  };
+
   return (
-    <article
-      aria-label={`${textoPuesto(p.puesto)} puesto, ${p.modo || "Modo especial"}`}
-      data-puesto={estilo.grupo}
-      className={`group/fila flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 rounded-lg border border-borde/70 px-3 py-1.5 text-xs transition-colors hover:bg-superficie-alta/50 min-h-[64px] ${bordePuesto}`}
-    >
+    <>
+      <article
+        tabIndex={0}
+        aria-label={`${textoPuesto(p.puesto)} puesto, ${p.modo || "Modo especial"}`}
+        aria-haspopup="dialog"
+        data-puesto={estilo.grupo}
+        onClick={alHacerClic}
+        onKeyDown={alTeclear}
+        className={`group/fila flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 rounded-lg border border-borde/70 px-3 py-1.5 text-xs transition-colors hover:bg-superficie-alta/50 min-h-[64px] cursor-pointer focus:outline-none focus:ring-1 focus:ring-sapo/60 select-none ${bordePuesto}`}
+      >
       {/* 1. Puesto, Modo y Fecha/Duración (ancho fijo estandarizado) */}
       <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 w-40 sm:w-44">
         <div className="flex flex-col items-center justify-center w-9 shrink-0">
@@ -128,6 +147,17 @@ export function FilaPartidaCompactaTft({ partida, ddragon, ahora, slugPropio }) 
           </span>
         )}
       </div>
-    </article>
+      </article>
+
+      {modalAbierto && (
+        <ModalDetallePartidaTft
+          partida={p}
+          ddragon={ddragon}
+          ahora={ahora}
+          slugPropio={slugPropio}
+          onCerrar={() => setModalAbierto(false)}
+        />
+      )}
+    </>
   );
 }

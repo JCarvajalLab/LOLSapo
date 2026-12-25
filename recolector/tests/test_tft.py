@@ -229,7 +229,36 @@ def test_resumen_de_partida_tft():
         "DA_18_LuxUniqueTrait",
     ]
     assert [p["puesto"] for p in resumen["participantes"]] == list(range(1, 9))
-    assert resumen["participantes"][2] == {"puuid": P_JOHN, "nombre": "Yo#LAS", "puesto": 3}
+    propio = resumen["participantes"][2]
+    assert propio["puuid"] == P_JOHN
+    assert propio["nombre"] == "Yo#LAS"
+    assert propio["puesto"] == 3
+    assert propio["nivel"] == 9
+    assert propio["ronda"] == 35
+    assert propio["eliminados"] == 1
+    assert propio["danio"] == 120
+    assert propio["oro"] == 0
+    assert [r["id"] for r in propio["rasgos"]] == [
+        "DA_Primal18",
+        "DA_18_Vanguard",
+        "DA_18_LuxUniqueTrait",
+    ]
+    assert [u["id"] for u in propio["unidades"]] == [
+        "DA_18_Sivir",
+        "DA_Lux18_Base",
+        "DA_18_Hecarim",
+    ]
+    for p in resumen["participantes"]:
+        assert {"nivel", "ronda", "eliminados", "danio", "oro", "rasgos", "unidades"} <= p.keys()
+        assert len(p["unidades"]) == 3
+
+    from lolsapo.registro import anonimizar_participantes
+
+    anon = anonimizar_participantes(resumen["participantes"], {P_JOHN: "johnadis-las"})
+    assert all("puuid" not in p for p in anon)
+    assert anon[2]["amigo"] == "johnadis-las"
+    assert len(anon[2]["unidades"]) == 3
+    assert P_JOHN not in json.dumps(anon)
 
 
 def test_resumen_tft_limpia_nombres_con_caracteres_invisibles():
