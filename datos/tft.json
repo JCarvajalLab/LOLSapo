@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-25T04:17:25Z",
+  "actualizado": "2026-12-25T04:19:37Z",
   "amigos": [
     {
       "error": null,
@@ -48688,6 +48688,47 @@
         }
       }
     }
+  },
+  "rivalidad": {
+    "duelos": [
+      {
+        "a": "gralmogeko-las",
+        "b": "iskrat-las",
+        "empates": 0,
+        "partidas": 39,
+        "promedio_a": 3.4,
+        "promedio_b": 5.0,
+        "top4_juntos": 9,
+        "ultima_fecha": 1793654293975,
+        "victorias_a": 28,
+        "victorias_b": 11
+      },
+      {
+        "a": "iskrat-las",
+        "b": "nic-las",
+        "empates": 0,
+        "partidas": 18,
+        "promedio_a": 3.7,
+        "promedio_b": 5.3,
+        "top4_juntos": 5,
+        "ultima_fecha": 1793651724182,
+        "victorias_a": 15,
+        "victorias_b": 3
+      },
+      {
+        "a": "gralmogeko-las",
+        "b": "nic-las",
+        "empates": 0,
+        "partidas": 8,
+        "promedio_a": 3.5,
+        "promedio_b": 6.1,
+        "top4_juntos": 1,
+        "ultima_fecha": 1793651724182,
+        "victorias_a": 7,
+        "victorias_b": 1
+      }
+    ],
+    "lobbies_compartidos": 49
   },
   "version": 1
 }
