@@ -97,13 +97,17 @@ export function ModalRecapTft({
   if (!amigo) return null;
 
   const nombre = amigo.nombre || amigo.riot_id?.split("#")[0] || amigo.slug;
-  const infoAnio = recap?.por_anio?.[String(anioSeleccionado)]?.[amigo.slug] ?? {
-    partidas: 0,
+  const infoRecap = recap?.por_anio?.[String(anioSeleccionado)]?.[amigo.slug];
+  const totalFallback = amigo?.estadisticas?.total;
+  const usarFallbackTotal =
+    !infoRecap && esNumero(totalFallback?.partidas) && totalFallback.partidas > 0;
+  const infoAnio = infoRecap ?? {
+    partidas: usarFallbackTotal ? totalFallback.partidas : 0,
     primeros: 0,
-    top4: 0,
-    top4_pct: null,
+    top4: usarFallbackTotal ? (totalFallback.top4 ?? 0) : 0,
+    top4_pct: usarFallbackTotal ? (totalFallback.top4_pct ?? null) : null,
     primeros_pct: null,
-    promedio: null,
+    promedio: usarFallbackTotal ? (totalFallback.promedio ?? null) : null,
     puestos: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0 },
     horas_jugadas: 0,
     mejor_dia: null,

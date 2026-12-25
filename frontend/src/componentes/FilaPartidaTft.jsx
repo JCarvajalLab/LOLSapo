@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { esNumero, fechaCompleta, formatearDuracion, haceCuanto } from "../logica/formato.js";
 import { estiloPuesto, rasgosParaMostrar, textoPuesto } from "../logica/tft.js";
 import { EtiquetaModo } from "./Etiquetas.jsx";
+import { ModalDetallePartidaTft } from "./ModalDetallePartidaTft.jsx";
 import { MarcaPuesto, RasgoTft, UnidadTft } from "./PiezasTft.jsx";
 
 const numeros = new Intl.NumberFormat("es");
@@ -11,17 +13,34 @@ const numeros = new Intl.NumberFormat("es");
  * En móvil todo se apila y las unidades bajan de línea; nunca hay scroll horizontal.
  */
 export function FilaPartidaTft({ partida, ddragon, ahora, slugPropio }) {
+  const [modalAbierto, setModalAbierto] = useState(false);
   const p = partida ?? {};
   const estilo = estiloPuesto(p.puesto);
   const rasgos = rasgosParaMostrar(p.rasgos);
   const unidades = Array.isArray(p.unidades) ? p.unidades.filter((u) => u && typeof u.id === "string") : [];
 
+  const alHacerClic = () => {
+    setModalAbierto(true);
+  };
+
+  const alTeclear = (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setModalAbierto(true);
+    }
+  };
+
   return (
-    <article
-      aria-label={`${textoPuesto(p.puesto)} puesto, ${p.modo || "Modo especial"}`}
-      className="canto flex flex-wrap gap-x-4 gap-y-3 rounded-md py-2.5 pr-3 pl-4"
-      data-puesto={estilo.grupo}
-    >
+    <>
+      <article
+        tabIndex={0}
+        aria-label={`${textoPuesto(p.puesto)} puesto, ${p.modo || "Modo especial"}`}
+        aria-haspopup="dialog"
+        onClick={alHacerClic}
+        onKeyDown={alTeclear}
+        className="canto flex flex-wrap gap-x-4 gap-y-3 rounded-md py-2.5 pr-3 pl-4 cursor-pointer transition-all hover:brightness-110 hover:shadow-md focus:outline-none focus:ring-1 focus:ring-sapo/60 select-none"
+        data-puesto={estilo.grupo}
+      >
       <div className="flex w-full items-center gap-3 sm:w-32 sm:flex-col sm:items-start sm:gap-1.5 sm:border-r sm:border-borde sm:pr-3">
         <MarcaPuesto puesto={p.puesto} className="w-12 shrink-0 sm:w-auto" />
         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-texto-suave sm:flex-col sm:items-start">
@@ -60,8 +79,19 @@ export function FilaPartidaTft({ partida, ddragon, ahora, slugPropio }) {
         )}
       </div>
 
-      <Lobby participantes={p.participantes} slugPropio={slugPropio} />
-    </article>
+        <Lobby participantes={p.participantes} slugPropio={slugPropio} />
+      </article>
+
+      {modalAbierto && (
+        <ModalDetallePartidaTft
+          partida={p}
+          ddragon={ddragon}
+          ahora={ahora}
+          slugPropio={slugPropio}
+          onCerrar={() => setModalAbierto(false)}
+        />
+      )}
+    </>
   );
 }
 
