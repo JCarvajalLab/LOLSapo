@@ -1,9 +1,8 @@
 import { antiguedadDatos } from "../logica/antiguedad.js";
 import { urlIconoPerfil } from "../logica/ddragon.js";
-import { claseWinrate, esNumero, haceCuanto, iniciales, nombreRango, textoRangoLp } from "../logica/formato.js";
+import { claseWinrate, esNumero, iniciales, nombreRango, textoRangoLp } from "../logica/formato.js";
 import { minutosEnPartida, nombresAmigos } from "../logica/partidas.js";
 import { EtiquetaModo } from "./Etiquetas.jsx";
-import { AvisoAntiguedad } from "./SeccionEnPartida.jsx";
 import { TituloSeccion } from "./TituloSeccion.jsx";
 
 function enriquecerJugadorTft(jugador, amigos = []) {
@@ -44,27 +43,12 @@ export function SeccionEnPartidaTft({
   const caduco = nivel === "caduco";
   const viejo = nivel === "viejo";
 
-  const visibles = caduco ? [] : !disponible ? [] : partidas;
+  const visibles = caduco || !disponible ? [] : partidas;
   const relojPartidas = viejo ? actualizadoMs : ahora;
   const amigosJugando = (amigos || []).filter((a) => a && a.jugando);
 
-  if (!disponible) {
-    return (
-      <section aria-labelledby="titulo-tft-en-partida">
-        <TituloSeccion id="titulo-tft-en-partida">
-          <span aria-hidden="true" className="text-texto-suave">
-            ●
-          </span>
-          En partida
-        </TituloSeccion>
-        <div className="rounded-lg border border-dashed border-borde px-4 py-3 text-sm text-texto-suave" data-en-vivo-no-disponible="true">
-          <p>«Jugando ahora» no está disponible por el momento.</p>
-          <p className="mt-1 text-xs text-texto-suave/80">
-            El seguimiento en vivo requiere permisos de espectador en la API de Riot (se activará con la clave definitiva de TFT). Si algún amigo juega, su partida se registrará al finalizar.
-          </p>
-        </div>
-      </section>
-    );
+  if (!disponible || caduco || (visibles.length === 0 && amigosJugando.length === 0)) {
+    return null;
   }
 
   return (
@@ -81,29 +65,14 @@ export function SeccionEnPartidaTft({
       </TituloSeccion>
 
       <div className="losa min-h-32 rounded-lg border p-2 sm:p-4">
-        {caduco ? (
-          <AvisoAntiguedad>
-            {antiguedad === null
-              ? "No se sabe cuándo se consultó a Riot. No se puede saber quién está en partida ahora."
-              : `Datos de ${haceCuanto(actualizadoMs, ahora)}. No se puede saber quién está en partida ahora.`}
-          </AvisoAntiguedad>
-        ) : visibles.length === 0 ? (
+        {visibles.length === 0 ? (
           <div className="flex min-h-24 flex-col items-center justify-center gap-1.5 px-4 text-center">
-            {amigosJugando.length > 0 ? (
-              <>
-                <p className="text-sm font-medium text-sapo">
-                  🎮 {nombresAmigos(amigosJugando.map((a) => a.slug), amigos)} {amigosJugando.length === 1 ? "está" : "están"} en partida de TFT
-                </p>
-                <p className="max-w-md text-xs text-texto-suave">
-                  No se pudo cargar el lobby completo debido a limitaciones temporales de la API de espectador de Riot. La partida se guardará al terminar.
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="text-texto-suave">Nadie en partida.</p>
-                {viejo && <p className="cifras text-xs text-texto-suave">Datos de hace {antiguedad} min.</p>}
-              </>
-            )}
+            <p className="text-sm font-medium text-sapo">
+              🎮 {nombresAmigos(amigosJugando.map((a) => a.slug), amigos)} {amigosJugando.length === 1 ? "está" : "están"} en partida de TFT
+            </p>
+            <p className="max-w-md text-xs text-texto-suave">
+              No se pudo cargar el lobby completo debido a limitaciones temporales de la API de espectador de Riot. La partida se guardará al terminar.
+            </p>
           </div>
         ) : (
           <>

@@ -30,16 +30,16 @@ async function abrir(riotId) {
 }
 
 describe("vista de TFT con datos", () => {
-  it("muestra Estado de conexión, En partida, ranking y una fila por amigo", () => {
+  it("muestra Estado de conexión, ranking y una fila por amigo (oculta En partida si está vacía)", () => {
     renderVista(crearDatosTft());
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
       "Tu grupo de TFT, medido al detalle",
       "Estado de conexión(0/3 en línea)",
-      "●En partida",
       "Ranking",
       "Amigos",
     ]);
-    expect(screen.getByText("Nadie en partida.")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /En partida/ })).not.toBeInTheDocument();
+    expect(screen.queryByText("Nadie en partida.")).not.toBeInTheDocument();
 
     const ranking = screen.getAllByRole("link");
     expect(ranking[0]).toHaveTextContent("Croac#LAS");
@@ -381,10 +381,10 @@ describe("en partida y avisos", () => {
     expect(container.querySelectorAll('[data-en-partida="true"]')).toHaveLength(1);
   });
 
-  it("en_vivo_disponible false: solo una línea discreta", () => {
+  it("en_vivo_disponible false: oculta la sección En partida", () => {
     renderVista(crearDatosTft({ en_vivo_disponible: false, en_vivo: [partidaEnVivoTft()] }));
-    expect(screen.getByText("«Jugando ahora» no está disponible por el momento.")).toBeInTheDocument();
     expect(screen.queryByRole("list", { name: "Partidas en curso" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /En partida/ })).not.toBeInTheDocument();
     expect(screen.queryByText("Nadie en partida.")).not.toBeInTheDocument();
   });
 
@@ -426,14 +426,13 @@ describe("en partida y avisos", () => {
     const datos = crearDatosTft({ actualizado: new Date(actualizadoMs).toISOString(), en_vivo: [partidaEnVivoTft(actualizadoMs)] });
     datos.amigos[0].jugando = { modo: "Clasificatoria", categoria: "ranked" };
     renderVista(datos);
-    expect(screen.getByText(/No se puede saber quién está en partida ahora/)).toBeInTheDocument();
     expect(screen.queryByRole("list", { name: "Partidas en curso" })).not.toBeInTheDocument();
     expect(screen.queryByText("En partida · Clasificatoria")).not.toBeInTheDocument();
   });
 
   it("la sección En partida no muestra nada si la lista viene vacía", () => {
-    render(<SeccionEnPartidaTft enVivo={null} amigos={[]} actualizadoMs={AHORA} ahora={AHORA} />);
-    expect(screen.getByText("Nadie en partida.")).toBeInTheDocument();
+    const { container } = render(<SeccionEnPartidaTft enVivo={null} amigos={[]} actualizadoMs={AHORA} ahora={AHORA} />);
+    expect(container).toBeEmptyDOMElement();
   });
 
   it("avisa cuando un amigo está en partida pero el lobby en vivo no está disponible", () => {
