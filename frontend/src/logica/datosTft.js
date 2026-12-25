@@ -56,6 +56,7 @@ export function validarDatosTft(json) {
       .map((a) => ({ ...a, perfil: validarPerfil(a.perfil), historial: validarHistorial(a.historial) })),
     ranking: lista(json.ranking),
     destacados: json.destacados && typeof json.destacados === "object" ? json.destacados : null,
+    recap: json.recap && typeof json.recap === "object" ? json.recap : null,
   };
 }
 
