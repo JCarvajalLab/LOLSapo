@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T17:53:13Z",
+  "actualizado": "2026-12-27T17:57:13Z",
   "amigos": [
     {
       "error": null,
@@ -10906,7 +10906,14 @@
       },
       "rangos": {
         "doble": null,
-        "ranked": null,
+        "ranked": {
+          "division": "IV",
+          "lp": 29,
+          "partidas": 5,
+          "racha": false,
+          "tier": "BRONZE",
+          "top4": 1
+        },
         "turbo": null
       },
       "riot_id": "ISkrat#LAS",
@@ -48178,22 +48185,22 @@
   "error": null,
   "ranking": [
     {
-      "criterio": "top4",
+      "criterio": "rango",
       "posicion": 1,
+      "riot_id": "ISkrat#LAS",
+      "slug": "iskrat-las"
+    },
+    {
+      "criterio": "top4",
+      "posicion": 2,
       "riot_id": "GralMogeko#LAS",
       "slug": "gralmogeko-las"
     },
     {
       "criterio": "top4",
-      "posicion": 2,
+      "posicion": 3,
       "riot_id": "Big Gato#LAS",
       "slug": "big-gato-las"
-    },
-    {
-      "criterio": "top4",
-      "posicion": 3,
-      "riot_id": "ISkrat#LAS",
-      "slug": "iskrat-las"
     },
     {
       "criterio": "top4",
