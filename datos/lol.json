@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-27T23:25:10Z",
+  "actualizado": "2026-12-27T23:29:10Z",
   "amigos": [
     {
       "actividad": {
         "2026-08-29": {
           "derrotas": 3,
-          "duracion": 7818,
-          "partidas": 5,
+          "duracion": 6871,
+          "partidas": 4,
           "remakes": 0,
-          "victorias": 2
+          "victorias": 1
         },
         "2026-08-30": {
           "derrotas": 4,
@@ -360,15 +360,7 @@
         }
       },
       "estado": "ok",
-      "jugando": {
-        "campeon_id": 166,
-        "categoria": "aram",
-        "duracion": 746,
-        "inicio": 1798413105224,
-        "modo": "ARAM Caos",
-        "partida_id": 1647501125,
-        "queue_id": 2400
-      },
+      "jugando": null,
       "nombre": "Johnadis",
       "partidas": [
         {
@@ -7198,10 +7190,10 @@
       "actividad": {
         "2026-08-29": {
           "derrotas": 3,
-          "duracion": 7818,
-          "partidas": 5,
+          "duracion": 6871,
+          "partidas": 4,
           "remakes": 0,
-          "victorias": 2
+          "victorias": 1
         },
         "2026-08-30": {
           "derrotas": 4,
@@ -7553,15 +7545,7 @@
         }
       },
       "estado": "ok",
-      "jugando": {
-        "campeon_id": 79,
-        "categoria": "aram",
-        "duracion": 746,
-        "inicio": 1798413105224,
-        "modo": "ARAM Caos",
-        "partida_id": 1647501125,
-        "queue_id": 2400
-      },
+      "jugando": null,
       "nombre": "ISkrat",
       "partidas": [
         {
@@ -21570,10 +21554,10 @@
       "actividad": {
         "2026-08-29": {
           "derrotas": 1,
-          "duracion": 4385,
-          "partidas": 3,
+          "duracion": 3438,
+          "partidas": 2,
           "remakes": 0,
-          "victorias": 2
+          "victorias": 1
         },
         "2026-08-30": {
           "derrotas": 3,
@@ -111573,10 +111557,6 @@
         "id": "SummonerTeleport",
         "nombre": "Teleportación"
       },
-      "13": {
-        "id": "SummonerMana",
-        "nombre": "Claridad"
-      },
       "14": {
         "id": "SummonerDot",
         "nombre": "Ignición"
@@ -111588,10 +111568,6 @@
       "3": {
         "id": "SummonerExhaust",
         "nombre": "Extenuación"
-      },
-      "32": {
-        "id": "SummonerSnowball",
-        "nombre": "Marca"
       },
       "4": {
         "id": "SummonerFlash",
@@ -118135,316 +118111,7 @@
       ]
     }
   },
-  "en_vivo": [
-    {
-      "amigos": [
-        "iskrat-las",
-        "johnadis-las"
-      ],
-      "categoria": "aram",
-      "duracion": 746,
-      "equipos": [
-        {
-          "bloqueos": [],
-          "equipo": 100,
-          "jugadores": [
-            {
-              "amigo": null,
-              "campeon_id": 161,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                21
-              ],
-              "maestria": {
-                "nivel": 2,
-                "puntos": 5618
-              },
-              "nombre": "LeyendDogBomb#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 25,
-                "division": "III",
-                "lp": 34,
-                "racha": false,
-                "tier": "EMERALD",
-                "victorias": 44,
-                "winrate": 63.8
-              },
-              "runas": {
-                "principal": 8005,
-                "secundaria": 8400
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 804,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                6
-              ],
-              "maestria": {
-                "nivel": 4,
-                "puntos": 13089
-              },
-              "nombre": "Impure Fools#BOT",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 111,
-                "division": "IV",
-                "lp": 63,
-                "racha": false,
-                "tier": "EMERALD",
-                "victorias": 114,
-                "winrate": 50.7
-              },
-              "runas": {
-                "principal": 9923,
-                "secundaria": 8300
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 888,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                13
-              ],
-              "maestria": {
-                "nivel": 9,
-                "puntos": 74167
-              },
-              "nombre": "Josh Wick#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 7,
-                "division": "II",
-                "lp": 20,
-                "racha": true,
-                "tier": "GOLD",
-                "victorias": 7,
-                "winrate": 50.0
-              },
-              "runas": {
-                "principal": 8992,
-                "secundaria": 8400
-              }
-            },
-            {
-              "amigo": "johnadis-las",
-              "campeon_id": 166,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                32
-              ],
-              "maestria": {
-                "nivel": 6,
-                "puntos": 40682
-              },
-              "nombre": "Johnadis#LAS",
-              "premade": 1,
-              "premade_partidas": 13,
-              "rango": {
-                "derrotas": 11,
-                "division": "II",
-                "lp": 85,
-                "racha": false,
-                "tier": "PLATINUM",
-                "victorias": 13,
-                "winrate": 54.2
-              },
-              "runas": {
-                "principal": 8360,
-                "secundaria": 8400
-              }
-            },
-            {
-              "amigo": "iskrat-las",
-              "campeon_id": 79,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                32
-              ],
-              "maestria": {
-                "nivel": 11,
-                "puntos": 97200
-              },
-              "nombre": "ISkrat#LAS",
-              "premade": 1,
-              "premade_partidas": 13,
-              "rango": {
-                "derrotas": 25,
-                "division": "II",
-                "lp": 43,
-                "racha": false,
-                "tier": "PLATINUM",
-                "victorias": 22,
-                "winrate": 46.8
-              },
-              "runas": {
-                "principal": 8112,
-                "secundaria": 8000
-              }
-            }
-          ]
-        },
-        {
-          "bloqueos": [],
-          "equipo": 200,
-          "jugadores": [
-            {
-              "amigo": null,
-              "campeon_id": 800,
-              "equipo": 200,
-              "hechizos": [
-                7,
-                4
-              ],
-              "maestria": {
-                "nivel": 4,
-                "puntos": 18583
-              },
-              "nombre": "WanderMars#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": null,
-              "runas": {
-                "principal": 8437,
-                "secundaria": 8300
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 40,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                32
-              ],
-              "maestria": {
-                "nivel": 4,
-                "puntos": 20350
-              },
-              "nombre": "HellCrøw#rêy",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 26,
-                "division": "II",
-                "lp": 94,
-                "racha": false,
-                "tier": "PLATINUM",
-                "victorias": 27,
-                "winrate": 50.9
-              },
-              "runas": {
-                "principal": 8008,
-                "secundaria": 8200
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 16,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                13
-              ],
-              "maestria": {
-                "nivel": 25,
-                "puntos": 247611
-              },
-              "nombre": "Palomero Oficial#UwU",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 24,
-                "division": "I",
-                "lp": 47,
-                "racha": false,
-                "tier": "GOLD",
-                "victorias": 30,
-                "winrate": 55.6
-              },
-              "runas": {
-                "principal": 8112,
-                "secundaria": 8000
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 19,
-              "equipo": 200,
-              "hechizos": [
-                32,
-                4
-              ],
-              "maestria": {
-                "nivel": 16,
-                "puntos": 149026
-              },
-              "nombre": "Garou#ici",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 67,
-                "division": "IV",
-                "lp": 0,
-                "racha": false,
-                "tier": "PLATINUM",
-                "victorias": 73,
-                "winrate": 52.1
-              },
-              "runas": {
-                "principal": 8008,
-                "secundaria": 8400
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 26,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                32
-              ],
-              "maestria": {
-                "nivel": 4,
-                "puntos": 20652
-              },
-              "nombre": "Shadow Slayer#erp",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 40,
-                "division": "IV",
-                "lp": 6,
-                "racha": false,
-                "tier": "PLATINUM",
-                "victorias": 33,
-                "winrate": 45.2
-              },
-              "runas": {
-                "principal": 8008,
-                "secundaria": 8100
-              }
-            }
-          ]
-        }
-      ],
-      "id": 1647501125,
-      "inicio": 1798413105224,
-      "modo": "ARAM Caos",
-      "queue_id": 2400
-    }
-  ],
+  "en_vivo": [],
   "ranking": [
     {
       "criterio": "rango",
