@@ -57,4 +57,36 @@ describe("CalendarioActividad", () => {
     expect(container).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /ACTIVIDAD RECIENTE/i })).toBeInTheDocument();
   });
+
+  it("muestra partidas sin resultado (ej. ARAM Caos) en el tooltip solo y mixto", () => {
+    const actividad = {
+      "2026-10-22": {
+        partidas: 3,
+        victorias: 0,
+        derrotas: 0,
+        remakes: 0,
+        sin_resultado: 3,
+        duracion: 3600,
+      },
+      "2026-10-21": {
+        partidas: 4,
+        victorias: 2,
+        derrotas: 0,
+        remakes: 0,
+        sin_resultado: 2,
+        duracion: 4800,
+      },
+    };
+    render(<CalendarioActividad actividad={actividad} ahora={ahora} />);
+
+    const solo = screen.getByRole("gridcell", { name: "22/10/2026: 3 partidas" });
+    fireEvent.mouseEnter(solo.parentElement);
+    expect(screen.getByText("3 sin resultado (ej. ARAM Caos)")).toBeInTheDocument();
+    fireEvent.mouseLeave(solo.parentElement);
+
+    const mixto = screen.getByRole("gridcell", { name: "21/10/2026: 4 partidas" });
+    fireEvent.mouseEnter(mixto.parentElement);
+    expect(screen.getByText("2V")).toBeInTheDocument();
+    expect(screen.getByText(/\+2 sin res\./)).toBeInTheDocument();
+  });
 });

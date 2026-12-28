@@ -98,7 +98,7 @@ export function ModalDetallePartida({ partida, ddragon, ahora, slugPropio, onCer
               <span className="text-texto-suave font-normal">/</span>{" "}
               <span className="text-derrota">{totalMuertesAzul}</span>{" "}
               <span className="text-texto-suave font-normal">/</span>{" "}
-              <span className="text-sapo">{totalAsistAzul}</span>
+              <span className="text-asistencias">{totalAsistAzul}</span>
             </span>
           </div>
 
@@ -127,7 +127,7 @@ export function ModalDetallePartida({ partida, ddragon, ahora, slugPropio, onCer
               <span className="text-texto-suave font-normal">/</span>{" "}
               <span className="text-derrota">{totalMuertesRojo}</span>{" "}
               <span className="text-texto-suave font-normal">/</span>{" "}
-              <span className="text-sapo">{totalAsistRojo}</span>
+              <span className="text-asistencias">{totalAsistRojo}</span>
             </span>
             <span
               className={`font-bold text-base ${
@@ -378,7 +378,7 @@ function TarjetaJugador({
           <span className="text-texto-suave font-normal">/</span>{" "}
           <span className="text-derrota">{j.muertes ?? 0}</span>{" "}
           <span className="text-texto-suave font-normal">/</span>{" "}
-          <span className="text-sapo">{j.asistencias ?? 0}</span>
+          <span className="text-asistencias">{j.asistencias ?? 0}</span>
           {ratio && (
             <span className="ml-1 text-[10px] text-texto-suave font-normal">
               ({ratio === "Perfecto" ? "Perf" : `${ratio}`})

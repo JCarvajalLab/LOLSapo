@@ -45,8 +45,11 @@ export function FilaAmigo({ amigo, ddragon, ahora, actualizadoMs, abierto, onAlt
   }, [enfocar]);
 
   return (
-    <li ref={ref} className={`losa scroll-mt-4 overflow-hidden rounded-lg border ${abierto ? "fila-abierta" : ""}`}>
-      <div className={`relative items-center px-3 py-3 text-xs hover:bg-superficie-alta ${abierto ? "bg-superficie-alta" : ""} sm:px-4 sm:py-0 sm:text-sm ${GRILLA}`}>
+    <li
+      ref={ref}
+      className={`scroll-mt-4 overflow-hidden rounded-xl border border-sapo/35 bg-fondo/60 transition-colors hover:border-sapo/60 ${abierto ? "fila-abierta border-sapo/60" : ""}`}
+    >
+      <div className={`relative items-center px-3 py-3 text-xs transition-colors hover:bg-superficie/45 ${abierto ? "bg-superficie/45" : ""} sm:px-4 sm:py-0 sm:text-sm ${GRILLA}`}>
         <span className="col-start-1 row-start-1 sm:row-span-3">
           <IconoConSaco
             src={urlIconoPerfil(ddragon, amigo.perfil?.icono)}

@@ -175,7 +175,7 @@ function BloqueKda({ p }) {
             <span className="font-normal text-texto-suave">/</span>{" "}
             <span className="text-derrota">{p.muertes}</span>{" "}
             <span className="font-normal text-texto-suave">/</span>{" "}
-            <span className="text-sapo">{p.asistencias}</span>
+            <span className="text-asistencias">{p.asistencias}</span>
           </>
         ) : (
           "—"

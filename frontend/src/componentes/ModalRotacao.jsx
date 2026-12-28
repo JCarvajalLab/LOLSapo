@@ -379,7 +379,7 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
                     key={`${claveAnimEquipo}-${item.slug}`}
                     className={`flex flex-wrap items-center justify-between gap-2 rounded-md border px-3 py-2 transition-colors ${
                       fijado
-                        ? "rotacao-lock border-borde bg-fondo/80"
+                        ? "rotacao-lock border-sapo/25 bg-superficie/35"
                         : "border-sapo/45 bg-sapo-fondo/25"
                     }`}
                   >
@@ -426,7 +426,7 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
                 return (
                   <li
                     key={amigo.slug}
-                    className="flex items-center justify-between gap-2 rounded-md border border-borde/70 bg-fondo/45 px-3 py-2"
+                    className="flex items-center justify-between gap-2 rounded-md border border-borde/60 bg-superficie/35 px-3 py-2"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
                       <ImagenDD
@@ -473,7 +473,7 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
                     className={`cursor-pointer rounded-md border px-2 py-2 text-xs font-semibold transition-colors ${
                       activa
                         ? "border-sapo bg-sapo/20 text-sapo"
-                        : "border-borde bg-fondo/60 text-texto-suave hover:border-texto-suave hover:text-texto"
+                        : "border-borde/60 bg-superficie/35 text-texto-suave hover:border-sapo/40 hover:text-texto"
                     }`}
                   >
                     {l.nombre}
@@ -549,7 +549,7 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
           {mostrarCarrusel && (
             <div
               ref={carruselRef}
-              className="relative overflow-hidden rounded-lg border border-borde bg-fondo py-4"
+              className="relative overflow-hidden rounded-lg border border-sapo/25 bg-fondo/60 py-4"
               aria-label="Ruleta horizontal de campeones"
             >
               <div
@@ -586,7 +586,7 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
                 {cinta.map((champ, idx) => (
                   <div
                     key={`${champ.id}-${idx}`}
-                    className="flex shrink-0 flex-col items-center gap-1.5 rounded-md border border-borde/70 bg-superficie/90 p-2"
+                    className="flex shrink-0 flex-col items-center gap-1.5 rounded-md border border-borde/60 bg-superficie/35 p-2"
                     style={{ width: `${TARJETA_ANCHO}px` }}
                   >
                     <ImagenDD
@@ -608,7 +608,7 @@ export function ModalRotacao({ amigos = [], ddragon, campeonesStats, onCerrar })
             <div
               data-resultado-campeon="true"
               aria-live="polite"
-              className="rotacao-revelar relative overflow-hidden rounded-lg border border-sapo/60 bg-superficie"
+              className="rotacao-revelar relative overflow-hidden rounded-lg border border-sapo/45 bg-fondo/60"
             >
               {splashGanador && (
                 <img

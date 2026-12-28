@@ -22,7 +22,7 @@ describe("FilaPartida", () => {
     const bloqueKda = within(fila).getByLabelText("KDA 17 / 6 / 3");
     expect(within(bloqueKda).getByText("17")).toHaveClass("text-victoria");
     expect(within(bloqueKda).getByText("6")).toHaveClass("text-derrota");
-    expect(within(bloqueKda).getByText("3")).toHaveClass("text-sapo");
+    expect(within(bloqueKda).getByText("3")).toHaveClass("text-asistencias");
     expect(within(fila).getByText("3.33 KDA")).toBeInTheDocument();
     expect(within(fila).getByText("177 CS")).toBeInTheDocument();
     expect(within(fila).getByText("65%")).toBeInTheDocument();
@@ -300,14 +300,15 @@ describe("FilaAmigo (acordeón)", () => {
 });
 
 describe("Ranking", () => {
-  it("lista por posición, marca el primero y explica el criterio", async () => {
+  it("lista por posición y explica el criterio", async () => {
     const datos = crearDatos();
     const onElegir = vi.fn();
     render(<Ranking ranking={[...datos.ranking].reverse()} amigos={datos.amigos} onElegir={onElegir} />);
     const filas = screen.getAllByRole("link");
     expect(filas[0]).toHaveTextContent("Rana Azul#LAS");
-    expect(filas[0]).toHaveTextContent("Primero");
     expect(filas[0]).toHaveTextContent("Platino IV · 45 LP");
+    expect(filas[0]).not.toHaveTextContent("Primero");
+    expect(filas[0].closest("li")).toHaveAttribute("data-posicion", "1");
     expect(filas[1]).toHaveTextContent("Sin Solo/Dúo · winrate —");
     expect(filas[0]).toHaveAttribute("href", "#/amigo/rana-azul-las");
     await userEvent.click(filas[1]);

@@ -19,7 +19,7 @@ export function HistorialPuestos({ historial, filtro = "todos" }) {
   return (
     <section
       aria-label="Historial de puestos"
-      className="panel-flotante border border-borde/70 bg-superficie/70 rounded-xl p-3 sm:p-3.5 shadow-sm losa space-y-2.5 shrink-0 self-center lg:self-start w-fit max-w-full"
+      className="panel-flotante rounded-xl border border-sapo/35 bg-fondo/60 p-3 sm:p-3.5 space-y-2.5 shrink-0 self-center lg:self-start w-fit max-w-full"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">

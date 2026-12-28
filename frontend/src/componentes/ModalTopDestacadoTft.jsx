@@ -193,7 +193,7 @@ function FilaTopTft({ posicion, amigo, slug, ddragon, children }) {
   return (
     <li
       className={`rounded-lg border p-3 ${
-        primero ? "border-sapo/50 bg-superficie shadow-xs" : "border-borde bg-superficie/60"
+        primero ? "border-sapo/60 bg-sapo-fondo" : "border-borde/70 bg-superficie/35"
       }`}
     >
       <div className="mb-2 flex items-center justify-between gap-2 border-b border-borde/50 pb-2">

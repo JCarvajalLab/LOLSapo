@@ -142,6 +142,7 @@ export function generarMatrizActividad(actividad = {}, ahoraMs = Date.now(), tot
         victorias: datosDia.victorias || 0,
         derrotas: datosDia.derrotas || 0,
         remakes: datosDia.remakes || 0,
+        sinResultado: datosDia.sin_resultado || 0,
         duracion: datosDia.duracion || 0,
       });
 

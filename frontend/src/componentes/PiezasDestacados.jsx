@@ -164,13 +164,15 @@ export function ListaDestacados({ claves, destacados, amigos, ddragon, ahora, no
 export function TarjetaDestacado({ clave, tarjeta, porSlug, ddragon, ahora, onVerTop = null, refBoton }) {
   const idTitulo = `destacado-${clave}`;
   const clicable = Boolean(tarjeta && onVerTop);
-  // Con datos: superficie y filo de color. Vacía: borde punteado sobre el fondo, para que se retire.
-  const caja = tarjeta ? `losa ${filoDe(clave)}` : "border-dashed border-borde bg-transparent";
+  // Con datos: superficie oscura con borde jade y filo de color. Vacía: borde punteado sobre el fondo.
+  const caja = tarjeta
+    ? `border-sapo/35 bg-fondo/60 transition-colors hover:border-sapo/60 ${filoDe(clave)}`
+    : "border-dashed border-borde bg-transparent";
   return (
     <article
       aria-labelledby={idTitulo}
       data-destacado={clave}
-      className={`group relative flex h-full flex-col gap-2.5 rounded-lg border p-3 sm:p-4 ${caja}`.trim()}
+      className={`group relative flex h-full flex-col gap-2.5 rounded-xl border p-3 sm:p-4 ${caja}`.trim()}
     >
       <div className="flex items-center justify-between gap-2">
         <h3 id={idTitulo} className="text-sm leading-5 text-texto-suave">
@@ -219,7 +221,7 @@ export function TarjetaDestacado({ clave, tarjeta, porSlug, ddragon, ahora, onVe
           type="button"
           onClick={onVerTop}
           aria-label={`Ver top 5: ${TITULOS[clave]}`}
-          className="absolute -inset-px cursor-pointer rounded-lg border border-transparent hover:border-sapo/60"
+          className="absolute -inset-px cursor-pointer rounded-xl border border-transparent hover:border-sapo/60"
         />
       )}
     </article>

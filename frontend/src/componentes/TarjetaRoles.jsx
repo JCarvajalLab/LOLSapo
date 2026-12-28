@@ -141,7 +141,7 @@ export function TarjetaRoles({ campeones, amigos, onVerDetalle }) {
     <article
       aria-labelledby="titulo-tarjeta-roles"
       data-destacado="roles"
-      className="relative flex h-full flex-col justify-between rounded-lg border border-borde/80 bg-fondo/40 p-3 sm:p-3.5 losa"
+      className="relative flex h-full flex-col justify-between rounded-xl border border-sapo/35 bg-fondo/60 p-3 transition-colors hover:border-sapo/60 sm:p-3.5"
     >
       <div>
         {/* Cabecera con título e ícono */}
@@ -223,7 +223,7 @@ export function TarjetaRoles({ campeones, amigos, onVerDetalle }) {
               <span className="text-texto-suave/60 font-normal">/</span>{" "}
               <span className="text-derrota">{promD}</span>{" "}
               <span className="text-texto-suave/60 font-normal">/</span>{" "}
-              <span className="text-sapo">{promA}</span>
+              <span className="text-asistencias">{promA}</span>
             </span>
           </div>
 

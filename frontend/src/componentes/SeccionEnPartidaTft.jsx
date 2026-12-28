@@ -64,8 +64,8 @@ export function SeccionEnPartidaTft({
         {visibles.length > 0 && <span className="cifras text-sm font-normal text-texto-suave">({visibles.length})</span>}
       </TituloSeccion>
 
-      <div className="losa min-h-32 rounded-lg border p-2 sm:p-4">
-        {visibles.length === 0 ? (
+      {visibles.length === 0 ? (
+        <div className="min-h-32 rounded-xl border border-sapo/35 bg-fondo/60 p-2 sm:p-4">
           <div className="flex min-h-24 flex-col items-center justify-center gap-1.5 px-4 text-center">
             <p className="text-sm font-medium text-sapo">
               🎮 {nombresAmigos(amigosJugando.map((a) => a.slug), amigos)} {amigosJugando.length === 1 ? "está" : "están"} en partida de TFT
@@ -74,34 +74,34 @@ export function SeccionEnPartidaTft({
               No se pudo cargar el lobby completo debido a limitaciones temporales de la API de espectador de Riot. La partida se guardará al terminar.
             </p>
           </div>
-        ) : (
-          <>
-            {viejo && (
-              <p data-tono="aviso" className="canto mb-3 rounded-md py-2 pr-3 pl-4 text-sm text-sapo">
-                <span aria-hidden="true" className="mr-1">
-                  ⚠
-                </span>
-                Datos de hace <span className="cifras">{antiguedad}</span> min. Puede que estas partidas ya hayan
-                terminado.
-              </p>
-            )}
-            <ul className="flex flex-col gap-3" aria-label="Partidas en curso">
-              {visibles.map((p, i) => (
-                <li key={p.id ?? i} className="w-full min-w-0">
-                  <PartidaEnVivoTft
-                    partida={p}
-                    amigos={amigos}
-                    ddragon={ddragon}
-                    actualizadoMs={actualizadoMs}
-                    ahora={relojPartidas}
-                    atenuada={viejo}
-                  />
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </div>
+        </div>
+      ) : (
+        <>
+          {viejo && (
+            <p data-tono="aviso" className="canto mb-3 rounded-md py-2 pr-3 pl-4 text-sm text-sapo">
+              <span aria-hidden="true" className="mr-1">
+                ⚠
+              </span>
+              Datos de hace <span className="cifras">{antiguedad}</span> min. Puede que estas partidas ya hayan
+              terminado.
+            </p>
+          )}
+          <ul className="flex flex-col gap-3" aria-label="Partidas en curso">
+            {visibles.map((p, i) => (
+              <li key={p.id ?? i} className="w-full min-w-0">
+                <PartidaEnVivoTft
+                  partida={p}
+                  amigos={amigos}
+                  ddragon={ddragon}
+                  actualizadoMs={actualizadoMs}
+                  ahora={relojPartidas}
+                  atenuada={viejo}
+                />
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   );
 }
@@ -120,7 +120,7 @@ function PartidaEnVivoTft({ partida, ddragon, amigos, actualizadoMs, ahora, aten
 
   return (
     <article
-      className={`w-full rounded-lg border border-sapo/35 bg-fondo/60 p-2.5 sm:p-3.5 ${atenuada ? "opacity-90 grayscale" : ""}`}
+      className={`w-full rounded-xl border border-sapo/35 bg-fondo/60 p-3 sm:p-4 ${atenuada ? "opacity-90 grayscale" : ""}`}
       data-atenuada={atenuada ? "true" : undefined}
     >
       <header className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">

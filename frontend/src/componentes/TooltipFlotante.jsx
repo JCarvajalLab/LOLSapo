@@ -80,7 +80,7 @@ function PortalTooltip({ rect, children }) {
     <div
       ref={refFlotante}
       style={estilo}
-      className="losa w-max max-w-[92vw] rounded-lg border border-borde/90 bg-fondo/95 p-3 text-xs text-texto shadow-2xl backdrop-blur-md transition-opacity duration-150"
+      className="w-max max-w-[92vw] rounded-xl border border-sapo/35 bg-fondo/95 p-3 text-xs text-texto shadow-2xl backdrop-blur-md transition-opacity duration-150"
     >
       {children}
     </div>,

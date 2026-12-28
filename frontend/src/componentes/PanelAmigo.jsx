@@ -87,7 +87,7 @@ export function PanelAmigo({ amigo, ddragon, ahora }) {
             No hay partidas de {etiquetaFiltro(filtro)} entre las últimas 10. Prueba con Todos.
           </p>
         ) : (
-          <ol className={vista === "compacta" ? "space-y-1.5" : "space-y-2"}>
+          <ol data-historial-partidas className={vista === "compacta" ? "space-y-1.5" : "space-y-2"}>
             {partidas.map((p, i) => (
               <li key={p.id ?? i}>
                 {vista === "compacta" ? (

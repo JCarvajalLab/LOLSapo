@@ -24,7 +24,8 @@ function IconoReloj() {
 
 /** Contenido del tooltip flotante para cada celda de día */
 export function ContenidoTooltipActividad({ dia }) {
-  const { fechaIso, partidas, victorias, derrotas, remakes, duracion } = dia;
+  const { fechaIso, partidas, victorias, derrotas, remakes, sinResultado = 0, duracion } = dia;
+  const hayResultado = victorias > 0 || derrotas > 0 || remakes > 0;
   return (
     <div className="space-y-1 text-xs select-none min-w-[135px] p-1">
       <div className="font-semibold text-texto leading-tight">
@@ -39,17 +40,28 @@ export function ContenidoTooltipActividad({ dia }) {
       </div>
       <div className="text-texto-suave text-[11px] leading-tight">
         <span>Registro: </span>
-        <span className="text-victoria font-bold">{victorias}V</span>
-        {" - "}
-        <span className="text-derrota font-bold">{derrotas}D</span>
-        {remakes > 0 && <span className="text-remake font-medium"> ({remakes}R)</span>}
+        {!hayResultado && sinResultado > 0 ? (
+          <span className="font-medium text-texto-suave">
+            {sinResultado} sin resultado (ej. ARAM Caos)
+          </span>
+        ) : (
+          <>
+            <span className="text-victoria font-bold">{victorias}V</span>
+            {" - "}
+            <span className="text-derrota font-bold">{derrotas}D</span>
+            {remakes > 0 && <span className="text-remake font-medium"> ({remakes}R)</span>}
+            {sinResultado > 0 && (
+              <span className="font-medium text-texto-suave"> · +{sinResultado} sin res.</span>
+            )}
+          </>
+        )}
       </div>
     </div>
   );
 }
 
 const CLASES_NIVEL = {
-  0: "bg-[#132337]/70 border-borde/30 hover:border-borde/70",
+  0: "bg-superficie/80 border-borde/40 hover:border-sapo/50",
   1: "bg-[#134e4a] border-[#14b8a6]/30 hover:brightness-125",
   2: "bg-[#0d9488] border-[#2dd4bf]/40 hover:brightness-125",
   3: "bg-[#2dd4bf] border-[#99f6e4]/60 hover:brightness-125",
@@ -82,7 +94,7 @@ export function CalendarioActividad({ actividad = {}, ahora, partidas = [], tota
   return (
     <section
       aria-label="Actividad reciente"
-      className="panel-flotante border border-borde/60 bg-superficie/70 rounded-lg p-2.5 sm:p-3 select-none flex flex-col items-center shrink-0 w-fit"
+      className="panel-flotante rounded-xl border border-sapo/35 bg-fondo/60 p-2.5 sm:p-3 select-none flex flex-col items-center shrink-0 w-fit"
     >
       {/* Encabezado */}
       <div className="flex items-center justify-center gap-2 mb-2 w-full">

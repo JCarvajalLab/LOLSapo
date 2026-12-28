@@ -48,7 +48,7 @@ export function HeroDashboard({ datos, datosTft, modo = "lol", ahora = null }) {
   return (
     <section
       aria-label="Resumen del grupo"
-      className="hero-mesh relative overflow-hidden rounded-2xl border border-borde bg-superficie px-5 py-6 sm:px-8 sm:py-7"
+      className="hero-mesh relative overflow-hidden rounded-2xl border border-sapo/30 bg-superficie px-5 py-6 sm:px-8 sm:py-7"
     >
       {/* Orbes ambientales difuminados (sutiles, sin ruido visual) */}
       <div

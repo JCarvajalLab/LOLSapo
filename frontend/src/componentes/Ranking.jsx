@@ -6,14 +6,12 @@ import { TituloSeccion } from "./TituloSeccion.jsx";
 export const CRITERIO_LOL = "Orden: rango Solo/Dúo; sin rango, winrate de LOLSapo.";
 
 /*
-  Podio sin medallas: la posición es una cifra de marcador que se achica y se apaga al bajar.
-  1.º: cifra grande ámbar y canto ámbar. 2.º y 3.º: cifra grande clara sobre superficie.
-  4.º en adelante: cifra chica apagada y fila sin relleno, solo el borde.
+  Podio limpio: todas las posiciones comparten tamaño y tipografía uniforme.
+  Solo el 1.º resalta con cifra jade y borde reforzado.
 */
 function estiloPosicion(posicion) {
-  if (posicion === 1) return { fila: "losa podio-1 border-sapo/40", cifra: "text-[2rem] text-sapo" };
-  if (posicion <= 3) return { fila: "losa", cifra: "text-[2rem] text-texto" };
-  return { fila: "border-borde bg-transparent", cifra: "text-xl text-texto-suave" };
+  if (posicion === 1) return { fila: "podio-1 border-sapo/55 bg-fondo/60", cifra: "text-[2rem] text-sapo" };
+  return { fila: "border-sapo/35 bg-fondo/60", cifra: "text-[2rem] text-texto" };
 }
 
 /**
@@ -47,7 +45,6 @@ export function Ranking({
           <ol className="space-y-3">
             {filas.map((fila) => {
               const amigo = porSlug.get(fila.slug);
-              const primero = fila.posicion === 1;
               const estilo = estiloPosicion(fila.posicion);
               return (
                 <li key={fila.slug} data-posicion={fila.posicion}>
@@ -58,7 +55,7 @@ export function Ranking({
                       e.preventDefault();
                       onElegir(fila.slug, e.currentTarget);
                     }}
-                    className={`group flex h-14 items-center gap-3 rounded-lg border pr-3 pl-2 hover:bg-superficie-alta focus-visible:rounded-lg lg:h-20 ${estilo.fila}`}
+                    className={`group flex h-14 items-center gap-3 rounded-xl border pr-3 pl-2 transition-colors hover:border-sapo/60 hover:bg-superficie/45 focus-visible:rounded-xl lg:h-20 ${estilo.fila}`}
                   >
                     <span className={`marcador w-9 shrink-0 text-center leading-none ${estilo.cifra}`}>
                       {fila.posicion}
@@ -68,7 +65,6 @@ export function Ranking({
                         {fila.riot_id}
                       </span>
                       <span className="cifras block truncate text-xs text-texto-suave">
-                        {primero && <span className="font-semibold text-sapo">Primero · </span>}
                         {detalle(fila, amigo)}
                       </span>
                     </span>

@@ -21,6 +21,7 @@ export function Dialogo({
   children,
   anchoMax = "max-w-lg",
   sinMarco = false,
+  clasePanel = null,
 }) {
   const ref = useRef(null);
   const presionFuera = useRef(false);
@@ -85,7 +86,8 @@ export function Dialogo({
         className={
           sinMarco
             ? `dialogo-entra my-auto w-full ${anchoMax} focus:outline-none`
-            : `losa dialogo-entra my-auto w-full ${anchoMax} rounded-2xl border border-borde p-3 shadow-[0_24px_60px_-16px_rgb(0_0_0/0.9),0_0_0_1px_rgb(255_255_255/0.04)] focus:outline-none sm:p-5`
+            : (clasePanel ??
+              `dialogo-entra my-auto w-full ${anchoMax} rounded-xl border border-sapo/35 bg-fondo/95 p-4 shadow-[0_24px_60px_-16px_rgb(0_0_0/0.95)] focus:outline-none sm:p-6`)
         }
       >
         {!sinMarco && (

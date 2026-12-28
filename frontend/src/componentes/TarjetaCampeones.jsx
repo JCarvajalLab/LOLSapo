@@ -19,7 +19,7 @@ export function TarjetaCampeones({ campeones, amigos, ddragon, onVerDetalle, ref
     <article
       aria-labelledby="titulo-tarjeta-campeones"
       data-destacado="campeones"
-      className="group relative flex h-full flex-col justify-between rounded-lg border border-borde/80 bg-fondo/40 p-3 sm:p-3.5 losa"
+      className="group relative flex h-full flex-col justify-between rounded-xl border border-sapo/35 bg-fondo/60 p-3 transition-colors hover:border-sapo/60 sm:p-3.5"
     >
       <div>
         {/* Cabecera con selector de período (30d, 90d, 2026) y botón Top 5 */}
@@ -169,7 +169,7 @@ export function TarjetaCampeones({ campeones, amigos, ddragon, onVerDetalle, ref
           type="button"
           onClick={() => onVerDetalle({ periodo })}
           aria-label="Ver estadísticas completas de campeones"
-          className="absolute -inset-px cursor-pointer rounded-lg border border-transparent hover:border-sapo/60 transition-colors pointer-events-auto"
+          className="absolute inset-0 cursor-pointer rounded-xl focus-visible:ring-2 focus-visible:ring-sapo focus-visible:outline-none"
         />
       )}
     </article>
