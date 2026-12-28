@@ -270,6 +270,52 @@ def procesar_amigo(
                 "campeon_id": campeon_id_vivo,
                 "fecha": ahora_ms,
             }
+            id_vivo = jugando.get("id")
+            if id_vivo is not None and not isinstance(id_vivo, bool):
+                en_vivo_reg = registro.get("partidas_en_vivo")
+                if not isinstance(en_vivo_reg, dict):
+                    en_vivo_reg = {}
+                clave_vivo = str(id_vivo)
+                previo = en_vivo_reg.get(clave_vivo)
+                inicio_vivo = jugando.get("inicio")
+                fecha_vivo = (
+                    previo["fecha"]
+                    if isinstance(previo, dict) and isinstance(previo.get("fecha"), int)
+                    else (
+                        inicio_vivo
+                        if isinstance(inicio_vivo, int)
+                        and not isinstance(inicio_vivo, bool)
+                        and inicio_vivo > 0
+                        else ahora_ms
+                    )
+                )
+                dur_prev = (
+                    previo.get("duracion", 0)
+                    if isinstance(previo, dict) and isinstance(previo.get("duracion"), int)
+                    else 0
+                )
+                dur_actual = jugando.get("duracion")
+                dur_ok = (
+                    dur_actual
+                    if isinstance(dur_actual, int)
+                    and not isinstance(dur_actual, bool)
+                    and dur_actual >= 0
+                    else 0
+                )
+                en_vivo_reg[clave_vivo] = {
+                    "fecha": fecha_vivo,
+                    "queue_id": jugando.get("queue_id"),
+                    "duracion": max(dur_prev, dur_ok),
+                }
+                corte_vivo = ahora_ms - 180 * 24 * 3600 * 1000
+                registro["partidas_en_vivo"] = {
+                    k: v
+                    for k, v in en_vivo_reg.items()
+                    if isinstance(v, dict)
+                    and isinstance(v.get("fecha"), int)
+                    and not isinstance(v.get("fecha"), bool)
+                    and v["fecha"] >= corte_vivo
+                }
         nuevas = agregar_partidas(registro, datos["resumenes"])
         if datos["relleno_completo"]:
             registro["relleno_90_dias"] = True
@@ -351,7 +397,10 @@ def _entrada(
         "ultima_en_vivo": ultima_en_vivo,
         "estadisticas": calcular_estadisticas(registro["partidas"].values(), mapa),
         "actividad": resumir_actividad_diaria(
-            registro["partidas"].values(), limite_dias=120, ahora_ms=ahora_ms
+            registro["partidas"].values(),
+            limite_dias=120,
+            ahora_ms=ahora_ms,
+            partidas_en_vivo=registro.get("partidas_en_vivo"),
         ),
         "partidas": partidas,
     }

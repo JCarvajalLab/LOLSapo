@@ -203,23 +203,21 @@ def resumir_actividad_diaria(
     partidas: Iterable[dict],
     limite_dias: int = 120,
     ahora_ms: int | None = None,
+    partidas_en_vivo: dict | None = None,
 ) -> dict[str, dict]:
     """Resume la actividad diaria (partidas, victorias, derrotas, remakes, duración)
 
     agrupada por fecha YYYY-MM-DD en la zona horaria de Chile.
+    Incluye partidas vistas en vivo no indexadas (ej. ARAM Caos) sin duplicar las ya indexadas.
     Si se especifica `limite_dias` y `ahora_ms`, solo incluye partidas dentro de esa ventana.
     """
     corte_ms = (ahora_ms - limite_dias * 24 * 3600 * 1000) if ahora_ms and limite_dias else None
     actividad: dict[str, dict] = {}
+    ids_indexados: set[str] = set()
 
-    for p in partidas:
-        fecha_ms = p.get("fecha")
-        if not isinstance(fecha_ms, int) or (corte_ms is not None and fecha_ms < corte_ms):
-            continue
-
+    def _dia(fecha_ms: int) -> dict:
         dt = datetime.fromtimestamp(fecha_ms / 1000, tz=UTC).astimezone(ZONA_CHILE)
         clave_fecha = dt.strftime("%Y-%m-%d")
-
         if clave_fecha not in actividad:
             actividad[clave_fecha] = {
                 "partidas": 0,
@@ -228,18 +226,49 @@ def resumir_actividad_diaria(
                 "remakes": 0,
                 "duracion": 0,
             }
+        return actividad[clave_fecha]
 
+    for p in partidas:
+        pid = p.get("id")
+        if isinstance(pid, str) and pid:
+            ids_indexados.add(pid)
+            if "_" in pid:
+                ids_indexados.add(pid.rsplit("_", 1)[-1])
+
+        fecha_ms = p.get("fecha")
+        if not isinstance(fecha_ms, int) or (corte_ms is not None and fecha_ms < corte_ms):
+            continue
+
+        dia = _dia(fecha_ms)
         res = p.get("resultado")
-        actividad[clave_fecha]["partidas"] += 1
+        dia["partidas"] += 1
         if res == "victoria":
-            actividad[clave_fecha]["victorias"] += 1
+            dia["victorias"] += 1
         elif res == "derrota":
-            actividad[clave_fecha]["derrotas"] += 1
+            dia["derrotas"] += 1
         elif res == "remake":
-            actividad[clave_fecha]["remakes"] += 1
+            dia["remakes"] += 1
 
         dur = p.get("duracion")
         if isinstance(dur, (int, float)) and dur > 0:
-            actividad[clave_fecha]["duracion"] += int(dur)
+            dia["duracion"] += int(dur)
+
+    if isinstance(partidas_en_vivo, dict):
+        for game_id, info in partidas_en_vivo.items():
+            if not isinstance(info, dict) or str(game_id) in ids_indexados:
+                continue
+            fecha_ms = info.get("fecha")
+            if (
+                not isinstance(fecha_ms, int)
+                or isinstance(fecha_ms, bool)
+                or (corte_ms is not None and fecha_ms < corte_ms)
+            ):
+                continue
+            dia = _dia(fecha_ms)
+            dia["partidas"] += 1
+            dia["sin_resultado"] = dia.get("sin_resultado", 0) + 1
+            dur = info.get("duracion")
+            if isinstance(dur, (int, float)) and not isinstance(dur, bool) and dur > 0:
+                dia["duracion"] += int(dur)
 
     return dict(sorted(actividad.items()))
