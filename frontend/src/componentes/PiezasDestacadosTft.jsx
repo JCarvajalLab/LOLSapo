@@ -240,13 +240,15 @@ function ContenidoTft({ clave, t, ddragon, ahora }) {
 export function TarjetaDestacadoTft({ clave, tarjeta, porSlug, ddragon, ahora, onVerTop = null, refBoton }) {
   const idTitulo = `destacado-tft-${clave}`;
   const clicable = Boolean(tarjeta && onVerTop);
-  const caja = tarjeta ? `losa ${filoDeTft(clave)}` : "border-dashed border-borde bg-transparent";
+  const caja = tarjeta
+    ? `border-sapo/35 bg-fondo/60 transition-colors hover:border-sapo/60 ${filoDeTft(clave)}`
+    : "border-dashed border-borde bg-transparent";
 
   return (
     <article
       aria-labelledby={idTitulo}
       data-destacado={clave}
-      className={`group relative flex h-full flex-col gap-2.5 rounded-lg border p-3 sm:p-4 ${caja}`.trim()}
+      className={`group relative flex h-full flex-col gap-2.5 rounded-xl border p-3 sm:p-4 ${caja}`.trim()}
     >
       <div className="flex items-center justify-between gap-2">
         <h3 id={idTitulo} className="text-xs sm:text-sm leading-5 text-texto-suave font-medium">
@@ -286,7 +288,7 @@ export function TarjetaDestacadoTft({ clave, tarjeta, porSlug, ddragon, ahora, o
           type="button"
           onClick={onVerTop}
           aria-label={`Ver top 5: ${TITULOS_TFT[clave]}`}
-          className="absolute -inset-px cursor-pointer rounded-lg border border-transparent hover:border-sapo/60"
+          className="absolute -inset-px cursor-pointer rounded-xl border border-transparent hover:border-sapo/60"
         />
       )}
     </article>

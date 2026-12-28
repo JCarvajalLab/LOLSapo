@@ -483,7 +483,7 @@ export function ModalCampeones({
                               <span className="text-texto-suave/50">/</span>
                               <span className="text-derrota font-semibold">{kdaProm.muertes}</span>
                               <span className="text-texto-suave/50">/</span>
-                              <span className="text-sapo font-semibold">{kdaProm.asistencias}</span>
+                              <span className="text-asistencias font-semibold">{kdaProm.asistencias}</span>
                             </div>
                           </div>
                         </td>

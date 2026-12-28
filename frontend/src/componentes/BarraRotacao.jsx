@@ -33,7 +33,7 @@ export function BarraRotacao({ onAbrir, refBoton }) {
         ref={refBoton}
         type="button"
         onClick={onAbrir}
-        className="group relative flex w-full cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-2xl border border-sapo/35 bg-superficie px-5 py-5 text-left transition-[border-color,transform,background-color] duration-200 hover:-translate-y-0.5 hover:border-sapo/70 hover:bg-superficie-alta/90 active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-sapo focus-visible:ring-offset-2 focus-visible:ring-offset-fondo focus-visible:outline-none sm:px-7 sm:py-6"
+        className="group relative flex w-full cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-xl border border-sapo/35 bg-fondo/60 px-5 py-5 text-left transition-[border-color,transform,background-color] duration-200 hover:-translate-y-0.5 hover:border-sapo/70 hover:bg-superficie/60 active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-sapo focus-visible:ring-offset-2 focus-visible:ring-offset-fondo focus-visible:outline-none sm:px-7 sm:py-6"
       >
         <div
           aria-hidden="true"

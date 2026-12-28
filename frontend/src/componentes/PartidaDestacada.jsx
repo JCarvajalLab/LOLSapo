@@ -20,7 +20,7 @@ function Kda({ a, m, asi }) {
         <span className="text-texto-suave font-normal">/</span>{" "}
         <span className="text-derrota">{m}</span>{" "}
         <span className="text-texto-suave font-normal">/</span>{" "}
-        <span className="text-sapo">{asi}</span>
+        <span className="text-asistencias">{asi}</span>
       </span>
       <span className="sr-only">
         {a} asesinatos, {m} muertes, {asi} asistencias

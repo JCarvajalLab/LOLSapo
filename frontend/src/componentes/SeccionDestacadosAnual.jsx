@@ -167,7 +167,7 @@ function TarjetaPremioAnual({
     return (
       <article
         data-anual={bloque.clave}
-        className="flex h-full flex-col justify-between gap-2.5 rounded-lg border border-dashed border-borde bg-transparent p-3 sm:p-4"
+        className="flex h-full flex-col justify-between gap-2.5 rounded-xl border border-dashed border-borde bg-transparent p-3 sm:p-4"
       >
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-sm leading-5 text-texto-suave">{bloque.titulo}</h3>
@@ -188,7 +188,7 @@ function TarjetaPremioAnual({
   return (
     <article
       data-anual={bloque.clave}
-      className={`group relative losa ${filo} flex h-full flex-col justify-between gap-2.5 rounded-lg border p-3 sm:p-4`}
+      className={`group relative ${filo} flex h-full flex-col justify-between gap-2.5 rounded-xl border border-sapo/35 bg-fondo/60 p-3 transition-colors hover:border-sapo/60 sm:p-4`}
     >
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-sm leading-5 text-texto-suave">{bloque.titulo}</h3>
@@ -210,7 +210,7 @@ function TarjetaPremioAnual({
           type="button"
           onClick={onAbrir}
           aria-label={`Ver ranking anual: ${bloque.titulo}`}
-          className="absolute -inset-px cursor-pointer rounded-lg border border-transparent hover:border-sapo/60"
+          className="absolute -inset-px cursor-pointer rounded-xl border border-transparent hover:border-sapo/60"
         />
       )}
     </article>
@@ -298,7 +298,7 @@ export function SeccionDestacadosAnual({ destacados, amigos, ddragon, ahora }) {
           if (bloque.tipo === "proximo") {
             return (
               <li key={bloque.id} className="min-w-0">
-                <article className="flex h-full min-h-36 flex-col justify-between rounded-lg border border-dashed border-borde bg-transparent p-3 sm:p-4">
+                <article className="flex h-full min-h-36 flex-col justify-between rounded-xl border border-dashed border-borde bg-transparent p-3 sm:p-4">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-sm leading-5 text-texto-suave">{bloque.titulo}</h3>
                     <span className="rounded-full border border-borde px-2 py-0.5 text-[11px] text-texto-suave">
@@ -343,8 +343,10 @@ export function SeccionDestacadosAnual({ destacados, amigos, ddragon, ahora }) {
             <li key={bloque.clave} className="min-w-0">
               <article
                 data-anual={bloque.clave}
-                className={`group relative flex h-full flex-col gap-2.5 rounded-lg border p-3 sm:p-4 ${
-                  tarjeta ? `losa ${filo}` : "border-dashed border-borde bg-transparent"
+                className={`group relative flex h-full flex-col gap-2.5 rounded-xl border p-3 sm:p-4 ${
+                  tarjeta
+                    ? `border-sapo/35 bg-fondo/60 transition-colors hover:border-sapo/60 ${filo}`
+                    : "border-dashed border-borde bg-transparent"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -389,7 +391,7 @@ export function SeccionDestacadosAnual({ destacados, amigos, ddragon, ahora }) {
                     type="button"
                     onClick={() => setAbierta(bloque.clave)}
                     aria-label={`Ver top anual: ${bloque.titulo}`}
-                    className="absolute -inset-px cursor-pointer rounded-lg border border-transparent hover:border-sapo/60"
+                    className="absolute -inset-px cursor-pointer rounded-xl border border-transparent hover:border-sapo/60"
                   />
                 )}
               </article>

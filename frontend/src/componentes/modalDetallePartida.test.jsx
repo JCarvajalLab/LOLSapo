@@ -136,13 +136,13 @@ describe("ModalDetallePartida", () => {
     expect(screen.getByText("Aliado Uno#LAS")).toBeInTheDocument();
     expect(screen.getByText("Rival Uno#LAS")).toBeInTheDocument();
 
-    // KDA coloreado: asesinatos (verde), muertes (rojo), asistencias (dorado/sapo)
+    // KDA coloreado: asesinatos (verde), muertes (rojo), asistencias (canal dedicado)
     const kills = screen.getAllByText("6");
     expect(kills.some((el) => el.classList.contains("text-victoria"))).toBe(true);
     const muertes = screen.getAllByText("1");
     expect(muertes.some((el) => el.classList.contains("text-derrota"))).toBe(true);
     const asist = screen.getAllByText("9");
-    expect(asist.some((el) => el.classList.contains("text-sapo"))).toBe(true);
+    expect(asist.some((el) => el.classList.contains("text-asistencias"))).toBe(true);
 
     // En las tarjetas ya no hay barras de daño individuales (se trasladaron al gráfico inferior con alternador)
     expect(screen.getByRole("button", { name: "Infligido" })).toBeInTheDocument();

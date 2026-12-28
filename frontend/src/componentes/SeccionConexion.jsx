@@ -409,10 +409,10 @@ export function SeccionConexion({
                 type="button"
                 onClick={() => onElegirAmigo?.(amigo.slug)}
                 aria-label={`Estado de conexión de ${nombre}: ${ariaEstado}`}
-                className={`flex h-full w-full cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left transition-colors ${
+                className={`flex h-full w-full cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-colors ${
                   conectado
-                    ? "border-green-500/40 bg-green-950/20 hover:border-green-400/60"
-                    : "losa hover:border-texto-suave/50 hover:bg-superficie-alta/40"
+                    ? "border-green-500/45 bg-green-950/25 hover:border-green-400/65"
+                    : "border-sapo/35 bg-fondo/60 hover:border-sapo/60 hover:bg-superficie/45"
                 }`}
                 title={conectado ? tooltipEstado : undefined}
               >

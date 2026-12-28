@@ -28,8 +28,9 @@
   --color-azul-fondo: #112036;
 
   /* Resultados */
-  --color-victoria: #34d399;
+  --color-victoria: #a3e635; /* Lima esports: separado del jade (#00d4aa) */
   --color-victoria-fondo: #09241b;
+  --color-asistencias: #38bdf8; /* Tercer canal del KDA, separado del jade */
   --color-derrota: #f87171;
   --color-derrota-fondo: #2b1417;
   --color-remake: #8592a1; /* >= 4.5:1 sobre superficie */
@@ -75,6 +76,11 @@ body {
 }
 
 /* Gradientes tipográficos signature inspirados en jade-obsidian */
+/* En el historial de últimas partidas se conserva el verde esmeralda original */
+[data-historial-partidas] {
+  --color-victoria: #34d399;
+}
+
 .texto-gradiente {
   background: linear-gradient(to right, #00d4aa, #4ade80);
   -webkit-background-clip: text;

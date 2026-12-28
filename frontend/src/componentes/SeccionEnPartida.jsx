@@ -55,46 +55,48 @@ export function SeccionEnPartida({ enVivo, ddragon, amigos, actualizadoMs, ahora
         En partida
         {visibles.length > 0 && <span className="cifras text-sm font-normal text-texto-suave">({visibles.length})</span>}
       </TituloSeccion>
-      <div className="losa min-h-32 rounded-lg border p-2 sm:p-4">
-        {caduco ? (
+      {caduco ? (
+        <div className="min-h-32 rounded-xl border border-sapo/35 bg-fondo/60 p-2 sm:p-4">
           <AvisoAntiguedad>
             {antiguedad === null
               ? "No se sabe cuándo se consultó a Riot. No se puede saber quién está en partida ahora."
               : `Datos de ${haceCuanto(actualizadoMs, ahora)}. No se puede saber quién está en partida ahora.`}
           </AvisoAntiguedad>
-        ) : visibles.length === 0 ? (
+        </div>
+      ) : visibles.length === 0 ? (
+        <div className="min-h-32 rounded-xl border border-sapo/35 bg-fondo/60 p-2 sm:p-4">
           <div className="flex min-h-24 flex-col items-center justify-center gap-1">
             <p className="text-texto-suave">Nadie en partida.</p>
             {viejo && <p className="cifras text-xs text-texto-suave">Datos de hace {antiguedad} min.</p>}
           </div>
-        ) : (
-          <>
-            {viejo && (
-              <p data-tono="aviso" className="canto mb-3 rounded-md py-2 pr-3 pl-4 text-sm text-sapo">
-                <span aria-hidden="true" className="mr-1">
-                  ⚠
-                </span>
-                Datos de hace <span className="cifras">{antiguedad}</span> min. Puede que estas partidas ya hayan
-                terminado.
-              </p>
-            )}
-            <ul className="flex flex-col gap-3" aria-label="Partidas en curso">
-              {visibles.map((p, i) => (
-                <li key={p.id ?? i} className="w-full min-w-0">
-                  <PartidaEnVivo
-                    partida={p}
-                    ddragon={ddragon}
-                    amigos={amigos}
-                    actualizadoMs={actualizadoMs}
-                    ahora={relojPartidas}
-                    atenuada={viejo}
-                  />
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </div>
+        </div>
+      ) : (
+        <>
+          {viejo && (
+            <p data-tono="aviso" className="canto mb-3 rounded-md py-2 pr-3 pl-4 text-sm text-sapo">
+              <span aria-hidden="true" className="mr-1">
+                ⚠
+              </span>
+              Datos de hace <span className="cifras">{antiguedad}</span> min. Puede que estas partidas ya hayan
+              terminado.
+            </p>
+          )}
+          <ul className="flex flex-col gap-3" aria-label="Partidas en curso">
+            {visibles.map((p, i) => (
+              <li key={p.id ?? i} className="w-full min-w-0">
+                <PartidaEnVivo
+                  partida={p}
+                  ddragon={ddragon}
+                  amigos={amigos}
+                  actualizadoMs={actualizadoMs}
+                  ahora={relojPartidas}
+                  atenuada={viejo}
+                />
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   );
 }
@@ -123,7 +125,7 @@ function PartidaEnVivo({ partida, ddragon, amigos, actualizadoMs, ahora, atenuad
 
   return (
     <article
-      className={`w-full rounded-lg border border-sapo/35 bg-fondo/60 p-2 sm:p-3 ${atenuada ? "opacity-90 grayscale" : ""}`}
+      className={`w-full rounded-xl border border-sapo/35 bg-fondo/60 p-3 sm:p-4 ${atenuada ? "opacity-90 grayscale" : ""}`}
       data-atenuada={atenuada ? "true" : undefined}
     >
       <header className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">

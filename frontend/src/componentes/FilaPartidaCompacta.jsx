@@ -152,7 +152,7 @@ export function FilaPartidaCompacta({ partida, ddragon, ahora, slugPropio }) {
                   <span className="font-normal text-texto-suave/60">/</span>{" "}
                   <span className="text-derrota">{p.muertes}</span>{" "}
                   <span className="font-normal text-texto-suave/60">/</span>{" "}
-                  <span className="text-sapo">{p.asistencias}</span>
+                  <span className="text-asistencias">{p.asistencias}</span>
                 </>
               ) : (
                 "—"

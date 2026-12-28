@@ -528,7 +528,7 @@ describe("ModalCampeones", () => {
 
     expect(spanAsesinatos).toHaveClass("text-victoria");
     expect(spanMuertes).toHaveClass("text-derrota");
-    expect(spanAsistencias).toHaveClass("text-sapo");
+    expect(spanAsistencias).toHaveClass("text-asistencias");
 
     // Barras de partidas (cian) y winrate (victoria/derrota)
     const barrasCian = document.querySelectorAll(".bg-cyan-400");

@@ -129,7 +129,7 @@ export function SeccionDestacadosAnualTft({ destacados, amigos }) {
                 <button
                   type="button"
                   onClick={() => setPremioAbierto(premio)}
-                  className={`losa ${premio.filo} ${premio.borde} flex h-full w-full cursor-pointer flex-col justify-between rounded-xl border p-4 text-left hover:border-sapo/50 hover:bg-superficie-alta/80`}
+                  className={`${premio.filo} ${premio.borde || "border-sapo/35"} flex h-full w-full cursor-pointer flex-col justify-between rounded-xl border bg-fondo/60 p-4 text-left transition-colors hover:border-sapo/65 hover:bg-superficie/40`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <p className="text-xs font-semibold tracking-wider text-texto-suave uppercase">
@@ -148,7 +148,7 @@ export function SeccionDestacadosAnualTft({ destacados, amigos }) {
                   <p className="cifras mt-1.5 text-xs text-texto-suave">{premio.detalle(item)}</p>
                 </button>
               ) : (
-                <div className="losa flex h-full flex-col justify-between rounded-xl border border-dashed p-4">
+                <div className="flex h-full flex-col justify-between rounded-xl border border-dashed border-borde bg-transparent p-4">
                   <p className="text-xs font-semibold tracking-wider text-texto-suave uppercase">
                     {premio.titulo}
                   </p>

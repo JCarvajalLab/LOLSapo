@@ -237,3 +237,25 @@ def test_resumir_actividad_diaria_filtra_por_limite_de_dias():
 def test_resumir_actividad_diaria_vacio():
     assert resumir_actividad_diaria([]) == {}
     assert resumir_actividad_diaria([{"fecha": None, "resultado": "victoria"}]) == {}
+
+
+def test_resumir_actividad_diaria_incluye_partidas_en_vivo_sin_duplicar():
+    # 2026-12-28 14:00 America/Santiago (UTC-3)
+    base_ms = 1798477200000
+    partidas = [
+        {"id": "LA2_999", "fecha": base_ms, "resultado": "victoria", "duracion": 1500},
+    ]
+    partidas_en_vivo = {
+        "999": {"fecha": base_ms, "queue_id": 450, "duracion": 1200},  # duplicada -> omitir
+        "1001": {"fecha": base_ms + 3600_000, "queue_id": 2400, "duracion": 1100},
+        "1002": {"fecha": base_ms + 7200_000, "queue_id": 2400, "duracion": 1300},
+        "1003": {"fecha": base_ms + 10800_000, "queue_id": 2400, "duracion": 1200},
+    }
+
+    res = resumir_actividad_diaria(partidas, partidas_en_vivo=partidas_en_vivo)
+    dia = res["2026-12-28"]
+    assert dia["partidas"] == 4
+    assert dia["victorias"] == 1
+    assert dia["derrotas"] == 0
+    assert dia["sin_resultado"] == 3
+    assert dia["duracion"] == 5100

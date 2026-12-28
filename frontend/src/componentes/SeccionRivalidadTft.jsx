@@ -71,7 +71,7 @@ function TarjetaDuelo({ duelo, amigoA, amigoB, ddragon }) {
   const ganaB = vb > va;
 
   return (
-    <li className="flex flex-col gap-3 rounded-xl border border-borde bg-superficie p-4 transition-colors hover:border-sapo/35">
+    <li className="flex flex-col gap-3 rounded-xl border border-sapo/35 bg-fondo/60 p-4 transition-colors hover:border-sapo/65">
       {/* Fila superior: A · marcador · B */}
       <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
         <div className="flex min-w-0 items-center gap-2">
