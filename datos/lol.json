@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-31T03:29:09Z",
+  "actualizado": "2026-12-31T03:33:08Z",
   "amigos": [
     {
       "actividad": {
@@ -7454,9 +7454,9 @@
         "2026-12-31": {
           "derrotas": 0,
           "duracion": 741,
-          "partidas": 1,
+          "partidas": 2,
           "remakes": 0,
-          "sin_resultado": 1,
+          "sin_resultado": 2,
           "victorias": 0
         }
       },
@@ -7543,7 +7543,15 @@
         }
       },
       "estado": "ok",
-      "jugando": null,
+      "jugando": {
+        "campeon_id": 41,
+        "categoria": "normal",
+        "duracion": 0,
+        "inicio": 1798687919575,
+        "modo": "Normal (Reclutamiento)",
+        "partida_id": 1648274465,
+        "queue_id": 400
+      },
       "nombre": "ISkrat",
       "partidas": [
         {
@@ -14358,11 +14366,11 @@
       "seguimiento_desde": 1790972179529,
       "slug": "iskrat-las",
       "tag": "LAS",
-      "ultima_conexion": 1798687271754,
+      "ultima_conexion": 1798687988772,
       "ultima_en_vivo": {
-        "campeon_id": 106,
-        "fecha": 1798687271754,
-        "modo": "ARAM Caos"
+        "campeon_id": 41,
+        "fecha": 1798687988772,
+        "modo": "Normal (Reclutamiento)"
       }
     },
     {
@@ -14623,9 +14631,9 @@
         "2026-12-31": {
           "derrotas": 0,
           "duracion": 742,
-          "partidas": 1,
+          "partidas": 2,
           "remakes": 0,
-          "sin_resultado": 1,
+          "sin_resultado": 2,
           "victorias": 0
         }
       },
@@ -14732,7 +14740,15 @@
         }
       },
       "estado": "ok",
-      "jugando": null,
+      "jugando": {
+        "campeon_id": 56,
+        "categoria": "normal",
+        "duracion": 0,
+        "inicio": 1798687919575,
+        "modo": "Normal (Reclutamiento)",
+        "partida_id": 1648274465,
+        "queue_id": 400
+      },
       "nombre": "Nicø",
       "partidas": [
         {
@@ -21547,11 +21563,11 @@
       "seguimiento_desde": 1790972179529,
       "slug": "nic-las",
       "tag": "LAS",
-      "ultima_conexion": 1798687271754,
+      "ultima_conexion": 1798687988772,
       "ultima_en_vivo": {
-        "campeon_id": 4,
-        "fecha": 1798687271754,
-        "modo": "ARAM Caos"
+        "campeon_id": 56,
+        "fecha": 1798687988772,
+        "modo": "Normal (Reclutamiento)"
       }
     },
     {
@@ -21756,9 +21772,9 @@
         "2026-12-31": {
           "derrotas": 0,
           "duracion": 742,
-          "partidas": 1,
+          "partidas": 2,
           "remakes": 0,
-          "sin_resultado": 1,
+          "sin_resultado": 2,
           "victorias": 0
         }
       },
@@ -21845,7 +21861,15 @@
         }
       },
       "estado": "ok",
-      "jugando": null,
+      "jugando": {
+        "campeon_id": 1,
+        "categoria": "normal",
+        "duracion": 0,
+        "inicio": 1798687919575,
+        "modo": "Normal (Reclutamiento)",
+        "partida_id": 1648274465,
+        "queue_id": 400
+      },
       "nombre": "Big Gato",
       "partidas": [
         {
@@ -28646,11 +28670,11 @@
       "seguimiento_desde": 1790972179529,
       "slug": "big-gato-las",
       "tag": "LAS",
-      "ultima_conexion": 1798687271754,
+      "ultima_conexion": 1798687988772,
       "ultima_en_vivo": {
-        "campeon_id": 238,
-        "fecha": 1798687271754,
-        "modo": "ARAM Caos"
+        "campeon_id": 1,
+        "fecha": 1798687988772,
+        "modo": "Normal (Reclutamiento)"
       }
     },
     {
@@ -117108,7 +117132,313 @@
       "peor_jugador_semana": []
     }
   },
-  "en_vivo": [],
+  "en_vivo": [
+    {
+      "amigos": [
+        "big-gato-las",
+        "iskrat-las",
+        "nic-las"
+      ],
+      "categoria": "normal",
+      "duracion": 0,
+      "equipos": [
+        {
+          "bloqueos": [
+            122,
+            222,
+            105,
+            31,
+            53
+          ],
+          "equipo": 100,
+          "jugadores": [
+            {
+              "amigo": null,
+              "campeon_id": 51,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                21
+              ],
+              "maestria": {
+                "nivel": 9,
+                "puntos": 72728
+              },
+              "nombre": "Ryshöks#YKWIM",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 85,
+                "division": "I",
+                "lp": 36,
+                "racha": false,
+                "tier": "EMERALD",
+                "victorias": 95,
+                "winrate": 52.8
+              },
+              "runas": {
+                "principal": 8008,
+                "secundaria": 8200
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 40,
+              "equipo": 100,
+              "hechizos": [
+                7,
+                4
+              ],
+              "maestria": {
+                "nivel": 10,
+                "puntos": 93932
+              },
+              "nombre": "DkM Pintela#MIDGG",
+              "premade": null,
+              "premade_partidas": null,
+              "rango": {
+                "derrotas": 22,
+                "division": "I",
+                "lp": 35,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 24,
+                "winrate": 52.2
+              },
+              "runas": {
+                "principal": 8214,
+                "secundaria": 8400
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 136,
+              "equipo": 100,
+              "hechizos": [
+                12,
+                4
+              ],
+              "maestria": {
+                "nivel": 28,
+                "puntos": 280017
+              },
+              "nombre": "Monke Brain#Light",
+              "premade": 1,
+              "premade_partidas": 3,
+              "rango": {
+                "derrotas": 28,
+                "division": "III",
+                "lp": 32,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 30,
+                "winrate": 51.7
+              },
+              "runas": {
+                "principal": 8992,
+                "secundaria": 8400
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 157,
+              "equipo": 100,
+              "hechizos": [
+                3,
+                4
+              ],
+              "maestria": {
+                "nivel": 247,
+                "puntos": 3094723
+              },
+              "nombre": "Exodia#エクゾディ",
+              "premade": 1,
+              "premade_partidas": 3,
+              "rango": {
+                "derrotas": 135,
+                "division": "IV",
+                "lp": 1,
+                "racha": true,
+                "tier": "DIAMOND",
+                "victorias": 143,
+                "winrate": 51.4
+              },
+              "runas": {
+                "principal": 8008,
+                "secundaria": 8400
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 59,
+              "equipo": 100,
+              "hechizos": [
+                4,
+                11
+              ],
+              "maestria": {
+                "nivel": 9,
+                "puntos": 75578
+              },
+              "nombre": "SmiteAndRun#VIEGO",
+              "premade": 1,
+              "premade_partidas": 3,
+              "rango": {
+                "derrotas": 131,
+                "division": "IV",
+                "lp": 60,
+                "racha": false,
+                "tier": "EMERALD",
+                "victorias": 137,
+                "winrate": 51.1
+              },
+              "runas": {
+                "principal": 8010,
+                "secundaria": 8300
+              }
+            }
+          ]
+        },
+        {
+          "bloqueos": [
+            805,
+            266,
+            117,
+            200,
+            360
+          ],
+          "equipo": 200,
+          "jugadores": [
+            {
+              "amigo": null,
+              "campeon_id": 429,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                21
+              ],
+              "maestria": {
+                "nivel": 2,
+                "puntos": 4580
+              },
+              "nombre": "tetonas addme#idk",
+              "premade": 2,
+              "premade_partidas": 3,
+              "rango": null,
+              "runas": {
+                "principal": 8008,
+                "secundaria": 8100
+              }
+            },
+            {
+              "amigo": null,
+              "campeon_id": 267,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                7
+              ],
+              "maestria": {
+                "nivel": 3,
+                "puntos": 7041
+              },
+              "nombre": "Hadita Baneada#999",
+              "premade": 2,
+              "premade_partidas": 3,
+              "rango": null,
+              "runas": {
+                "principal": 8214,
+                "secundaria": 8400
+              }
+            },
+            {
+              "amigo": "iskrat-las",
+              "campeon_id": 41,
+              "equipo": 200,
+              "hechizos": [
+                4,
+                14
+              ],
+              "maestria": {
+                "nivel": 98,
+                "puntos": 1066570
+              },
+              "nombre": "ISkrat#LAS",
+              "premade": 3,
+              "premade_partidas": 6,
+              "rango": {
+                "derrotas": 25,
+                "division": "II",
+                "lp": 43,
+                "racha": false,
+                "tier": "PLATINUM",
+                "victorias": 22,
+                "winrate": 46.8
+              },
+              "runas": {
+                "principal": 8369,
+                "secundaria": 8000
+              }
+            },
+            {
+              "amigo": "nic-las",
+              "campeon_id": 56,
+              "equipo": 200,
+              "hechizos": [
+                11,
+                4
+              ],
+              "maestria": {
+                "nivel": 19,
+                "puntos": 178447
+              },
+              "nombre": "Nicø#LAS",
+              "premade": 3,
+              "premade_partidas": 6,
+              "rango": {
+                "derrotas": 9,
+                "division": "IV",
+                "lp": 70,
+                "racha": false,
+                "tier": "SILVER",
+                "victorias": 9,
+                "winrate": 50.0
+              },
+              "runas": {
+                "principal": 8010,
+                "secundaria": 8100
+              }
+            },
+            {
+              "amigo": "big-gato-las",
+              "campeon_id": 1,
+              "equipo": 200,
+              "hechizos": [
+                14,
+                4
+              ],
+              "maestria": {
+                "nivel": 5,
+                "puntos": 26231
+              },
+              "nombre": "Big Gato#LAS",
+              "premade": 3,
+              "premade_partidas": 6,
+              "rango": null,
+              "runas": {
+                "principal": 8112,
+                "secundaria": 8200
+              }
+            }
+          ]
+        }
+      ],
+      "id": 1648274465,
+      "inicio": 1798687919575,
+      "modo": "Normal (Reclutamiento)",
+      "queue_id": 400
+    }
+  ],
   "ranking": [
     {
       "criterio": "rango",
