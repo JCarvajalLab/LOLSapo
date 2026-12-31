@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-31T03:21:11Z",
+  "actualizado": "2026-12-31T03:25:07Z",
   "amigos": [
     {
       "actividad": {
@@ -7543,15 +7543,7 @@
         }
       },
       "estado": "ok",
-      "jugando": {
-        "campeon_id": 106,
-        "categoria": "aram",
-        "duracion": 741,
-        "inicio": 1798686470882,
-        "modo": "ARAM Caos",
-        "partida_id": 1648268111,
-        "queue_id": 2400
-      },
+      "jugando": null,
       "nombre": "ISkrat",
       "partidas": [
         {
@@ -14740,15 +14732,7 @@
         }
       },
       "estado": "ok",
-      "jugando": {
-        "campeon_id": 4,
-        "categoria": "aram",
-        "duracion": 742,
-        "inicio": 1798686470882,
-        "modo": "ARAM Caos",
-        "partida_id": 1648268111,
-        "queue_id": 2400
-      },
+      "jugando": null,
       "nombre": "Nicø",
       "partidas": [
         {
@@ -21861,15 +21845,7 @@
         }
       },
       "estado": "ok",
-      "jugando": {
-        "campeon_id": 238,
-        "categoria": "aram",
-        "duracion": 742,
-        "inicio": 1798686470882,
-        "modo": "ARAM Caos",
-        "partida_id": 1648268111,
-        "queue_id": 2400
-      },
+      "jugando": null,
       "nombre": "Big Gato",
       "partidas": [
         {
@@ -110777,10 +110753,6 @@
         "id": "SummonerExhaust",
         "nombre": "Extenuación"
       },
-      "32": {
-        "id": "SummonerSnowball",
-        "nombre": "Marca"
-      },
       "4": {
         "id": "SummonerFlash",
         "nombre": "Destello"
@@ -117136,309 +117108,7 @@
       "peor_jugador_semana": []
     }
   },
-  "en_vivo": [
-    {
-      "amigos": [
-        "big-gato-las",
-        "iskrat-las",
-        "nic-las"
-      ],
-      "categoria": "aram",
-      "duracion": 741,
-      "equipos": [
-        {
-          "bloqueos": [],
-          "equipo": 100,
-          "jugadores": [
-            {
-              "amigo": "iskrat-las",
-              "campeon_id": 106,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                21
-              ],
-              "maestria": {
-                "nivel": 6,
-                "puntos": 38370
-              },
-              "nombre": "ISkrat#LAS",
-              "premade": 1,
-              "premade_partidas": 5,
-              "rango": {
-                "derrotas": 25,
-                "division": "II",
-                "lp": 43,
-                "racha": false,
-                "tier": "PLATINUM",
-                "victorias": 22,
-                "winrate": 46.8
-              },
-              "runas": {
-                "principal": 8112,
-                "secundaria": 8000
-              }
-            },
-            {
-              "amigo": "nic-las",
-              "campeon_id": 4,
-              "equipo": 100,
-              "hechizos": [
-                6,
-                4
-              ],
-              "maestria": {
-                "nivel": 9,
-                "puntos": 68021
-              },
-              "nombre": "Nicø#LAS",
-              "premade": 1,
-              "premade_partidas": 5,
-              "rango": {
-                "derrotas": 9,
-                "division": "IV",
-                "lp": 70,
-                "racha": false,
-                "tier": "SILVER",
-                "victorias": 9,
-                "winrate": 50.0
-              },
-              "runas": {
-                "principal": 8229,
-                "secundaria": 8100
-              }
-            },
-            {
-              "amigo": "big-gato-las",
-              "campeon_id": 238,
-              "equipo": 100,
-              "hechizos": [
-                32,
-                4
-              ],
-              "maestria": {
-                "nivel": 6,
-                "puntos": 37267
-              },
-              "nombre": "Big Gato#LAS",
-              "premade": 1,
-              "premade_partidas": 5,
-              "rango": null,
-              "runas": {
-                "principal": 8112,
-                "secundaria": 8300
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 203,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                21
-              ],
-              "maestria": {
-                "nivel": 3,
-                "puntos": 8969
-              },
-              "nombre": "Revenqe515#CDT",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": null,
-              "runas": {
-                "principal": 8005,
-                "secundaria": 8100
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 54,
-              "equipo": 100,
-              "hechizos": [
-                4,
-                32
-              ],
-              "maestria": {
-                "nivel": 14,
-                "puntos": 120779
-              },
-              "nombre": "churuxx#LAS",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 13,
-                "division": "III",
-                "lp": 97,
-                "racha": true,
-                "tier": "GOLD",
-                "victorias": 18,
-                "winrate": 58.1
-              },
-              "runas": {
-                "principal": 8229,
-                "secundaria": 8100
-              }
-            }
-          ]
-        },
-        {
-          "bloqueos": [],
-          "equipo": 200,
-          "jugadores": [
-            {
-              "amigo": null,
-              "campeon_id": 143,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                32
-              ],
-              "maestria": {
-                "nivel": 3,
-                "puntos": 7055
-              },
-              "nombre": "doctor mengueche#CDL",
-              "premade": 2,
-              "premade_partidas": 1,
-              "rango": {
-                "derrotas": 187,
-                "division": "II",
-                "lp": 67,
-                "racha": false,
-                "tier": "EMERALD",
-                "victorias": 199,
-                "winrate": 51.6
-              },
-              "runas": {
-                "principal": 8229,
-                "secundaria": 8100
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 63,
-              "equipo": 200,
-              "hechizos": [
-                21,
-                4
-              ],
-              "maestria": {
-                "nivel": 4,
-                "puntos": 15880
-              },
-              "nombre": "10912#000",
-              "premade": 2,
-              "premade_partidas": 1,
-              "rango": {
-                "derrotas": 85,
-                "division": "I",
-                "lp": 51,
-                "racha": false,
-                "tier": "EMERALD",
-                "victorias": 97,
-                "winrate": 53.3
-              },
-              "runas": {
-                "principal": 8128,
-                "secundaria": 8000
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 517,
-              "equipo": 200,
-              "hechizos": [
-                32,
-                4
-              ],
-              "maestria": {
-                "nivel": 7,
-                "puntos": 50819
-              },
-              "nombre": "mufaso#2024",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 217,
-                "division": "IV",
-                "lp": 0,
-                "racha": false,
-                "tier": "EMERALD",
-                "victorias": 221,
-                "winrate": 50.5
-              },
-              "runas": {
-                "principal": 8112,
-                "secundaria": 8200
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 498,
-              "equipo": 200,
-              "hechizos": [
-                32,
-                4
-              ],
-              "maestria": {
-                "nivel": 2,
-                "puntos": 2230
-              },
-              "nombre": "Yeagerista#111",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 16,
-                "division": "I",
-                "lp": 48,
-                "racha": false,
-                "tier": "GOLD",
-                "victorias": 24,
-                "winrate": 60.0
-              },
-              "runas": {
-                "principal": 8008,
-                "secundaria": 8300
-              }
-            },
-            {
-              "amigo": null,
-              "campeon_id": 235,
-              "equipo": 200,
-              "hechizos": [
-                4,
-                21
-              ],
-              "maestria": {
-                "nivel": 9,
-                "puntos": 66354
-              },
-              "nombre": "Esciitalopram#MnFip",
-              "premade": null,
-              "premade_partidas": null,
-              "rango": {
-                "derrotas": 28,
-                "division": "III",
-                "lp": 49,
-                "racha": false,
-                "tier": "GOLD",
-                "victorias": 20,
-                "winrate": 41.7
-              },
-              "runas": {
-                "principal": 8008,
-                "secundaria": 8300
-              }
-            }
-          ]
-        }
-      ],
-      "id": 1648268111,
-      "inicio": 1798686470882,
-      "modo": "ARAM Caos",
-      "queue_id": 2400
-    }
-  ],
+  "en_vivo": [],
   "ranking": [
     {
       "criterio": "rango",
