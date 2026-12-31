@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-31T14:57:22Z",
+  "actualizado": "2026-12-31T15:01:12Z",
   "amigos": [
     {
       "actividad": {
@@ -117709,22 +117709,7 @@
         }
       }
     },
-    "balance_hoy": {
-      "amigos": [
-        "big-gato-las",
-        "iskrat-las",
-        "nic-las"
-      ],
-      "derrotas": 2,
-      "jugadas": {
-        "big-gato-las": 2,
-        "iskrat-las": 2,
-        "nic-las": 2
-      },
-      "partidas": 2,
-      "victorias": 0,
-      "winrate": 0.0
-    },
+    "balance_hoy": null,
     "balance_mes": {
       "amigos": [
         "iskrat-las",
@@ -117743,7 +117728,7 @@
       "victorias": 1,
       "winrate": 33.3
     },
-    "hoy_desde": 1798642800000,
+    "hoy_desde": 1798729200000,
     "mas_partidas": {
       "amigos": [
         "big-gato-las",
@@ -117752,22 +117737,7 @@
       ],
       "partidas": 2
     },
-    "mejor_jugador_hoy": {
-      "amigos": [
-        "big-gato-las"
-      ],
-      "asesinatos": 12,
-      "asistencias": 0,
-      "campeon": "Annie",
-      "campeon_id": 1,
-      "danio": 22943,
-      "fecha": 1798689476704,
-      "kda": 3.0,
-      "modo": "Normal (Reclutamiento)",
-      "muertes": 4,
-      "partida_id": "LA2_1648274465",
-      "resultado": "derrota"
-    },
+    "mejor_jugador_hoy": null,
     "mejor_jugador_mes": {
       "amigos": [
         "johnadis-las"
@@ -117819,22 +117789,7 @@
       "mes": 12,
       "nombre": "diciembre"
     },
-    "peor_jugador_hoy": {
-      "amigos": [
-        "big-gato-las"
-      ],
-      "asesinatos": 1,
-      "asistencias": 0,
-      "campeon": "Viktor",
-      "campeon_id": 112,
-      "danio": 9410,
-      "fecha": 1798691093784,
-      "kda": 0.17,
-      "modo": "Normal (Reclutamiento)",
-      "muertes": 6,
-      "partida_id": "LA2_1648284915",
-      "resultado": "derrota"
-    },
+    "peor_jugador_hoy": null,
     "peor_jugador_mes": {
       "amigos": [
         "big-gato-las"
@@ -117885,35 +117840,7 @@
     "racha_victorias_grupo": null,
     "semana_desde": 1798430400000,
     "tops": {
-      "balance_hoy": [
-        {
-          "amigos": [
-            "big-gato-las"
-          ],
-          "derrotas": 2,
-          "partidas": 2,
-          "victorias": 0,
-          "winrate": 0.0
-        },
-        {
-          "amigos": [
-            "iskrat-las"
-          ],
-          "derrotas": 2,
-          "partidas": 2,
-          "victorias": 0,
-          "winrate": 0.0
-        },
-        {
-          "amigos": [
-            "nic-las"
-          ],
-          "derrotas": 2,
-          "partidas": 2,
-          "victorias": 0,
-          "winrate": 0.0
-        }
-      ],
+      "balance_hoy": [],
       "balance_mes": [
         {
           "amigos": [
@@ -117981,56 +117908,7 @@
           "winrate": 0.0
         }
       ],
-      "mejor_jugador_hoy": [
-        {
-          "amigos": [
-            "big-gato-las"
-          ],
-          "asesinatos": 12,
-          "asistencias": 0,
-          "campeon": "Annie",
-          "campeon_id": 1,
-          "danio": 22943,
-          "fecha": 1798689476704,
-          "kda": 3.0,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 4,
-          "partida_id": "LA2_1648274465",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "nic-las"
-          ],
-          "asesinatos": 3,
-          "asistencias": 6,
-          "campeon": "Nocturne",
-          "campeon_id": 56,
-          "danio": 8183,
-          "fecha": 1798689476704,
-          "kda": 2.25,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 4,
-          "partida_id": "LA2_1648274465",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "iskrat-las"
-          ],
-          "asesinatos": 2,
-          "asistencias": 4,
-          "campeon": "Gangplank",
-          "campeon_id": 41,
-          "danio": 11634,
-          "fecha": 1798689476704,
-          "kda": 1.2,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 5,
-          "partida_id": "LA2_1648274465",
-          "resultado": "derrota"
-        }
-      ],
+      "mejor_jugador_hoy": [],
       "mejor_jugador_mes": [
         {
           "amigos": [
@@ -118176,56 +118054,7 @@
           "winrate": 0.0
         }
       ],
-      "peor_jugador_hoy": [
-        {
-          "amigos": [
-            "big-gato-las"
-          ],
-          "asesinatos": 1,
-          "asistencias": 0,
-          "campeon": "Viktor",
-          "campeon_id": 112,
-          "danio": 9410,
-          "fecha": 1798691093784,
-          "kda": 0.17,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 6,
-          "partida_id": "LA2_1648284915",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "iskrat-las"
-          ],
-          "asesinatos": 1,
-          "asistencias": 1,
-          "campeon": "Gragas",
-          "campeon_id": 79,
-          "danio": 8618,
-          "fecha": 1798691093784,
-          "kda": 0.4,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 5,
-          "partida_id": "LA2_1648284915",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "nic-las"
-          ],
-          "asesinatos": 2,
-          "asistencias": 1,
-          "campeon": "Naafiri",
-          "campeon_id": 950,
-          "danio": 5818,
-          "fecha": 1798691093784,
-          "kda": 0.75,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 4,
-          "partida_id": "LA2_1648284915",
-          "resultado": "derrota"
-        }
-      ],
+      "peor_jugador_hoy": [],
       "peor_jugador_mes": [
         {
           "amigos": [
@@ -118344,88 +118173,7 @@
       ]
     },
     "tops_global": {
-      "mejor_jugador_hoy": [
-        {
-          "amigos": [
-            "big-gato-las"
-          ],
-          "asesinatos": 12,
-          "asistencias": 0,
-          "campeon": "Annie",
-          "campeon_id": 1,
-          "danio": 22943,
-          "fecha": 1798689476704,
-          "kda": 3.0,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 4,
-          "partida_id": "LA2_1648274465",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "nic-las"
-          ],
-          "asesinatos": 3,
-          "asistencias": 6,
-          "campeon": "Nocturne",
-          "campeon_id": 56,
-          "danio": 8183,
-          "fecha": 1798689476704,
-          "kda": 2.25,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 4,
-          "partida_id": "LA2_1648274465",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "iskrat-las"
-          ],
-          "asesinatos": 2,
-          "asistencias": 4,
-          "campeon": "Gangplank",
-          "campeon_id": 41,
-          "danio": 11634,
-          "fecha": 1798689476704,
-          "kda": 1.2,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 5,
-          "partida_id": "LA2_1648274465",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "nic-las"
-          ],
-          "asesinatos": 2,
-          "asistencias": 1,
-          "campeon": "Naafiri",
-          "campeon_id": 950,
-          "danio": 5818,
-          "fecha": 1798691093784,
-          "kda": 0.75,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 4,
-          "partida_id": "LA2_1648284915",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "iskrat-las"
-          ],
-          "asesinatos": 1,
-          "asistencias": 1,
-          "campeon": "Gragas",
-          "campeon_id": 79,
-          "danio": 8618,
-          "fecha": 1798691093784,
-          "kda": 0.4,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 5,
-          "partida_id": "LA2_1648284915",
-          "resultado": "derrota"
-        }
-      ],
+      "mejor_jugador_hoy": [],
       "mejor_jugador_mes": [
         {
           "amigos": [
@@ -118590,88 +118338,7 @@
           "resultado": "derrota"
         }
       ],
-      "peor_jugador_hoy": [
-        {
-          "amigos": [
-            "big-gato-las"
-          ],
-          "asesinatos": 1,
-          "asistencias": 0,
-          "campeon": "Viktor",
-          "campeon_id": 112,
-          "danio": 9410,
-          "fecha": 1798691093784,
-          "kda": 0.17,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 6,
-          "partida_id": "LA2_1648284915",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "iskrat-las"
-          ],
-          "asesinatos": 1,
-          "asistencias": 1,
-          "campeon": "Gragas",
-          "campeon_id": 79,
-          "danio": 8618,
-          "fecha": 1798691093784,
-          "kda": 0.4,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 5,
-          "partida_id": "LA2_1648284915",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "nic-las"
-          ],
-          "asesinatos": 2,
-          "asistencias": 1,
-          "campeon": "Naafiri",
-          "campeon_id": 950,
-          "danio": 5818,
-          "fecha": 1798691093784,
-          "kda": 0.75,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 4,
-          "partida_id": "LA2_1648284915",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "iskrat-las"
-          ],
-          "asesinatos": 2,
-          "asistencias": 4,
-          "campeon": "Gangplank",
-          "campeon_id": 41,
-          "danio": 11634,
-          "fecha": 1798689476704,
-          "kda": 1.2,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 5,
-          "partida_id": "LA2_1648274465",
-          "resultado": "derrota"
-        },
-        {
-          "amigos": [
-            "nic-las"
-          ],
-          "asesinatos": 3,
-          "asistencias": 6,
-          "campeon": "Nocturne",
-          "campeon_id": 56,
-          "danio": 8183,
-          "fecha": 1798689476704,
-          "kda": 2.25,
-          "modo": "Normal (Reclutamiento)",
-          "muertes": 4,
-          "partida_id": "LA2_1648274465",
-          "resultado": "derrota"
-        }
-      ],
+      "peor_jugador_hoy": [],
       "peor_jugador_mes": [
         {
           "amigos": [
